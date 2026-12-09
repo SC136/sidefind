@@ -311,7 +311,13 @@ export default function Directory({ apps }: { apps: Listing[] }) {
       </section>
     </main>
     <footer>
-      <div className="wrap"><a href="/" className="wordmark"><RecordMark/>Sidefind</a><button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15}/></button></div>
+      <div className="wrap">
+        <a href="/" className="wordmark"><RecordMark/>Sidefind</a>
+        <div className="footer-actions">
+          <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
+          <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
+        </div>
+      </div>
       <Credits />
     </footer>
     {active && <Dialog titleId="detail-title" onDismiss={() => showApp("")} className={`detail-dialog ${colorFor(active)}`}>

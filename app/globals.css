@@ -311,6 +311,12 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .empty{padding:3rem 1rem;gap:.65rem;border:1px dashed var(--line);border-radius:10px}.empty h3{font-size:1.5rem;letter-spacing:-.04em}.empty p{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:flex;align-items:center;justify-content:space-between}footer .wordmark{font-size:1.25rem}footer .record-mark{width:28px;height:28px}footer button{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
 @font-face {font-family: Docallisme; src: url('/fonts/docallismeonstreet.otf') format('opentype'); font-display: swap}
+.footer-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1rem}
+.footer-actions a {display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; text-underline-offset: .2em}
+.footer-actions button {padding-inline: 0}
+@media (max-width: 480px) {
+  footer .wrap {align-items: flex-start; gap: .75rem}
+}
 .credits {margin: 1.3rem auto 0; padding-inline: 1rem}
 .footer-credit {display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; color: var(--muted); font-size: .92rem}
 .credit-signature {display: inline-block; color: var(--accent); font: 1.65rem/1 Docallisme, Instrument, serif; text-decoration: none; transition: transform .2s}
