@@ -379,5 +379,33 @@
       "name": "GPL-3.0",
       "url": "https://github.com/OuterTune/OuterTune/blob/lite/LICENSE"
     }
+  },
+  {
+    "id": "square",
+    "name": "Square",
+    "summary": "Switch between Spotify Premium and YouTube Music on Android, with synced lyrics, audio effects, and Spotify Connect.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Spotify",
+      "YouTube Music"
+    ],
+    "price": "Free app",
+    "account": "Spotify requires Premium. YouTube Music can play without signing in. Google sign-in brings in your library.",
+    "offline": "Download songs, albums, and playlists from either source for offline playback.",
+    "maintenance": "v2.12.1 released in December 2026.",
+    "url": "https://github.com/Lelonio/Square",
+    "checked": "2026-12-09",
+    "image": "/media/square.webp",
+    "screenshotSource": "https://github.com/Lelonio/Square/blob/master/docs/screenshots/player-2.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Lelonio/Square/blob/master/LICENSE"
+    }
   }
 ]

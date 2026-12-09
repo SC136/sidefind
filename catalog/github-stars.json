@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T18:14:04.121Z",
+  "checkedAt": "2026-12-09T08:19:29.338Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
@@ -11,7 +11,7 @@
     },
     "audacious": {
       "repo": "audacious-media-player/audacious",
-      "stars": 1317
+      "stars": 1318
     },
     "audiotube": {
       "repo": "KDE/audiotube",
@@ -19,7 +19,7 @@
     },
     "bitchord": {
       "repo": "kushagrasinghx/BitChord",
-      "stars": 8222
+      "stars": 8248
     },
     "elisa": {
       "repo": "KDE/elisa",
@@ -27,11 +27,11 @@
     },
     "feishin": {
       "repo": "jeffvli/feishin",
-      "stars": 10619
+      "stars": 10622
     },
     "finamp": {
       "repo": "finamp-app/finamp",
-      "stars": 4658
+      "stars": 4659
     },
     "fintunes": {
       "repo": "leinelissen/fintunes",
@@ -39,7 +39,7 @@
     },
     "fossify-music-player": {
       "repo": "FossifyOrg/Music-Player",
-      "stars": 987
+      "stars": 988
     },
     "gramophone": {
       "repo": "FoedusProgramme/Gramophone",
@@ -47,11 +47,11 @@
     },
     "innertune": {
       "repo": "z-huang/InnerTune",
-      "stars": 6162
+      "stars": 6163
     },
     "jellify": {
       "repo": "Jellify-Music/App",
-      "stars": 1885
+      "stars": 1886
     },
     "jellyamp": {
       "repo": "jellyfin-archive/jellyamp",
@@ -63,15 +63,15 @@
     },
     "lastwave": {
       "repo": "Clash-Projects/LastWave-Native",
-      "stars": 3637
+      "stars": 3640
     },
     "metrolist": {
       "repo": "MetrolistGroup/Metrolist",
-      "stars": 15958
+      "stars": 15970
     },
     "mornye": {
       "repo": "mornyeapp/Mornye",
-      "stars": 8492
+      "stars": 8507
     },
     "muffon": {
       "repo": "staniel359/muffon",
@@ -79,19 +79,19 @@
     },
     "nuclear": {
       "repo": "nukeop/nuclear",
-      "stars": 19124
+      "stars": 19126
     },
     "outertune": {
       "repo": "OuterTune/OuterTune",
-      "stars": 5473
+      "stars": 5478
     },
     "pear-desktop": {
       "repo": "pear-devs/pear-desktop",
-      "stars": 34204
+      "stars": 34209
     },
     "pixelplayeross": {
       "repo": "PixelPlayerHQ/PixelPlayerOSS",
-      "stars": 484
+      "stars": 485
     },
     "quodlibet": {
       "repo": "quodlibet/quodlibet",
@@ -103,15 +103,19 @@
     },
     "simpmusic": {
       "repo": "maxrave-dev/SimpMusic",
-      "stars": 14436
+      "stars": 14463
     },
     "spotify-player": {
       "repo": "aome510/spotify-player",
-      "stars": 7348
+      "stars": 7349
     },
     "spotube": {
       "repo": "team-spotube/spotube",
-      "stars": 51227
+      "stars": 51240
+    },
+    "square": {
+      "repo": "Lelonio/Square",
+      "stars": 675
     },
     "strawberry": {
       "repo": "strawberrymusicplayer/strawberry",
@@ -131,15 +135,15 @@
     },
     "tempus": {
       "repo": "eddyizm/tempus",
-      "stars": 1475
+      "stars": 1476
     },
     "tidal-hifi": {
       "repo": "Mastermindzh/tidal-hifi",
-      "stars": 1749
+      "stars": 1750
     },
     "vlc": {
       "repo": "videolan/vlc",
-      "stars": 20752
+      "stars": 20757
     }
   }
 }
