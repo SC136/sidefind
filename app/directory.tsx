@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import Credits from "./credits";
 import {
   AudioLines, Bookmark, Check, ChevronDown, Disc3, Grid2X2, HardDrive,
@@ -122,6 +122,25 @@ function SelectFilter({ label, ariaLabel = label, value, set, options, icon }: {
   </label>;
 }
 
+function AppSearch({ input, label, query, onChange, onSubmit, shortcut = false }: {
+  input: RefObject<HTMLInputElement | null>;
+  label: string;
+  query: string;
+  onChange: (query: string) => void;
+  onSubmit?: () => void;
+  shortcut?: boolean;
+}) {
+  return <form className="searchbox" role="search" aria-label={label}
+    onSubmit={event => { event.preventDefault(); onSubmit?.(); }}>
+    <Search size={20} aria-hidden="true" />
+    <input ref={input} aria-label={label} placeholder="Search apps, services, or platforms…" value={query}
+      onChange={event => onChange(event.target.value)} />
+    {query ? <button type="button" aria-label="Clear search" onClick={() => { onChange(""); input.current?.focus(); }}>
+      <X size={16} aria-hidden="true" />
+    </button> : shortcut && <kbd aria-hidden="true">/</kbd>}
+  </form>;
+}
+
 export default function Directory({ apps }: { apps: Listing[] }) {
   const [category, setCategory] = useState("All apps");
   const [platform, setPlatform] = useState("");
@@ -135,7 +154,8 @@ export default function Directory({ apps }: { apps: Listing[] }) {
   const [suggest, setSuggest] = useState(false);
   const [showcaseId, setShowcaseId] = useState(showcase[0].id);
   const section = useRef<HTMLElement>(null);
-  const search = useRef<HTMLInputElement>(null);
+  const heroSearch = useRef<HTMLInputElement>(null);
+  const directorySearch = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function readSaved() {
@@ -148,7 +168,7 @@ export default function Directory({ apps }: { apps: Listing[] }) {
     function shortcuts(event: KeyboardEvent) {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !document.querySelector("dialog[open]") &&
           !(event.target instanceof HTMLElement && event.target.closest("input,select,textarea,[contenteditable]"))) {
-        event.preventDefault(); search.current?.focus();
+        event.preventDefault(); directorySearch.current?.focus();
       }
     }
     readSaved(); readLink();
@@ -188,6 +208,10 @@ export default function Directory({ apps }: { apps: Listing[] }) {
     setCategory("All apps"); setPlatform(""); setSource(""); setQuery(""); setLimit(9);
   }
   function jump() { section.current?.scrollIntoView({ block: "start" }); }
+  function updateSearch(value: string) {
+    setQuery(value);
+    setLimit(9);
+  }
   function navigate(onlySaved: boolean, nextCategory = categories[0].name) {
     clearFilters(); setCategory(nextCategory); setSavedOnly(onlySaved); jump();
   }
@@ -228,11 +252,8 @@ export default function Directory({ apps }: { apps: Listing[] }) {
           <div className="eyebrow"><AudioLines size={19} />{apps.length} open-source music apps</div>
           <h1 id="hero-title">Play it<br/><em>your way.</em></h1>
           <p>Find a player for your streaming service, your own files, or the music server you run.</p>
-          <form className="searchbox" role="search" onSubmit={e => { e.preventDefault(); jump(); }}>
-            <Search size={20} aria-hidden="true"/><input ref={search} aria-label="Search the directory" placeholder="Search apps or services…" value={query}
-              onChange={e => { setQuery(e.target.value); setLimit(9); }} />
-            {query ? <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); search.current?.focus(); }}><X size={16}/></button> : <kbd aria-hidden="true">/</kbd>}
-          </form>
+          <AppSearch input={heroSearch} label="Search the directory" query={query} onChange={updateSearch}
+            onSubmit={() => { jump(); directorySearch.current?.focus({ preventScroll: true }); }} />
           <div className="hero-shortcuts" aria-label="Browse by listening setup">
             {categories.slice(1).map(({ name, icon: Icon }) =>
               <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
@@ -262,6 +283,7 @@ export default function Directory({ apps }: { apps: Listing[] }) {
         <div className="section-title"><h2 id="directory-title">{savedOnly ? "Saved apps" : "Explore the directory"}</h2>
           <span className="total" aria-live="polite">{filtered.length} {filtered.length === 1 ? "app" : "apps"}</span>
         </div>
+        <AppSearch input={directorySearch} label="Search apps" query={query} onChange={updateSearch} shortcut />
         <div className="category-bar" aria-label="Categories">
           {directoryCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
             onClick={() => { setCategory(name); setLimit(9); }}><Icon size={16} />{name}</button>)}

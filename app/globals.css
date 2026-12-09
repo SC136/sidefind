@@ -198,6 +198,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 }
 .directory{border-top:1px solid var(--line);padding:2rem 0 3.7rem;scroll-margin-top:1rem}
 .section-title{gap:.8rem;align-items:center}
+.directory > .searchbox {margin-top: 1rem}
 .section-title h2,.suggest-dialog h2{font-size:clamp(2rem,3.2vw,3.1rem);line-height:1.08;letter-spacing:-.045em}
 .total{font:600 .8rem/1 var(--body);border:1px solid var(--line);border-radius:100px;padding:.42rem .62rem;color:#55584d;white-space:nowrap}
 .category-bar{display:flex;gap:.46rem;flex-wrap:wrap;margin:1.4rem 0 1.05rem}
