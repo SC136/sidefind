@@ -1,0 +1,37 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const catalog = new URL("../catalog/", import.meta.url);
+const listings = ["library", "streaming", "selfhosted"].flatMap(name =>
+  JSON.parse(readFileSync(new URL(name + ".json", catalog), "utf8"))
+);
+const officialRepos = {
+  audacious: "audacious-media-player/audacious",
+  audiotube: "KDE/audiotube",
+  elisa: "KDE/elisa",
+  "fossify-music-player": "FossifyOrg/Music-Player",
+  metrolist: "MetrolistGroup/Metrolist",
+  nuclear: "nukeop/nuclear",
+  vlc: "videolan/vlc",
+};
+const targets = listings.flatMap(({ id, url }) => {
+  const repo = officialRepos[id] ?? /^https:\/\/github\.com\/([^/]+\/[^/#?]+)\/?$/.exec(url)?.[1];
+  if (!repo) return [];
+  const [owner, name] = repo.split("/");
+  const key = id.replaceAll("-", "_");
+  return [{ id, key, query: `${key}: repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}) { nameWithOwner stargazerCount }` }];
+});
+const query = `{ ${targets.map(target => target.query).join("\n")} }`;
+const result = JSON.parse(execFileSync("rtk", ["gh", "api", "graphql", "-f", `query=${query}`], { encoding: "utf8" }));
+const repos = Object.fromEntries(targets.map(({ id, key }) => {
+  const repo = result.data?.[key];
+  if (!repo?.nameWithOwner || !Number.isSafeInteger(repo.stargazerCount) || repo.stargazerCount < 0) {
+    throw new Error(`Missing verified star count for ${id}.`);
+  }
+  return [id, { repo: repo.nameWithOwner, stars: repo.stargazerCount }];
+}).sort(([a], [b]) => a.localeCompare(b)));
+writeFileSync(new URL("github-stars.json", catalog), JSON.stringify({
+  checkedAt: new Date().toISOString(),
+  repos,
+}, null, 2) + "\n");
+console.log(`Fetched GitHub stars for ${targets.length} of ${listings.length} listings.`);

@@ -1,0 +1,10 @@
+/.next/
+/.env*
+/.openai/
+/vite.config.ts
+/.sites-runtime/
+/.wrangler/
+/dist/
+/outputs/
+/debug.log
+/*.tsbuildinfo

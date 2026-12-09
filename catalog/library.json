@@ -1,0 +1,370 @@
+[
+  {
+    "id": "mornye",
+    "website": "https://mornye.com/",
+    "sourcePlatforms": {
+      "Subsonic": [
+        "Android",
+        "iOS"
+      ],
+      "OpenSubsonic": [
+        "Android",
+        "iOS"
+      ]
+    },
+    "name": "Mornye",
+    "summary": "Play a hi-res personal library with synced lyrics, or connect to a Subsonic server on mobile.",
+    "categories": [
+      "Personal library",
+      "Self-hosted",
+      "Tried & Tested"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Subsonic",
+      "OpenSubsonic",
+      "WebDAV",
+      "SMB"
+    ],
+    "price": "Free",
+    "account": "No account for local files. Private servers use their own credentials.",
+    "offline": "Plays local files offline. Community extensions add online metadata and lyrics sources.",
+    "maintenance": "Mobile v5.5.1 released December 2026.",
+    "url": "https://github.com/mornyeapp/Mornye",
+    "checked": "2026-12-08",
+    "image": "/media/mornye.webp",
+    "screenshotSource": "https://mornye.com/",
+    "license": {
+      "name": "LGPL-3.0-only",
+      "url": "https://github.com/mornyeapp/Mornye/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "vlc",
+    "name": "VLC",
+    "summary": "Open audio files, discs or a network stream in a player that runs on phones and desktops.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Network streams",
+      "Audio CDs"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Local files play offline. Desktop builds also play audio CDs.",
+    "maintenance": "Desktop v3.0.24 released September 2026.",
+    "url": "https://www.videolan.org/vlc/",
+    "checked": "2026-12-08",
+    "image": "/media/vlc.webp",
+    "screenshotSource": "https://www.videolan.org/vlc/download-android.html",
+    "license": {
+      "name": "GPL-2.0-or-later",
+      "url": "https://github.com/videolan/vlc/blob/master/COPYING"
+    }
+  },
+  {
+    "id": "amberol",
+    "name": "Amberol",
+    "summary": "Drop files into a compact GNOME player whose colors follow the album artwork.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Plays files from local storage offline.",
+    "maintenance": "Version 2026.1 released April 2026.",
+    "url": "https://apps.gnome.org/Amberol/",
+    "checked": "2026-12-08",
+    "image": "/media/amberol.webp",
+    "screenshotSource": "https://apps.gnome.org/Amberol/",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://gitlab.gnome.org/World/amberol/-/blob/main/LICENSES/GPL-3.0-or-later.txt"
+    },
+    "sourceUrl": "https://gitlab.gnome.org/World/amberol"
+  },
+  {
+    "id": "elisa",
+    "name": "Elisa",
+    "summary": "Browse your collection by artist or album, then put the artwork on display with Party Mode.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "Android"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No account needed for local playback.",
+    "offline": "Local files play offline.",
+    "maintenance": "KDE released v26.08.3 in November 2026.",
+    "url": "https://apps.kde.org/elisa/",
+    "checked": "2026-12-08",
+    "image": "/media/elisa.webp",
+    "screenshotSource": "https://apps.kde.org/elisa/",
+    "license": {
+      "name": "LGPL-3.0-or-later",
+      "url": "https://github.com/KDE/elisa/blob/master/COPYING"
+    }
+  },
+  {
+    "id": "audacious",
+    "name": "Audacious",
+    "summary": "Queue folders, play CDs and switch between a classic Winamp skin and a modern interface.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "sources": [
+      "Local files",
+      "Audio CDs",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No account needed for local playback.",
+    "offline": "Local files and audio CDs play offline.",
+    "maintenance": "Version 4.6.2 released October 2026.",
+    "url": "https://audacious-media-player.org/",
+    "checked": "2026-12-08",
+    "image": "/media/audacious.webp",
+    "screenshotSource": "https://audacious-media-player.org/",
+    "license": {
+      "name": "BSD-2-Clause",
+      "url": "https://github.com/audacious-media-player/audacious/blob/master/COPYING"
+    }
+  },
+  {
+    "id": "fossify-music-player",
+    "name": "Fossify Music Player",
+    "summary": "Organize an Android music library with playlists, queue controls, widgets and a sleep timer.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Plays music stored on the device offline.",
+    "maintenance": "Version 1.8.6 released November 2026.",
+    "url": "https://www.fossify.org/apps/music-player",
+    "checked": "2026-12-08",
+    "image": "/media/fossify-music-player.webp",
+    "screenshotSource": "https://www.fossify.org/apps/music-player",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/FossifyOrg/Music-Player/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry Music Player",
+    "summary": "Organize a desktop music collection with tag editing, bit-perfect Linux playback, and Subsonic streaming.",
+    "categories": [
+      "Personal library",
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "sources": [
+      "Local files",
+      "Subsonic"
+    ],
+    "price": "Free on Linux; sponsor builds for Windows and macOS",
+    "account": "No account for local playback. Private servers may require credentials.",
+    "offline": "Plays local files offline.",
+    "maintenance": "1.2.31 released in October 2026.",
+    "url": "https://github.com/strawberrymusicplayer/strawberry",
+    "checked": "2026-12-08",
+    "image": "/media/strawberry.webp",
+    "screenshotSource": "https://www.strawberrymusicplayer.org/",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://github.com/strawberrymusicplayer/strawberry/blob/master/COPYING"
+    },
+    "website": "https://www.strawberrymusicplayer.org/"
+  },
+  {
+    "id": "quodlibet",
+    "name": "Quod Libet",
+    "summary": "Build large local libraries with tag editing, advanced search, and flexible browsing views.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "Local playback works without an account.",
+    "offline": "Plays local files offline.",
+    "maintenance": "4.7.1 released in May 2025.",
+    "url": "https://github.com/quodlibet/quodlibet",
+    "checked": "2026-12-08",
+    "image": "/media/quodlibet.webp",
+    "screenshotSource": "https://quodlibet.readthedocs.io/en/latest/screenshots.html",
+    "license": {
+      "name": "GPL-2.0-or-later",
+      "url": "https://github.com/quodlibet/quodlibet/blob/main/COPYING"
+    },
+    "website": "https://quodlibet.readthedocs.io"
+  },
+  {
+    "id": "gramophone",
+    "name": "Gramophone",
+    "summary": "Play your Android library with Material You colors and word-by-word lyrics.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required for local playback.",
+    "offline": "Plays local files offline.",
+    "maintenance": "1.1.2 released in August 2026.",
+    "url": "https://github.com/FoedusProgramme/Gramophone",
+    "checked": "2026-12-08",
+    "image": "/media/gramophone.webp",
+    "screenshotSource": "https://github.com/FoedusProgramme/Gramophone",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/FoedusProgramme/Gramophone/blob/beta/LICENSE"
+    }
+  },
+  {
+    "id": "retro-music",
+    "name": "Retro Music Player",
+    "summary": "Browse local music by folder and switch between now-playing layouts with synced lyrics.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free builds available",
+    "account": "No account required for local playback.",
+    "offline": "Plays local files offline.",
+    "maintenance": "7.0.3 released in August 2026.",
+    "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
+    "checked": "2026-12-08",
+    "image": "/media/retro-music.webp",
+    "screenshotSource": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/dev/LICENSE.md"
+    },
+    "website": "https://retromusic.app"
+  },
+  {
+    "id": "kew",
+    "name": "kew",
+    "summary": "Play a local library from the terminal with album art, lyrics, and a visualizer.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Android",
+      "Windows"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required for local playback.",
+    "offline": "Plays local files offline.",
+    "maintenance": "4.4.3 released in November 2026.",
+    "url": "https://github.com/ravachol/kew",
+    "checked": "2026-12-08",
+    "image": "/media/kew.webp",
+    "screenshotSource": "https://kewplayer.com/",
+    "license": {
+      "name": "GPL-2.0-or-later",
+      "url": "https://github.com/ravachol/kew/blob/main/LICENSE"
+    },
+    "website": "https://kewplayer.com"
+  },
+  {
+    "id": "pixelplayeross",
+    "name": "PixelPlayerOSS",
+    "website": "https://pixelplayer.netlify.app/oss",
+    "summary": "An Android player for local music, Navidrome, and Jellyfin with gapless playback, crossfade, and synced lyrics.",
+    "categories": [
+      "Personal library",
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files",
+      "Navidrome",
+      "Subsonic",
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "No account for local files. Sign in to stream from your own server.",
+    "offline": "Plays local files and supports offline downloads from compatible servers.",
+    "maintenance": "v0.4.0 released in October 2026.",
+    "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS",
+    "checked": "2026-12-08",
+    "image": "/media/pixelplayeross.webp",
+    "screenshotSource": "https://github.com/PixelPlayerHQ/PixelPlayerOSS#readme",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS/blob/main/LICENSE"
+    }
+  }
+]

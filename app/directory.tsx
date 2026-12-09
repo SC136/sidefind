@@ -1,0 +1,360 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import Credits from "./credits";
+import {
+  AudioLines, Bookmark, Check, ChevronDown, Disc3, Grid2X2, HardDrive,
+  ExternalLink, Headphones, Info, Layers, MonitorSmartphone, Plus, Radio, Search, Server, Star, X,
+} from "lucide-react";
+
+type Listing = {
+  id: string; name: string; summary: string; categories: string[]; platforms: string[];
+  sources: string[]; sourcePlatforms?: Record<string, string[]>; price: string; account: string; offline: string; maintenance: string;
+  url: string; website?: string; checked: string; image: string | null; screenshotSource: string | null;
+  github?: { repo: string; stars: number };
+  license: { name: string; url: string };
+  sourceUrl?: string;
+};
+const triedAndTested = "Tried & Tested";
+const categories = [
+  { name: "All apps", icon: Grid2X2 }, { name: "Streaming clients", icon: Radio },
+  { name: "Personal library", icon: HardDrive }, { name: "Self-hosted", icon: Server },
+  { name: "Multi-source", icon: Layers },
+];
+const directoryCategories = [...categories, { name: triedAndTested, icon: Check }];
+const showcase = [
+  { id: "mornye", caption: "Local files", style: "local", icon: HardDrive },
+  { id: "metrolist", caption: "YouTube Music", style: "stream", icon: Radio },
+  { id: "feishin", caption: "Self-hosted", style: "server", icon: Server },
+];
+const colors = ["mint", "lilac", "amber", "blue", "coral", "sage"];
+const featuredColors: Record<string, string> = { mornye: "peach", metrolist: "lilac", feishin: "sage" };
+const allPlatforms = ["Android", "iOS", "Windows", "macOS", "Linux", "Web"];
+const normalize = (value: string) => value.trim().toLocaleLowerCase();
+const byName = (a: Listing, b: Listing) => a.name.localeCompare(b.name, "en");
+const formatStars = new Intl.NumberFormat("en-US");
+
+function RecordMark() {
+  return <span className="record-mark" aria-hidden="true"><i /></span>;
+}
+
+function Art({ app, color, detail = false }: { app: Listing; color: string; detail?: boolean }) {
+  function setOrientation(img: HTMLImageElement | null) {
+    if (img?.naturalWidth) img.classList.toggle("portrait", img.naturalHeight > img.naturalWidth);
+  }
+  return <div className={`artwork ${color} ${detail ? "full-art" : ""}`}>
+    {app.image
+      ? <img className="app-shot" src={app.image} alt={detail ? `${app.name} app screenshot` : ""} loading={detail ? "eager" : "lazy"} decoding="async"
+          ref={setOrientation} onLoad={e => setOrientation(e.currentTarget)} />
+      : <div className="type-art" aria-hidden="true"><span>{app.name}</span><Disc3 size={100} /></div>}
+  </div>;
+}
+
+function Dialog({ titleId, onDismiss, className = "", children }: { titleId: string; onDismiss: () => void; className?: string; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const opener = document.activeElement;
+    const element = dialog.current!;
+    element.showModal();
+    const scroll = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      element.close();
+      document.body.style.overflow = scroll;
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, []);
+  return <dialog ref={dialog} aria-labelledby={titleId} className={className}
+    onCancel={e => { e.preventDefault(); onDismiss(); }}
+    onClick={e => { if (e.target === e.currentTarget) {
+      const box = e.currentTarget.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) onDismiss();
+    } }}>
+    <button className="circle-button dismiss" aria-label="Close dialog" onClick={onDismiss}><X size={19} /></button>
+    {children}
+  </dialog>;
+}
+
+function Suggest({ close }: { close: () => void }) {
+  const [state, setState] = useState<"idle" | "sending" | "received">("idle");
+  const [error, setError] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state === "sending") return;
+    const form = new FormData(event.currentTarget);
+    setError(""); setState("sending");
+    try {
+      const response = await fetch("/api/suggestions", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(form)),
+      });
+      const result = await response.json() as { received?: boolean; error?: string };
+      if (!response.ok || !result.received) throw new Error(result.error || "Try again in a moment.");
+      setState("received");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Your suggestion could not be saved.");
+      setState("idle");
+    }
+  }
+  return <Dialog titleId="suggest-title" onDismiss={close} className="suggest-dialog">
+    {state === "received" ? <div className="thanks">
+      <Check size={32} /><h2 id="suggest-title">Suggestion received.</h2>
+      <p>Your app is in the review queue.</p><button className="dark-btn" onClick={close}>Back to the directory</button>
+    </div> : <><h2 id="suggest-title">Suggest an app</h2>
+      <p>Know a music player we missed? Send its official project link.</p>
+      <form onSubmit={submit}>
+        <label>App name<input name="name" maxLength={100} required autoFocus /></label>
+        <label>Official website or repository<input name="url" type="url" placeholder="https://" maxLength={2048} required /></label>
+        <label>What makes it worth a listen? <small>(optional)</small><textarea name="note" maxLength={600} rows={3} /></label>
+        {error && <p role="alert">{error}</p>}
+        <button className="dark-btn" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send suggestion"}</button>
+      </form></>}
+  </Dialog>;
+}
+
+function SelectFilter({ label, ariaLabel = label, value, set, options, icon }: {
+  label: string; ariaLabel?: string; value: string; set: (value: string) => void; options: string[]; icon?: ReactNode;
+}) {
+  return <label className="select-control">{icon}
+    <select aria-label={ariaLabel} value={value} onChange={e => set(e.target.value)}>
+      <option value="">{label}</option>{options.map(o => <option key={o}>{o}</option>)}
+    </select><ChevronDown size={14} aria-hidden="true" />
+  </label>;
+}
+
+export default function Directory({ apps }: { apps: Listing[] }) {
+  const [category, setCategory] = useState("All apps");
+  const [platform, setPlatform] = useState("");
+  const [source, setSource] = useState("");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("");
+  const [limit, setLimit] = useState(9);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [detail, setDetail] = useState("");
+  const [suggest, setSuggest] = useState(false);
+  const [showcaseId, setShowcaseId] = useState(showcase[0].id);
+  const section = useRef<HTMLElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function readSaved() {
+      try {
+        const value = JSON.parse(localStorage.getItem("sleeve-index:saved") || "[]");
+        if (Array.isArray(value)) setSaved(value.filter(id => typeof id === "string" && apps.some(a => a.id === id)));
+      } catch { /* Browser storage can be unavailable. */ }
+    }
+    function readLink() { setDetail(new URL(location.href).searchParams.get("app") || ""); }
+    function shortcuts(event: KeyboardEvent) {
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !document.querySelector("dialog[open]") &&
+          !(event.target instanceof HTMLElement && event.target.closest("input,select,textarea,[contenteditable]"))) {
+        event.preventDefault(); search.current?.focus();
+      }
+    }
+    readSaved(); readLink();
+    window.addEventListener("storage", readSaved);
+    window.addEventListener("popstate", readLink);
+    window.addEventListener("keydown", shortcuts);
+    return () => {
+      window.removeEventListener("storage", readSaved);
+      window.removeEventListener("popstate", readLink);
+      window.removeEventListener("keydown", shortcuts);
+    };
+  }, [apps]);
+
+  function showApp(id: string) {
+    const url = new URL(location.href);
+    if (id) {
+      url.searchParams.set("app", id);
+      history.pushState({ sleeveDetail: true }, "", url);
+    } else if (history.state?.sleeveDetail) {
+      history.back();
+    } else {
+      url.searchParams.delete("app"); history.replaceState(null, "", url);
+    }
+    setDetail(id);
+  }
+  function openListing(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showApp(id);
+  }
+  function toggleSave(id: string) {
+    const next = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+    setSaved(next);
+    try { localStorage.setItem("sleeve-index:saved", JSON.stringify(next)); } catch { /* Keep session bookmarks usable. */ }
+  }
+  function clearFilters() {
+    setCategory("All apps"); setPlatform(""); setSource(""); setQuery(""); setLimit(9);
+  }
+  function jump() { section.current?.scrollIntoView({ block: "start" }); }
+  function navigate(onlySaved: boolean, nextCategory = categories[0].name) {
+    clearFilters(); setCategory(nextCategory); setSavedOnly(onlySaved); jump();
+  }
+  const sources = [...new Set(apps.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
+  const ordered = [...apps].sort((a,b) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a,b));
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const filtered = ordered.filter(a => (!savedOnly || saved.includes(a.id)) &&
+    (category === "All apps" || a.categories.includes(category)) && (!platform || a.platforms.includes(platform)) &&
+    (!source || a.sources.includes(source)) &&
+    (!platform || !source || (a.sourcePlatforms?.[source] ?? a.platforms).includes(platform)) &&
+    terms.every(term => normalize([a.name, a.summary, ...a.categories, ...a.sources, ...a.platforms].join(" ")).includes(term)));
+  if (sort === "Name A–Z") filtered.sort(byName);
+  if (sort === "Name Z–A") filtered.sort((a,b) => byName(b,a));
+  const hasFilters = category !== "All apps" || !!platform || !!source || !!query;
+  const active = apps.find(app => app.id === detail);
+  const projectIsGitHub = active && new URL(active.url).hostname === "github.com";
+  const website = active?.website ?? (active && !projectIsGitHub ? active.url : undefined);
+  const repoUrl = active?.github ? `https://github.com/${active.github.repo}` : projectIsGitHub ? active.url : undefined;
+  const selection = showcase.find(pick => pick.id === showcaseId) ?? showcase[0];
+  const featured = apps.find(app => app.id === selection.id);
+  const colorFor = (a: Listing) => featuredColors[a.id] ?? colors[apps.indexOf(a) % colors.length];
+
+  return <>
+    <a className="skip" href="#directory">Skip to directory</a>
+    <header className="topbar"><div className="wrap nav-inner">
+      <a href="/" className="wordmark" aria-label="Sidefind home"><RecordMark />Sidefind</a>
+      <nav aria-label="Main navigation">
+        <button className={`nav-link ${!savedOnly ? "current" : ""}`} onClick={() => navigate(false)}>Directory</button>
+        <button className={`nav-link saved-nav ${savedOnly ? "current" : ""}`} onClick={() => navigate(true)}>
+          <Bookmark size={17} />Saved{saved.length > 0 && <span>{saved.length}</span>}
+        </button>
+        <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest an app</button>
+      </nav>
+    </div></header>
+    <main>
+      <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="eyebrow"><AudioLines size={19} />{apps.length} open-source music apps</div>
+          <h1 id="hero-title">Play it<br/><em>your way.</em></h1>
+          <p>Find a player for your streaming service, your own files, or the music server you run.</p>
+          <form className="searchbox" role="search" onSubmit={e => { e.preventDefault(); jump(); }}>
+            <Search size={20} aria-hidden="true"/><input ref={search} aria-label="Search the directory" placeholder="Search apps or services…" value={query}
+              onChange={e => { setQuery(e.target.value); setLimit(9); }} />
+            {query ? <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); search.current?.focus(); }}><X size={16}/></button> : <kbd aria-hidden="true">/</kbd>}
+          </form>
+          <div className="hero-shortcuts" aria-label="Browse by listening setup">
+            {categories.slice(1).map(({ name, icon: Icon }) =>
+              <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
+          </div>
+        </div>
+        {featured && <div className="hero-showcase" aria-label="Featured players">
+          <div className={`showcase-screen showcase-${selection.style}`}>
+            <div className="showcase-copy">
+              <span><selection.icon size={16} />{selection.caption}</span>
+              <h2>{featured.name}</h2>
+              <a href={`?app=${featured.id}`} onClick={e => openListing(e, featured.id)}><Info size={16} />App details</a>
+            </div>
+            {featured.image && <img key={featured.id} src={featured.image}
+              alt={`${featured.name} app screenshot`} fetchPriority={featured.id === showcase[0].id ? "high" : "auto"} />}
+          </div>
+          <div className="showcase-switch" role="group" aria-label="Choose a featured app">
+            {showcase.map(({ id, icon: Icon }) => {
+              const app = apps.find(entry => entry.id === id);
+              return app && <button key={id} aria-pressed={id === showcaseId} onClick={() => setShowcaseId(id)}>
+                <Icon size={17} />{app.name}
+              </button>;
+            })}
+          </div>
+        </div>}
+      </section>
+      <section className="directory wrap" id="directory" ref={section} aria-labelledby="directory-title">
+        <div className="section-title"><h2 id="directory-title">{savedOnly ? "Saved apps" : "Explore the directory"}</h2>
+          <span className="total" aria-live="polite">{filtered.length} {filtered.length === 1 ? "app" : "apps"}</span>
+        </div>
+        <div className="category-bar" aria-label="Categories">
+          {directoryCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
+            onClick={() => { setCategory(name); setLimit(9); }}><Icon size={16} />{name}</button>)}
+        </div>
+        <div className="filter-row"><div className="filters">
+          <SelectFilter label="All platforms" value={platform} set={v => { setPlatform(v); setLimit(9); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
+          <SelectFilter label="All sources" value={source} set={v => { setSource(v); setLimit(9); }} options={sources} icon={<Layers size={16} />} />
+          {hasFilters && <button className="reset" onClick={clearFilters}>Clear filters</button>}
+        </div><div className="sort"><span>Sort by</span><SelectFilter label="GitHub stars" ariaLabel="Sort apps" value={sort}
+          set={value => { setSort(value); setLimit(9); }} options={["Name A–Z","Name Z–A"]}/></div></div>
+        <div className="card-grid">
+          {filtered.slice(0,limit).map(app => {
+            const CategoryIcon = categories.find(item => item.name === app.categories[0])?.icon ?? Grid2X2;
+            return <article className={`app-card ${colorFor(app)}`} key={app.id}>
+              <div className="card-sleeve">
+                <div className="card-media">
+                  <Art app={app} color={colorFor(app)} />
+                  <span className="card-category"><CategoryIcon size={14} aria-hidden="true" />{app.categories[0]}</span>
+                  {app.categories.includes(triedAndTested) && <span className="card-category tried-badge">
+                    <Check size={14} aria-hidden="true" />{triedAndTested}
+                  </span>}
+                </div>
+                <button className="circle-button save" aria-label={`${saved.includes(app.id) ? "Unsave" : "Save"} ${app.name}`} aria-pressed={saved.includes(app.id)}
+                  onClick={() => toggleSave(app.id)}><Bookmark size={17} fill={saved.includes(app.id) ? "currentColor" : "none"}/></button>
+                <div className="card-info">
+                  <div className="card-title"><h3><a href={`?app=${encodeURIComponent(app.id)}`}
+                    onClick={e => openListing(e, app.id)}>{app.name}</a></h3>
+                    <div className="price"><span>{app.price}</span>{app.github && <span className="repo-stars"
+                      aria-label={`${formatStars.format(app.github.stars)} GitHub stars`} title="GitHub stars">
+                      <Star size={13} aria-hidden="true" />{formatStars.format(app.github.stars)}
+                    </span>}</div>
+                  </div>
+                  <p>{app.summary}</p>
+                </div>
+              </div>
+              <div className="card-meta">
+                <div><MonitorSmartphone size={15} aria-hidden="true" />{app.platforms.join(" · ")}</div>
+                <div><Layers size={15} aria-hidden="true" />{app.sources.slice(0,3).join(" · ")}{app.sources.length > 3 ? ` +${app.sources.length - 3}` : ""}</div>
+              </div>
+            </article>;
+          })}
+        </div>
+        {filtered.length === 0 && <div className="empty"><Headphones size={32}/><h3>{savedOnly && !saved.length ? "Your saved shelf is empty." : "No matching apps."}</h3>
+          <p>{savedOnly && !saved.length ? "Use the bookmark on an app to keep it here." : "Try another search, platform, or source."}</p>
+          <button className="dark-btn" onClick={() => savedOnly && !saved.length ? navigate(false) : clearFilters()}>{savedOnly && !saved.length ? "Browse the directory" : "Clear filters"}</button></div>}
+        {filtered.length > limit && <div className="load"><button className="outline-btn" onClick={() => setLimit(v => v + 9)}>Show more apps <Plus size={16}/></button></div>}
+      </section>
+    </main>
+    <footer>
+      <div className="wrap"><a href="/" className="wordmark"><RecordMark/>Sidefind</a><button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15}/></button></div>
+      <Credits />
+    </footer>
+    {active && <Dialog titleId="detail-title" onDismiss={() => showApp("")} className={`detail-dialog ${colorFor(active)}`}>
+      <div className="detail-layout">
+        <div className="detail-cover">
+          <div className="detail-categories">
+            {active.categories.map(name => <span key={name} className={name === triedAndTested ? "detail-tested" : undefined}>
+              {name === triedAndTested && <Check size={14} aria-hidden="true" />}{name}
+            </span>)}
+          </div>
+          <h2 id="detail-title">{active.name}</h2>
+          <Art app={active} color={colorFor(active)} detail />
+          <div className="detail-caption">
+            <span><Disc3 size={16} aria-hidden="true" />{active.price}</span>
+            {active.github && <span><Star size={15} aria-hidden="true" />{formatStars.format(active.github.stars)} GitHub stars</span>}
+          </div>
+        </div>
+        <div className="detail-body">
+          <p>{active.summary}</p>
+          <dl className="detail-compatibility">
+            <div><dt><MonitorSmartphone size={16} aria-hidden="true" />Platforms</dt>
+              <dd>{active.platforms.map(platform => <span key={platform}>{platform}</span>)}</dd></div>
+            <div><dt><Layers size={16} aria-hidden="true" />Sources</dt>
+              <dd>{active.sources.map(source => <span key={source}>{source}</span>)}</dd></div>
+          </dl>
+          <dl className="detail-facts">
+            <div><dt>Open-source license</dt><dd><a href={active.license.url} target="_blank" rel="noreferrer">{active.license.name}</a></dd></div>
+            <div><dt>Account</dt><dd>{active.account}</dd></div>
+            <div><dt>Offline listening</dt><dd>{active.offline}</dd></div>
+            <div><dt>Maintenance</dt><dd>{active.maintenance}</dd></div>
+          </dl>
+          <div className="detail-actions">
+            {website && <a href={website} className="dark-btn" target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" />Official website</a>}
+            {repoUrl && <a href={repoUrl} className={website ? "outline-btn" : "dark-btn"} target="_blank" rel="noreferrer">
+              GitHub repository
+            </a>}
+            {active.sourceUrl && <a href={active.sourceUrl} className="outline-btn" target="_blank" rel="noreferrer">Source code</a>}
+            <button className="outline-btn" aria-pressed={saved.includes(active.id)} onClick={() => toggleSave(active.id)}><Bookmark size={16}/>{saved.includes(active.id) ? "Saved" : "Save app"}</button></div>
+          <div className="checked">Last checked {new Date(active.checked+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+            {active.screenshotSource && <> · <a href={active.screenshotSource} target="_blank" rel="noreferrer">Screenshot source</a></>}</div>
+        </div>
+      </div>
+    </Dialog>}
+    {suggest && <Suggest close={() => setSuggest(false)} />}
+  </>;
+}

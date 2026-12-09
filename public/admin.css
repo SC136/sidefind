@@ -1,0 +1,20 @@
+:root { color-scheme: dark; background: #192a23; color: #fff8e8; font: 1rem/1.5 system-ui, sans-serif }
+body { margin: 0 }
+main { box-sizing: border-box; max-width: 54rem; padding: 2rem 1rem; margin: auto }
+.brand { color: #ffad78; font-weight: 750 }
+h1 { margin: .45em 0 .1em; font-size: clamp(2rem,7vw,3.75rem); line-height: 1.05; letter-spacing: -.05em }
+h2 { margin: 0; overflow-wrap: anywhere }
+p { overflow-wrap: anywhere }
+a { color: #ffd0ae }
+nav, form, article header { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center }
+nav { margin: 1.3rem 0 }
+nav a, article header span, button { border: 1px solid #849989; padding: .33rem .65rem; border-radius: 6px }
+nav a[aria-current], button { background: #ffad78; color: #192a23; border-color: #ffad78; font-weight: 700 }
+article { padding: 1rem; margin: .7rem 0; border: 1px solid #849989; border-radius: 10px; background: #263b30 }
+article header { justify-content: space-between }
+time { color: #d5decc; font-size: .85rem }
+.note { white-space: pre-wrap }
+select, button { font: inherit }
+select { padding: .33rem; border-radius: 5px }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid #fff8e8; outline-offset: 3px }

@@ -1,0 +1,383 @@
+[
+  {
+    "id": "metrolist",
+    "name": "Metrolist",
+    "summary": "Play YouTube Music and invite friends to a synchronized listening session.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "A Google account is optional. Sign in to sync your library.",
+    "offline": "Download tracks for offline listening on Android.",
+    "maintenance": "14.1.0 released December 3, 2026.",
+    "url": "https://metrolist.cc",
+    "checked": "2026-12-08",
+    "image": "/media/metrolist.webp",
+    "screenshotSource": "https://metrolist.cc",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "spotube",
+    "website": "https://spotube.org/",
+    "name": "Spotube",
+    "summary": "Choose separate plugins for music discovery, playlists and audio playback.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Plugins",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Sign-in depends on the plugins you choose.",
+    "offline": "Download tracks with their metadata for offline listening.",
+    "maintenance": "6.2.0 released December 8, 2026.",
+    "url": "https://github.com/team-spotube/spotube",
+    "checked": "2026-12-08",
+    "image": "/media/spotube.webp",
+    "screenshotSource": "https://github.com/team-spotube/spotube/blob/master/assets/screenshots/home-desktop-dark.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/team-spotube/spotube/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "pear-desktop",
+    "name": "Pear Desktop",
+    "summary": "Bring YouTube Music to your desktop with a mini player, custom themes and optional plugins.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Sign in to YouTube Music to access your personal library.",
+    "offline": "The downloader plugin saves songs as local files.",
+    "maintenance": "3.12.1 released November 15, 2026.",
+    "url": "https://github.com/pear-devs/pear-desktop",
+    "checked": "2026-12-08",
+    "image": "/media/pear-desktop.webp",
+    "screenshotSource": "https://github.com/pear-devs/pear-desktop/blob/master/web/screenshot.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/pear-devs/pear-desktop/blob/master/license"
+    }
+  },
+  {
+    "id": "innertune",
+    "name": "InnerTune",
+    "summary": "An Android player for YouTube Music with synced lyrics, adjustable playback speed and Android Auto.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "Supports YouTube Music sign-in.",
+    "offline": "Cache or download tracks for offline listening.",
+    "maintenance": "Latest release was 0.5.10 on September 1, 2024.",
+    "url": "https://github.com/z-huang/InnerTune",
+    "checked": "2026-12-08",
+    "image": "/media/innertune.webp",
+    "screenshotSource": "https://github.com/z-huang/InnerTune#screenshots",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/z-huang/InnerTune/blob/dev/LICENSE"
+    }
+  },
+  {
+    "id": "muffon",
+    "website": "https://muffon.netlify.app/",
+    "name": "muffon",
+    "summary": "Browse artists across music services and collect tracks from different sources into one playlist.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "SoundCloud",
+      "Bandcamp",
+      "Deezer",
+      "YouTube Music",
+      "Audius"
+    ],
+    "price": "Free",
+    "account": "Listen without signing in. Some library and social features need an account.",
+    "offline": "Supports offline listening. The app does not offer track downloads.",
+    "maintenance": "2.5.0 released October 24, 2026.",
+    "url": "https://github.com/staniel359/muffon",
+    "checked": "2026-12-08",
+    "image": "/media/muffon.webp",
+    "screenshotSource": "https://github.com/staniel359/muffon",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/staniel359/muffon/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "nuclear",
+    "name": "Nuclear",
+    "summary": "Pick a streaming source for each track and mix sources in the same playlist.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Install a streaming plugin to listen. Account requirements depend on the provider.",
+    "offline": "The setup guide covers online streaming. Offline playback is undocumented.",
+    "maintenance": "1.58.0 released December 4, 2026.",
+    "url": "https://nuclearplayer.com",
+    "checked": "2026-12-08",
+    "image": "/media/nuclear.webp",
+    "screenshotSource": "https://github.com/nukeop/nuclear#screenshots",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/nukeop/nuclear/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "spotify-player",
+    "name": "spotify_player",
+    "summary": "Browse Spotify from a terminal and control playback on Spotify Connect devices.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android"
+    ],
+    "sources": [
+      "Spotify"
+    ],
+    "price": "Free",
+    "account": "Requires a Spotify Premium account. Android uses Termux.",
+    "offline": "The project documents streaming and remote playback. Offline playback is undocumented.",
+    "maintenance": "0.25.2 released November 5, 2026.",
+    "url": "https://github.com/aome510/spotify-player",
+    "checked": "2026-12-08",
+    "image": "/media/spotify-player.webp",
+    "screenshotSource": "https://github.com/aome510/spotify-player/blob/master/examples/README.md",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/aome510/spotify-player/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "tidal-hifi",
+    "name": "TIDAL Hi-Fi",
+    "summary": "Play TIDAL on Linux with high-resolution audio, custom shortcuts and desktop media controls.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "TIDAL"
+    ],
+    "price": "Free",
+    "account": "Requires a TIDAL account with a streaming subscription.",
+    "offline": "Uses TIDAL’s web player. Offline playback is undocumented.",
+    "maintenance": "9.0.1 released November 2, 2026.",
+    "url": "https://github.com/Mastermindzh/tidal-hifi",
+    "checked": "2026-12-08",
+    "image": "/media/tidal-hifi.webp",
+    "screenshotSource": "https://github.com/Mastermindzh/tidal-hifi",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/Mastermindzh/tidal-hifi/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "simpmusic",
+    "website": "https://www.simpmusic.org/",
+    "name": "SimpMusic",
+    "summary": "Build a custom radio station, follow lyrics word by word and sync your library between phone and desktop.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "Sign in to sync personal recommendations and your YouTube Music library.",
+    "offline": "Supports cached playback and offline downloads, with smart downloads on Android.",
+    "maintenance": "2.7.0 released November 27, 2026.",
+    "url": "https://github.com/maxrave-dev/SimpMusic",
+    "checked": "2026-12-08",
+    "image": "/media/simpmusic.webp",
+    "screenshotSource": "https://github.com/maxrave-dev/SimpMusic#screenshots",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/maxrave-dev/SimpMusic/blob/dev/LICENSE"
+    }
+  },
+  {
+    "id": "audiotube",
+    "name": "AudioTube",
+    "summary": "Search YouTube Music and build playlists in a KDE player that adapts to Linux phones and desktops.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "KDE’s setup guide lists no sign-in step.",
+    "offline": "KDE documents online streaming. Offline playback is undocumented.",
+    "maintenance": "26.08.3 released November 5, 2026.",
+    "url": "https://apps.kde.org/audiotube/",
+    "checked": "2026-12-08",
+    "image": "/media/audiotube.webp",
+    "screenshotSource": "https://apps.kde.org/audiotube/",
+    "license": {
+      "name": "GPL-2.0-only OR GPL-3.0-only",
+      "url": "https://github.com/KDE/audiotube/blob/master/.reuse/dep5"
+    }
+  },
+  {
+    "id": "bitchord",
+    "website": "https://bitchord.kushagrasingh.in/",
+    "name": "BitChord",
+    "summary": "Blend YouTube Music with your local library, crossfade tracks and play through a USB DAC.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "Tried & Tested"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "A Google account enables personalization. Connect Spotify to access liked songs and playlists.",
+    "offline": "Download tracks with embedded metadata or play local files.",
+    "maintenance": "1.10.1 released November 28, 2026.",
+    "url": "https://github.com/kushagrasinghx/BitChord",
+    "checked": "2026-12-08",
+    "image": "/media/bitchord.webp",
+    "screenshotSource": "https://github.com/kushagrasinghx/BitChord/blob/main/Banner.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/kushagrasinghx/BitChord/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "lastwave",
+    "website": "https://lastwave.clashprojects.in/",
+    "name": "LastWave",
+    "summary": "An Android YouTube Music player with AutoEQ headphone presets, USB DAC output and synchronized lyrics.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Tried & Tested"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Sign in to YouTube Music to sync your library, or connect Spotify to sync liked songs.",
+    "offline": "Download or cache music for offline listening.",
+    "maintenance": "5.3.0 released November 24, 2026.",
+    "url": "https://github.com/Clash-Projects/LastWave-Native",
+    "checked": "2026-12-08",
+    "image": "/media/lastwave.webp",
+    "screenshotSource": "https://github.com/Clash-Projects/LastWave-Native/blob/main/assets/LastWave_banner_v2_1440p.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Clash-Projects/LastWave-Native/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "outertune",
+    "name": "OuterTune",
+    "summary": "Browse YouTube Music on Android with synced lyrics and downloads for offline playback.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "A YouTube Music account is used for library sync.",
+    "offline": "Download songs for offline playback.",
+    "maintenance": "0.10.1 released in December 2025.",
+    "url": "https://github.com/OuterTune/OuterTune",
+    "checked": "2026-12-08",
+    "image": "/media/outertune.webp",
+    "screenshotSource": "https://github.com/OuterTune/OuterTune",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/OuterTune/OuterTune/blob/lite/LICENSE"
+    }
+  }
+]

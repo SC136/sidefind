@@ -1,0 +1,326 @@
+[
+  {
+    "id": "feishin",
+    "website": "https://feishin.vercel.app/",
+    "name": "Feishin",
+    "summary": "Browse album art, follow synced lyrics and build smart playlists on a Navidrome server.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web"
+    ],
+    "sources": [
+      "Navidrome",
+      "Jellyfin",
+      "OpenSubsonic"
+    ],
+    "price": "Free",
+    "account": "Sign in to your music server.",
+    "offline": "Requires a connection to your server.",
+    "maintenance": "Version 1.17.0 released in September 2026.",
+    "url": "https://github.com/jeffvli/feishin",
+    "checked": "2026-12-08",
+    "image": "/media/feishin.webp",
+    "screenshotSource": "https://github.com/jeffvli/feishin/blob/development/media/preview_home.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/jeffvli/feishin/blob/development/LICENSE"
+    }
+  },
+  {
+    "id": "finamp",
+    "name": "Finamp",
+    "summary": "Take a Jellyfin library on the road with gapless playback and downloadable albums.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to Jellyfin.",
+    "offline": "Download music before disconnecting.",
+    "maintenance": "Version 1.0.2 released in October 2026.",
+    "url": "https://github.com/finamp-app/finamp",
+    "checked": "2026-12-08",
+    "image": "/media/finamp.webp",
+    "screenshotSource": "https://github.com/finamp-app/finamp/blob/redesign/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+    "license": {
+      "name": "MPL-2.0",
+      "url": "https://github.com/finamp-app/finamp/blob/redesign/LICENSE"
+    }
+  },
+  {
+    "id": "supersonic",
+    "name": "Supersonic",
+    "summary": "Play gapless albums through MPV and tune the sound with a 15-band equalizer.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Subsonic",
+      "OpenSubsonic",
+      "Navidrome",
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to your music server.",
+    "offline": "Exports downloads. An in-app offline mode is planned.",
+    "maintenance": "Version 0.22.1 released in August 2026.",
+    "url": "https://github.com/supersonic-app/supersonic",
+    "checked": "2026-12-08",
+    "image": "/media/supersonic.webp",
+    "screenshotSource": "https://github.com/supersonic-app/supersonic/blob/main/res/screenshots/AlbumsView.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/supersonic-app/supersonic/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "amperfy",
+    "name": "Amperfy",
+    "summary": "Play music and podcasts from your server on iPhone, Mac or CarPlay.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "sources": [
+      "Ampache",
+      "Subsonic"
+    ],
+    "price": "Free",
+    "account": "Sign in to an Ampache or Subsonic server.",
+    "offline": "Supports offline playback.",
+    "maintenance": "Version 2.1.1 released in August 2026.",
+    "url": "https://github.com/BLeeEZ/amperfy",
+    "checked": "2026-12-08",
+    "image": "/media/amperfy.webp",
+    "screenshotSource": "https://github.com/BLeeEZ/amperfy/blob/master/.github/Screenshots/Player.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/BLeeEZ/amperfy/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "subtracks",
+    "name": "subtracks",
+    "summary": "Browse large libraries by album art and download whole collections at your chosen bitrate.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Subsonic",
+      "Navidrome",
+      "Gonic",
+      "Nextcloud Music"
+    ],
+    "price": "Free",
+    "account": "Sign in to a Subsonic-compatible server.",
+    "offline": "Downloads play offline. Listening history syncs after reconnecting.",
+    "maintenance": "Version 3.2.1 released in November 2026.",
+    "url": "https://github.com/austinried/subtracks",
+    "checked": "2026-12-08",
+    "image": "/media/subtracks.webp",
+    "screenshotSource": "https://github.com/austinried/subtracks/blob/main/metadata/en-US/images/phoneScreenshots/02_now-playing.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/austinried/subtracks/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "jellify",
+    "website": "https://jellify.app/",
+    "name": "Jellify",
+    "summary": "Generate instant mixes from your Jellyfin collection and explore suggestions based on your library.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "sources": [
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to Jellyfin.",
+    "offline": "Supports offline playback.",
+    "maintenance": "Version 1.4.2 released in November 2026.",
+    "url": "https://github.com/Jellify-Music/App",
+    "checked": "2026-12-08",
+    "image": "/media/jellify.webp",
+    "screenshotSource": "https://github.com/Jellify-Music/App/blob/main/android/fastlane/metadata/android/en-US/images/phoneScreenshots/02_player.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/Jellify-Music/App/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "fintunes",
+    "website": "https://www.fintunes.app/",
+    "name": "Fintunes",
+    "summary": "Stream your Jellyfin library to speakers and TVs with AirPlay or Chromecast.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "sources": [
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to Jellyfin.",
+    "offline": "Download favorite tracks for offline playback.",
+    "maintenance": "Version 2.4.6 released in August 2025.",
+    "url": "https://github.com/leinelissen/fintunes",
+    "checked": "2026-12-08",
+    "image": "/media/fintunes.webp",
+    "screenshotSource": "https://github.com/leinelissen/fintunes/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01PlayModal.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/leinelissen/fintunes/blob/main/LICENSE.md"
+    }
+  },
+  {
+    "id": "tempus",
+    "website": "https://eddyizm.github.io/tempus/",
+    "name": "Tempus",
+    "summary": "Browse a Subsonic library by decade, manage playlists and save internet radio stations.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Subsonic",
+      "Navidrome",
+      "Gonic",
+      "Ampache",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "Sign in to your Subsonic server for library access.",
+    "offline": "Offline mode is available with limitations across multiple servers.",
+    "maintenance": "Version 4.33.0 released in November 2026.",
+    "url": "https://github.com/eddyizm/tempus",
+    "checked": "2026-12-08",
+    "image": "/media/tempus.webp",
+    "screenshotSource": "https://github.com/eddyizm/tempus/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_dark.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/eddyizm/tempus/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "airsonic-refix",
+    "website": "https://airsonic-refix.netlify.app/",
+    "name": "Airsonic Refix",
+    "summary": "Open your collection in a browser and rearrange playlists by dragging tracks into place.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "sources": [
+      "Subsonic",
+      "Airsonic",
+      "Navidrome",
+      "Gonic"
+    ],
+    "price": "Free",
+    "account": "Sign in to a Subsonic-compatible server.",
+    "offline": "The project documents server streaming only.",
+    "maintenance": "Project build released in April 2026.",
+    "url": "https://github.com/tamland/airsonic-refix",
+    "checked": "2026-12-08",
+    "image": "/media/airsonic-refix.webp",
+    "screenshotSource": "https://github.com/tamland/airsonic-refix/blob/master/screenshots/album-list.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/tamland/airsonic-refix/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "jellyamp",
+    "name": "Jellyamp",
+    "summary": "Browse and play the music collection on your Jellyfin server from a Windows or Linux desktop.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to your Jellyfin server.",
+    "offline": "Offline playback is not documented.",
+    "maintenance": "The project is looking for a maintainer. 1.1.2 released in December 2024.",
+    "url": "https://github.com/jellyfin-archive/jellyamp",
+    "checked": "2026-12-08",
+    "image": "/media/jellyamp.webp",
+    "screenshotSource": "https://github.com/jellyfin-archive/jellyamp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/jellyfin-archive/jellyamp/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "sublime-music",
+    "name": "Sublime Music",
+    "summary": "Switch between Subsonic-compatible servers, browse albums, and download music for offline listening on Linux.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "Subsonic",
+      "Airsonic",
+      "Navidrome",
+      "Gonic",
+      "Ampache"
+    ],
+    "price": "Free",
+    "account": "Sign in to a compatible music server.",
+    "offline": "Download songs and enable offline mode.",
+    "maintenance": "Repository archived. 0.12.0 released in June 2023.",
+    "url": "https://github.com/sublime-music/sublime-music",
+    "checked": "2026-12-08",
+    "image": "/media/sublime-music.webp",
+    "screenshotSource": "https://github.com/sublime-music/sublime-music",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/sublime-music/sublime-music/blob/master/LICENSE"
+    }
+  }
+]
