@@ -66,10 +66,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
   font-size: clamp(1rem,1.25vw,1.13rem);
   margin: 1.2rem 0 1.3rem;
 }
-.hero .searchbox {border-color: #7c8a7c; background: #263830; color: var(--hero-ink)}
-.hero .searchbox input::placeholder {color: #d1d9cb}
-.hero .searchbox kbd {border-color: #7c8a7c; color: #e0e8dd}
-.hero :focus-visible, .hero .searchbox:focus-within {outline-color: #ffc091}
+.hero :focus-visible {outline-color: #ffc091}
 .hero-shortcuts {display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .78rem}
 .hero-shortcuts button {
   display: inline-flex;
@@ -190,7 +187,6 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 }
 @media (max-width: 400px) {
   .hero {padding: .9rem}
-  .hero .searchbox kbd {display: none}
   .hero-showcase {padding: .42rem}
   .hero-shortcuts button {font-size: .79rem; padding-inline: .45rem}
   .showcase-switch button {font-size: .81rem; gap: .24rem}
