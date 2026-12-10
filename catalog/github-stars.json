@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T06:20:32.017Z",
+  "checkedAt": "2026-12-10T06:22:27.193Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
@@ -20,6 +20,10 @@
     "bitchord": {
       "repo": "kushagrasinghx/BitChord",
       "stars": 8300
+    },
+    "dial": {
+      "repo": "shteeeb/Dial",
+      "stars": 121
     },
     "elisa": {
       "repo": "KDE/elisa",

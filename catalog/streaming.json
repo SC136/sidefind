@@ -490,5 +490,40 @@
       "name": "GPL-3.0-or-later",
       "url": "https://github.com/Yigder/Prism/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "dial",
+    "name": "Dial",
+    "website": "https://shteeeb.github.io/Dial/",
+    "summary": "An Android fork of BitChord with a customizable Speed Dial for pinned songs, albums, playlists, and artists.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Plex",
+      "Local files",
+      "Spotify",
+      "Podcasts",
+      "Monochrome"
+    ],
+    "price": "Free",
+    "account": "Sign in for connected services and account features.",
+    "offline": "Play local files and downloaded tracks offline.",
+    "maintenance": "v2.0.3 released in December 2026.",
+    "url": "https://github.com/shteeeb/Dial",
+    "checked": "2026-12-10",
+    "image": "/media/dial.webp",
+    "screenshotSource": "https://github.com/shteeeb/Dial/blob/main/docs/screenshots/01-overview.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
+    }
   }
 ]
