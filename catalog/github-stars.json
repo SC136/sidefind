@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T06:15:45.508Z",
+  "checkedAt": "2026-12-10T06:18:16.469Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
@@ -19,7 +19,7 @@
     },
     "bitchord": {
       "repo": "kushagrasinghx/BitChord",
-      "stars": 8299
+      "stars": 8300
     },
     "elisa": {
       "repo": "KDE/elisa",
@@ -148,6 +148,10 @@
     "vlc": {
       "repo": "videolan/vlc",
       "stars": 20765
+    },
+    "zenith": {
+      "repo": "rezapranata089-bit/Zenith",
+      "stars": 135
     }
   }
 }

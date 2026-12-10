@@ -434,5 +434,33 @@
       "name": "GPL-3.0",
       "url": "https://github.com/realidkroo/Mochy-Music/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "zenith",
+    "name": "Zenith",
+    "summary": "An Android YouTube Music client with an Apple Music-inspired interface, word-synced lyrics, and beat-matched transitions.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Sign in with Google for personalized YouTube Music content.",
+    "offline": "Download tracks for offline playback or play local files.",
+    "maintenance": "v16.1.0 released in November 2026.",
+    "url": "https://github.com/rezapranata089-bit/Zenith",
+    "checked": "2026-12-10",
+    "image": "/media/zenith.webp",
+    "screenshotSource": "https://github.com/rezapranata089-bit/Zenith/blob/main/.github/assets/screenshots/18.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
+    }
   }
 ]
