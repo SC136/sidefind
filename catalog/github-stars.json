@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T06:18:16.469Z",
+  "checkedAt": "2026-12-10T06:20:32.017Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
@@ -67,7 +67,7 @@
     },
     "metrolist": {
       "repo": "MetrolistGroup/Metrolist",
-      "stars": 16016
+      "stars": 16017
     },
     "mochy-music": {
       "repo": "realidkroo/Mochy-Music",
@@ -96,6 +96,10 @@
     "pixelplayeross": {
       "repo": "PixelPlayerHQ/PixelPlayerOSS",
       "stars": 486
+    },
+    "prism": {
+      "repo": "Yigder/Prism",
+      "stars": 847
     },
     "quodlibet": {
       "repo": "quodlibet/quodlibet",

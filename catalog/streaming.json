@@ -462,5 +462,33 @@
       "name": "GPL-3.0",
       "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "prism",
+    "name": "Prism",
+    "summary": "A YouTube Music client for Android phones and TVs with word-by-word lyrics, karaoke, and DJ mode.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Listening works without an account. Sign in to sync your YouTube Music library.",
+    "offline": "Download songs with lyrics and cover art, or play local files.",
+    "maintenance": "v1.8.9 released in December 2026.",
+    "url": "https://github.com/Yigder/Prism",
+    "checked": "2026-12-10",
+    "image": "/media/prism.webp",
+    "screenshotSource": "https://github.com/Yigder/Prism/blob/main/docs/screenshots/player.jpg",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://github.com/Yigder/Prism/blob/main/LICENSE"
+    }
   }
 ]
