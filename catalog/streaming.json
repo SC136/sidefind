@@ -407,5 +407,32 @@
       "name": "GPL-3.0",
       "url": "https://github.com/Lelonio/Square/blob/master/LICENSE"
     }
+  },
+  {
+    "id": "mochy-music",
+    "name": "Mochy Music",
+    "summary": "An Android YouTube Music player with lyrics, offline downloads, and playlist imports.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "No account required to listen. Sign-in is optional for library sync and playlist imports.",
+    "offline": "Download tracks for offline playback.",
+    "maintenance": "10.1.0 released in December 2026. The project describes the app as beta.",
+    "url": "https://github.com/realidkroo/Mochy-Music",
+    "website": "https://mochy.fun/",
+    "checked": "2026-12-10",
+    "image": "/media/mochy-music.webp",
+    "screenshotSource": "https://github.com/realidkroo/Mochy-Music#some-prview",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/LICENSE"
+    }
   }
 ]
