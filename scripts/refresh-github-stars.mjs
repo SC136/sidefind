@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const catalog = new URL("../catalog/", import.meta.url);
-const listings = ["library", "streaming", "selfhosted"].flatMap(name =>
+const listings = ["library", "streaming", "selfhosted", "bitchord-forks"].flatMap(name =>
   JSON.parse(readFileSync(new URL(name + ".json", catalog), "utf8"))
 );
 const officialRepos = {

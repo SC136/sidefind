@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T06:22:27.193Z",
+  "checkedAt": "2026-12-15T13:14:59.394Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
@@ -7,35 +7,91 @@
     },
     "amperfy": {
       "repo": "BLeeEZ/amperfy",
-      "stars": 1885
+      "stars": 1892
+    },
+    "archivetune": {
+      "repo": "rukamori/ArchiveTune",
+      "stars": 9485
     },
     "audacious": {
       "repo": "audacious-media-player/audacious",
-      "stars": 1318
+      "stars": 1322
     },
     "audiotube": {
       "repo": "KDE/audiotube",
       "stars": 97
     },
+    "auris": {
+      "repo": "OreoMuncher45/Auris",
+      "stars": 319
+    },
+    "aurora": {
+      "repo": "nessli420/aurora",
+      "stars": 151
+    },
     "bitchord": {
       "repo": "kushagrasinghx/BitChord",
-      "stars": 8300
+      "stars": 8676
+    },
+    "bitchord-desktop-revived": {
+      "repo": "Bntagaaa/BitChord-Desktop-Revived",
+      "stars": 208
+    },
+    "bitchord-ios": {
+      "repo": "flyingsquirrel0419/BitChord",
+      "stars": 13
+    },
+    "cadence": {
+      "repo": "infomiho/cadence",
+      "stars": 86
+    },
+    "cassettecat": {
+      "repo": "samyyy2311/CassetteCat",
+      "stars": 29
+    },
+    "cliamp": {
+      "repo": "bjarneo/cliamp",
+      "stars": 4811
+    },
+    "colosseum": {
+      "repo": "kingoftheseas56/Colosseum",
+      "stars": 115
+    },
+    "convx": {
+      "repo": "cosmictaserdev-creator/Convx",
+      "stars": 1659
+    },
+    "crate": {
+      "repo": "thecrateapp/crate",
+      "stars": 41
     },
     "dial": {
       "repo": "shteeeb/Dial",
-      "stars": 121
+      "stars": 140
+    },
+    "dot-play": {
+      "repo": "ansh-logics/Dot-Play",
+      "stars": 32
+    },
+    "dusk": {
+      "repo": "marvinvr/dusk-player",
+      "stars": 108
     },
     "elisa": {
       "repo": "KDE/elisa",
       "stars": 371
     },
+    "fathom": {
+      "repo": "TraceApps/fathom",
+      "stars": 139
+    },
     "feishin": {
       "repo": "jeffvli/feishin",
-      "stars": 10631
+      "stars": 10674
     },
     "finamp": {
       "repo": "finamp-app/finamp",
-      "stars": 4660
+      "stars": 4671
     },
     "fintunes": {
       "repo": "leinelissen/fintunes",
@@ -43,95 +99,219 @@
     },
     "fossify-music-player": {
       "repo": "FossifyOrg/Music-Player",
-      "stars": 989
+      "stars": 991
     },
     "gramophone": {
       "repo": "FoedusProgramme/Gramophone",
-      "stars": 2437
+      "stars": 2444
+    },
+    "harmony-music": {
+      "repo": "anandnet/Harmony-Music",
+      "stars": 3088
+    },
+    "hivefy": {
+      "repo": "Harish-Srinivas-07/hivefy",
+      "stars": 40
+    },
+    "ink-music": {
+      "repo": "inkappdev/ink-music",
+      "stars": 127
     },
     "innertune": {
       "repo": "z-huang/InnerTune",
-      "stars": 6163
+      "stars": 6166
+    },
+    "intertune": {
+      "repo": "ItzSkyeYT/InterTune",
+      "stars": 258
     },
     "jellify": {
       "repo": "Jellify-Music/App",
-      "stars": 1887
+      "stars": 1891
     },
     "jellyamp": {
       "repo": "jellyfin-archive/jellyamp",
       "stars": 368
     },
+    "jellybox": {
+      "repo": "avdept/JellyBoxPlayer",
+      "stars": 926
+    },
+    "kaaninhos-mp3": {
+      "repo": "halilkaandogan/kaaninhos-mp3",
+      "stars": 42
+    },
     "kew": {
       "repo": "ravachol/kew",
-      "stars": 3240
+      "stars": 3244
+    },
+    "kuromusic": {
+      "repo": "KiritoAPT2/KuroMusic",
+      "stars": 42
     },
     "lastwave": {
       "repo": "Clash-Projects/LastWave-Native",
-      "stars": 3646
+      "stars": 5840
+    },
+    "latentjam": {
+      "repo": "Nikita-sud/latentjam",
+      "stars": 82
+    },
+    "laya": {
+      "repo": "impin2rex/Laya",
+      "stars": 213
+    },
+    "levyra": {
+      "repo": "LUC4N3X/Levyra-deepsound",
+      "stars": 4122
+    },
+    "limusic": {
+      "repo": "SimoHypers/limusic",
+      "stars": 2511
+    },
+    "limusic-android": {
+      "repo": "SimoHypers/limusic-android",
+      "stars": 221
+    },
+    "lokal": {
+      "repo": "lokal-music/desktop",
+      "stars": 232
+    },
+    "macamp": {
+      "repo": "alexrel/macamp",
+      "stars": 276
+    },
+    "melo": {
+      "repo": "aarush-io/melo",
+      "stars": 694
     },
     "metrolist": {
       "repo": "MetrolistGroup/Metrolist",
-      "stars": 16017
+      "stars": 16241
     },
     "mochy-music": {
       "repo": "realidkroo/Mochy-Music",
-      "stars": 5715
+      "stars": 7825
+    },
+    "moekoe-music": {
+      "repo": "MoeKoeMusic/MoeKoeMusic",
+      "stars": 7425
     },
     "mornye": {
       "repo": "mornyeapp/Mornye",
-      "stars": 8531
+      "stars": 8633
     },
     "muffon": {
       "repo": "staniel359/muffon",
-      "stars": 2278
+      "stars": 2281
+    },
+    "music-paglu": {
+      "repo": "sudhanshu632008-hash/MusicpagluNew",
+      "stars": 3
+    },
+    "musike": {
+      "repo": "Ernani1234/musike",
+      "stars": 875
     },
     "nuclear": {
       "repo": "nukeop/nuclear",
-      "stars": 19135
+      "stars": 19175
+    },
+    "opentune": {
+      "repo": "justshivv/Opentune",
+      "stars": 1159
+    },
+    "orpheon": {
+      "repo": "kota-zo/Orpheon",
+      "stars": 2544
     },
     "outertune": {
       "repo": "OuterTune/OuterTune",
-      "stars": 5476
+      "stars": 5480
     },
     "pear-desktop": {
       "repo": "pear-devs/pear-desktop",
-      "stars": 34211
+      "stars": 34241
+    },
+    "pixelmusic": {
+      "repo": "ianshulyadav/PixelMusic",
+      "stars": 540
     },
     "pixelplayeross": {
       "repo": "PixelPlayerHQ/PixelPlayerOSS",
-      "stars": 486
+      "stars": 508
     },
     "prism": {
       "repo": "Yigder/Prism",
-      "stars": 847
+      "stars": 956
     },
     "quodlibet": {
       "repo": "quodlibet/quodlibet",
-      "stars": 1775
+      "stars": 1777
+    },
+    "rechord": {
+      "repo": "dabestakoh/ReChord",
+      "stars": 228
     },
     "retro-music": {
       "repo": "RetroMusicPlayer/RetroMusicPlayer",
-      "stars": 5439
+      "stars": 5446
+    },
+    "revera": {
+      "repo": "caruno-git/Revera",
+      "stars": 518
+    },
+    "riplay": {
+      "repo": "fast4x/RiPlay",
+      "stars": 532
+    },
+    "shadetube": {
+      "repo": "shadesofdeath/ShadeTube",
+      "stars": 418
     },
     "simpmusic": {
       "repo": "maxrave-dev/SimpMusic",
-      "stars": 14509
+      "stars": 14749
+    },
+    "simpmusic-wearos": {
+      "repo": "Rahyan/SimpMusic-WearOS",
+      "stars": 43
+    },
+    "smusic": {
+      "repo": "devxrohan/SMusic",
+      "stars": 40
+    },
+    "sonora": {
+      "repo": "sonorahq/sonora",
+      "stars": 3803
+    },
+    "soranix": {
+      "repo": "mixooo/Soranix",
+      "stars": 746
+    },
+    "spatialflow": {
+      "repo": "MythicalSHUB/SpatialFlow",
+      "stars": 456
+    },
+    "spotifast": {
+      "repo": "crmne/spotifast",
+      "stars": 11964
     },
     "spotify-player": {
       "repo": "aome510/spotify-player",
-      "stars": 7352
+      "stars": 7357
     },
     "spotube": {
       "repo": "team-spotube/spotube",
-      "stars": 51271
+      "stars": 51369
     },
     "square": {
       "repo": "Lelonio/Square",
-      "stars": 679
+      "stars": 721
     },
     "strawberry": {
       "repo": "strawberrymusicplayer/strawberry",
-      "stars": 4135
+      "stars": 4145
     },
     "sublime-music": {
       "repo": "sublime-music/sublime-music",
@@ -139,27 +319,63 @@
     },
     "subtracks": {
       "repo": "austinried/subtracks",
-      "stars": 821
+      "stars": 824
     },
     "supersonic": {
       "repo": "supersonic-app/supersonic",
-      "stars": 2448
+      "stars": 2452
     },
     "tempus": {
       "repo": "eddyizm/tempus",
-      "stars": 1476
+      "stars": 1491
     },
     "tidal-hifi": {
       "repo": "Mastermindzh/tidal-hifi",
-      "stars": 1752
+      "stars": 1756
+    },
+    "tubemusic": {
+      "repo": "pasiparuppu/TubeMusic",
+      "stars": 1
+    },
+    "tunetable": {
+      "repo": "darkvoidz/TuneTable",
+      "stars": 16
+    },
+    "umihi-music": {
+      "repo": "ilianoKokoro/umihi-music",
+      "stars": 326
+    },
+    "vespertine": {
+      "repo": "vespertineapp/Vespertine",
+      "stars": 69
     },
     "vlc": {
       "repo": "videolan/vlc",
-      "stars": 20765
+      "stars": 20834
+    },
+    "vynody": {
+      "repo": "axel10/vynody",
+      "stars": 202
+    },
+    "ym-pro": {
+      "repo": "yoneshmurugan/YMProPlayer",
+      "stars": 38
+    },
+    "ytm-rs": {
+      "repo": "grapedjuice/ytm-rs",
+      "stars": 4596
+    },
+    "ytmdesktop2": {
+      "repo": "Venipa/ytmdesktop2",
+      "stars": 1167
     },
     "zenith": {
       "repo": "rezapranata089-bit/Zenith",
-      "stars": 135
+      "stars": 229
+    },
+    "zuno": {
+      "repo": "noFAYZ/zuno",
+      "stars": 750
     }
   }
 }

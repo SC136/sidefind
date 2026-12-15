@@ -322,5 +322,171 @@
       "name": "GPL-3.0",
       "url": "https://github.com/sublime-music/sublime-music/blob/master/LICENSE"
     }
+  },
+  {
+    "id": "jellybox",
+    "name": "JellyBox",
+    "summary": "Cross-platform Flutter client for Jellyfin, Emby, and Navidrome with Continuity, CarPlay, Android Auto, and casting.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Jellyfin",
+      "Emby",
+      "Navidrome",
+      "OpenSubsonic"
+    ],
+    "price": "Free",
+    "account": "Requires a Jellyfin, Emby, or Navidrome/OpenSubsonic server.",
+    "offline": "Progressive caching and offline track downloads supported.",
+    "maintenance": "v2.14.0 released December 14, 2026.",
+    "url": "https://github.com/avdept/JellyBoxPlayer",
+    "checked": "2026-12-15",
+    "image": "/media/jellybox.webp",
+    "screenshotSource": "https://github.com/avdept/JellyBoxPlayer/blob/main/docs/screenshots/home.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/avdept/JellyBoxPlayer/blob/main/LICENSE"
+    },
+    "website": "https://jellybox.app"
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom",
+    "summary": "All-in-one Flutter Jellyfin client across desktop, Android, and Android TV with music, lyrics, radio, and *arr tools.",
+    "categories": [
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "Android"
+    ],
+    "sources": [
+      "Jellyfin",
+      "YouTube",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "Signs in to your own Jellyfin server.",
+    "offline": "Supports offline downloads on supported platforms.",
+    "maintenance": "v1.0.0 released December 12, 2026.",
+    "url": "https://github.com/TraceApps/fathom",
+    "checked": "2026-12-15",
+    "image": "/media/fathom.webp",
+    "screenshotSource": "https://github.com/TraceApps/fathom/blob/main/docs/screenshots/01-home.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/TraceApps/fathom/blob/main/LICENSE"
+    },
+    "website": "https://traceapps.github.io/fathom/"
+  },
+  {
+    "id": "dusk",
+    "name": "Dusk",
+    "summary": "Native SwiftUI Plex client for Apple devices supporting Plex music libraries alongside Direct Play video.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "sources": [
+      "Plex"
+    ],
+    "price": "Free",
+    "account": "Sign in to your Plex server.",
+    "offline": "Supports offline media downloads.",
+    "maintenance": "Active; pushed December 15, 2026.",
+    "url": "https://github.com/marvinvr/dusk-player",
+    "checked": "2026-12-15",
+    "image": "/media/dusk.webp",
+    "screenshotSource": "https://github.com/marvinvr/dusk-player/blob/main/screenshots/dusk_website_screenshot.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/marvinvr/dusk-player/blob/main/LICENSE"
+    },
+    "website": "https://getdusk.app"
+  },
+  {
+    "id": "crate",
+    "name": "Crate",
+    "summary": "Self-hosted music platform with audio analysis, Smart Mix beatmatching, OpenSubsonic API, and desktop/mobile apps.",
+    "categories": [
+      "Self-hosted",
+      "Personal library",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "OpenSubsonic",
+      "Bandcamp",
+      "Tidal",
+      "Soulseek"
+    ],
+    "price": "Free",
+    "account": "Self-hosted server account.",
+    "offline": "Streams from your server and supports offline playback.",
+    "maintenance": "v3.8.5 released December 11, 2026.",
+    "url": "https://github.com/thecrateapp/crate",
+    "checked": "2026-12-15",
+    "image": null,
+    "screenshotSource": null,
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/thecrateapp/crate/blob/main/LICENSE"
+    },
+    "website": "https://cratemusic.app"
+  },
+  {
+    "id": "cassettecat",
+    "name": "CassetteCat",
+    "summary": "Ad-free Android and Qt desktop player uniting local folders, Jellyfin, Navidrome, and internet radio.",
+    "categories": [
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Jellyfin",
+      "Navidrome",
+      "Subsonic",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No account for local files; server login for Jellyfin or Subsonic.",
+    "offline": "Plays local files offline with encrypted Wi-Fi device pairing.",
+    "maintenance": "v1.12.0 released December 12, 2026.",
+    "url": "https://github.com/samyyy2311/CassetteCat",
+    "checked": "2026-12-15",
+    "image": "/media/cassettecat.webp",
+    "screenshotSource": "https://github.com/samyyy2311/CassetteCat/blob/main/assets/screenshots/framed/01_home.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/samyyy2311/CassetteCat/blob/main/LICENSE"
+    },
+    "website": "https://cassettecat.caffeinelabs.in/"
   }
 ]

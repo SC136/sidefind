@@ -366,5 +366,179 @@
       "name": "GPL-3.0",
       "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "macamp",
+    "name": "MacAmp",
+    "summary": "Native Swift and AppKit reimplementation of Winamp 2.95 for macOS that loads classic .wsz skins as-is.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "macOS"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Plays your local audio files completely offline.",
+    "maintenance": "v0.17 released December 13, 2026.",
+    "url": "https://github.com/alexrel/macamp",
+    "checked": "2026-12-15",
+    "image": "/media/macamp.webp",
+    "screenshotSource": "https://github.com/alexrel/macamp/blob/main/.github/readme/skins.webp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/alexrel/macamp/blob/main/LICENSE"
+    },
+    "website": "https://alexrel.com/macamp"
+  },
+  {
+    "id": "lokal",
+    "name": "Lokal",
+    "summary": "Local-first desktop and mobile music player with word-synced lyrics, music video sync, and Soulseek or YTM search.",
+    "categories": [
+      "Personal library",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android"
+    ],
+    "sources": [
+      "Local files",
+      "Soulseek",
+      "YouTube Music",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "No account required for local libraries.",
+    "offline": "Plays large local libraries completely offline.",
+    "maintenance": "Desktop v22.0.0 active December 15, 2026.",
+    "url": "https://github.com/lokal-music/desktop",
+    "checked": "2026-12-15",
+    "image": "/media/lokal.webp",
+    "screenshotSource": "https://github.com/lokal-music/desktop/blob/main/docs/screenshots/home.webp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/lokal-music/desktop/blob/main/LICENSE"
+    },
+    "website": "https://lokal-music.github.io/desktop/"
+  },
+  {
+    "id": "vynody",
+    "name": "Vynody",
+    "summary": "Cross-platform Flutter and Rust local music player running across mobile and desktop platforms.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Built for offline local music libraries.",
+    "maintenance": "3.11.0 released December 14, 2026.",
+    "url": "https://github.com/axel10/vynody",
+    "checked": "2026-12-15",
+    "image": "/media/vynody.webp",
+    "screenshotSource": "https://github.com/axel10/vynody/blob/main/assets/readme/general_playback_pc.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/axel10/vynody/blob/main/LICENSE"
+    },
+    "website": "https://axel10.github.io/vynody_site/"
+  },
+  {
+    "id": "latentjam",
+    "name": "LatentJam",
+    "summary": "Offline-only Kotlin Multiplatform player using an on-device neural audio encoder for sound-alike smart shuffle.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account and no internet permission on Android.",
+    "offline": "100% offline local playback.",
+    "maintenance": "v0.9.8 released December 10, 2026.",
+    "url": "https://github.com/Nikita-sud/latentjam",
+    "checked": "2026-12-15",
+    "image": "/media/latentjam.webp",
+    "screenshotSource": "https://github.com/Nikita-sud/latentjam/blob/main/docs/media/player.png",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/Nikita-sud/latentjam/blob/main/LICENSE"
+    },
+    "website": "https://latentjam.com"
+  },
+  {
+    "id": "vespertine",
+    "name": "Vespertine",
+    "summary": "Bit-perfect stereo and surround audiophile macOS player supporting FLAC, DSD, SACD images, Atmos, AirPlay, and Sonos.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "macOS"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account, no telemetry.",
+    "offline": "Plays local hi-res and surround files offline.",
+    "maintenance": "v1.4.3 released December 14, 2026.",
+    "url": "https://github.com/vespertineapp/Vespertine",
+    "checked": "2026-12-15",
+    "image": "/media/vespertine.webp",
+    "screenshotSource": "https://github.com/vespertineapp/Vespertine/blob/main/docs/screenshots/albums-3d-records.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/vespertineapp/Vespertine/blob/main/LICENSE"
+    },
+    "website": "https://vespertineapp.com"
+  },
+  {
+    "id": "ym-pro",
+    "name": "YM Pro",
+    "summary": "Bit-perfect audiophile macOS player with CoreAudio HAL exclusive mode, Hog Mode, AutoEq, and Wi-Fi phone remote.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "macOS"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Plays local lossless files completely offline.",
+    "maintenance": "v2.3.2 released December 13, 2026.",
+    "url": "https://github.com/yoneshmurugan/YMProPlayer",
+    "checked": "2026-12-15",
+    "image": "/media/ym-pro.webp",
+    "screenshotSource": "https://github.com/yoneshmurugan/YMProPlayer/blob/main/YM%20pro%20ranking/app_store_promo_1.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/yoneshmurugan/YMProPlayer/blob/main/LICENSE"
+    },
+    "website": "https://apps.apple.com/in/app/ym-pro/id6804453207"
   }
 ]

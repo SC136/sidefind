@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const files = ["library", "selfhosted", "streaming"];
-const categories = new Set(["Streaming clients", "Personal library", "Self-hosted", "Multi-source", "Tried & Tested"]);
+const files = ["library", "selfhosted", "streaming", "bitchord-forks"];
+const categories = new Set(["Streaming clients", "Personal library", "Self-hosted", "Multi-source", "Tried & Tested", "BitChord Forks"]);
 const platforms = new Set(["Android", "iOS", "Windows", "macOS", "Linux", "Web"]);
 const catalog = new Map();
 const acceptedLicenses = new Set([
-  "AGPL-3.0", "BSD-2-Clause", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0", "GPL-3.0-only",
+  "AGPL-3.0", "Apache-2.0", "BSD-2-Clause", "BSD-4-Clause", "CC0-1.0",
+  "GPL-2.0", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0", "GPL-3.0-only",
   "GPL-3.0-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later", "MIT", "MPL-2.0",
 ]);
 let screenshots = 0;
@@ -68,8 +69,10 @@ for (const file of files) {
   }
 }
 
-for (const id of ["mornye", "feishin", "metrolist"]) assert(catalog.has(id), `Missing listing: ${id}`);
+for (const id of ["mornye", "feishin", "metrolist", "bitchord", "dial", "auris"]) assert(catalog.has(id), `Missing listing: ${id}`);
 const mornye = catalog.get("mornye");
 assert(mornye.categories.includes("Personal library") && mornye.categories.includes("Self-hosted"));
 assert(mornye.sources.includes("Local files") && mornye.sources.includes("Subsonic"));
+const bitchordForks = JSON.parse(readFileSync(new URL("catalog/bitchord-forks.json", root), "utf8").replace(/^\uFEFF/, ""));
+for (const fork of bitchordForks) assert(fork.categories.includes("BitChord Forks"), `Missing BitChord Forks category on ${fork.id}`);
 console.log(`Verified ${catalog.size} catalog entries and ${screenshots} credited screenshots.`);

@@ -1,21 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import Link from "next/link";
 import Credits from "./credits";
+import type { Listing } from "../lib/catalog";
 import {
-  AudioLines, Bookmark, Check, ChevronDown, Disc3, Grid2X2, HardDrive,
+  ArrowLeft, AudioLines, Bookmark, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
   ExternalLink, Headphones, Info, Layers, MonitorSmartphone, Plus, Radio, Search, Server, Star, X,
 } from "lucide-react";
 
-type Listing = {
-  id: string; name: string; summary: string; categories: string[]; platforms: string[];
-  sources: string[]; sourcePlatforms?: Record<string, string[]>; price: string; account: string; offline: string; maintenance: string;
-  url: string; website?: string; checked: string; image: string | null; screenshotSource: string | null;
-  github?: { repo: string; stars: number };
-  license: { name: string; url: string };
-  sourceUrl?: string;
-};
 const triedAndTested = "Tried & Tested";
+const bitchordForksCategory = "BitChord Forks";
 const categories = [
   { name: "All apps", icon: Grid2X2 }, { name: "Streaming clients", icon: Radio },
   { name: "Personal library", icon: HardDrive }, { name: "Self-hosted", icon: Server },
@@ -122,8 +117,10 @@ function SelectFilter({ label, ariaLabel = label, value, set, options, icon }: {
   </label>;
 }
 
-export default function Directory({ apps }: { apps: Listing[] }) {
-  const [category, setCategory] = useState("All apps");
+export default function Directory({ apps, mode = "directory" }: { apps: Listing[]; mode?: "directory" | "bitchord-forks" }) {
+  const isForksPage = mode === "bitchord-forks";
+  const defaultCategory = isForksPage ? "All forks" : "All apps";
+  const [category, setCategory] = useState(defaultCategory);
   const [platform, setPlatform] = useState("");
   const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
@@ -136,6 +133,14 @@ export default function Directory({ apps }: { apps: Listing[] }) {
   const [showcaseId, setShowcaseId] = useState(showcase[0].id);
   const section = useRef<HTMLElement>(null);
   const directorySearch = useRef<HTMLInputElement>(null);
+
+  const forkApps = apps.filter(a => a.categories.includes(bitchordForksCategory));
+  const mainApps = apps.filter(a => !a.categories.includes(bitchordForksCategory));
+  const baseApps = isForksPage ? forkApps : mainApps;
+  const upstreamBitChord = apps.find(a => a.id === "bitchord");
+  const activeCategories = isForksPage
+    ? [{ name: "All forks", icon: GitFork }, ...categories.slice(1).filter(c => forkApps.some(a => a.categories.includes(c.name)))]
+    : directoryCategories;
 
   useEffect(() => {
     function readSaved() {
@@ -185,27 +190,28 @@ export default function Directory({ apps }: { apps: Listing[] }) {
     try { localStorage.setItem("sleeve-index:saved", JSON.stringify(next)); } catch { /* Keep session bookmarks usable. */ }
   }
   function clearFilters() {
-    setCategory("All apps"); setPlatform(""); setSource(""); setQuery(""); setLimit(9);
+    setCategory(defaultCategory); setPlatform(""); setSource(""); setQuery(""); setLimit(9);
   }
   function jump() { section.current?.scrollIntoView({ block: "start" }); }
   function updateSearch(value: string) {
     setQuery(value);
     setLimit(9);
   }
-  function navigate(onlySaved: boolean, nextCategory = categories[0].name) {
+  function navigate(onlySaved: boolean, nextCategory = defaultCategory) {
     clearFilters(); setCategory(nextCategory); setSavedOnly(onlySaved); jump();
   }
-  const sources = [...new Set(apps.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
-  const ordered = [...apps].sort((a,b) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a,b));
+  const pool = savedOnly ? apps : baseApps;
+  const sources = [...new Set(pool.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
+  const ordered = [...pool].sort((a,b) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a,b));
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   const filtered = ordered.filter(a => (!savedOnly || saved.includes(a.id)) &&
-    (category === "All apps" || a.categories.includes(category)) && (!platform || a.platforms.includes(platform)) &&
+    (category === defaultCategory || a.categories.includes(category)) && (!platform || a.platforms.includes(platform)) &&
     (!source || a.sources.includes(source)) &&
     (!platform || !source || (a.sourcePlatforms?.[source] ?? a.platforms).includes(platform)) &&
     terms.every(term => normalize([a.name, a.summary, ...a.categories, ...a.sources, ...a.platforms].join(" ")).includes(term)));
   if (sort === "Name A–Z") filtered.sort(byName);
   if (sort === "Name Z–A") filtered.sort((a,b) => byName(b,a));
-  const hasFilters = category !== "All apps" || !!platform || !!source || !!query;
+  const hasFilters = category !== defaultCategory || !!platform || !!source || !!query;
   const active = apps.find(app => app.id === detail);
   const projectIsGitHub = active && new URL(active.url).hostname === "github.com";
   const website = active?.website ?? (active && !projectIsGitHub ? active.url : undefined);
@@ -217,24 +223,54 @@ export default function Directory({ apps }: { apps: Listing[] }) {
   return <>
     <a className="skip" href="#directory">Skip to directory</a>
     <header className="topbar"><div className="wrap nav-inner">
-      <a href="/" className="wordmark" aria-label="Sidefind home"><RecordMark />Sidefind</a>
+      <Link href="/" className="wordmark" aria-label="Sidefind home"><RecordMark />Sidefind</Link>
       <nav aria-label="Main navigation">
-        <button className={`nav-link ${!savedOnly ? "current" : ""}`} onClick={() => navigate(false)}>Directory</button>
+        {isForksPage
+          ? <Link href="/" className="nav-link">Directory</Link>
+          : <button className={`nav-link ${!savedOnly ? "current" : ""}`} onClick={() => navigate(false)}>Directory</button>}
+        <Link href="/bitchord-forks" className={`nav-link ${isForksPage && !savedOnly ? "current" : ""}`}>
+          BitChord Forks<span>{forkApps.length}</span>
+        </Link>
         <button className={`nav-link saved-nav ${savedOnly ? "current" : ""}`} onClick={() => navigate(true)}>
           <Bookmark size={17} />Saved{saved.length > 0 && <span>{saved.length}</span>}
         </button>
-        <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest an app</button>
+        <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest<span className="nav-hide-sm"> an app</span></button>
       </nav>
     </div></header>
     <main>
-      <section className="hero wrap" aria-labelledby="hero-title">
+      {isForksPage ? <section className="hero wrap" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <div className="eyebrow"><AudioLines size={19} />{apps.length} open-source music apps</div>
+          <div className="eyebrow"><GitFork size={19} />{forkApps.length} open-source BitChord forks</div>
+          <h1 id="hero-title">BitChord<br/><em>forks.</em></h1>
+          <p>Community builds, desktop ports, and experimental spins grown from BitChord&apos;s open-source codebase.</p>
+          <div className="hero-shortcuts" aria-label="Fork navigation">
+            <Link href="/"><ArrowLeft size={15} />All apps directory</Link>
+            {activeCategories.slice(1).map(({ name, icon: Icon }) =>
+              <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
+          </div>
+        </div>
+        {upstreamBitChord && <div className="hero-showcase" aria-label="Upstream BitChord project">
+          <div className="showcase-screen showcase-stream">
+            <div className="showcase-copy">
+              <span><GitFork size={16} />Upstream original</span>
+              <h2>{upstreamBitChord.name}</h2>
+              <div className="showcase-actions">
+                <a href={`?app=${upstreamBitChord.id}`} onClick={e => openListing(e, upstreamBitChord.id)}><Info size={16} />App details</a>
+                <a href={upstreamBitChord.url} target="_blank" rel="noreferrer"><ExternalLink size={15} />GitHub</a>
+              </div>
+            </div>
+            {upstreamBitChord.image && <img src={upstreamBitChord.image} alt={`${upstreamBitChord.name} app screenshot`} fetchPriority="high" />}
+          </div>
+        </div>}
+      </section> : <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="eyebrow"><AudioLines size={19} />{baseApps.length} open-source music apps</div>
           <h1 id="hero-title">Play it<br/><em>your way.</em></h1>
           <p>Find a player for your streaming service, your own files, or the music server you run.</p>
           <div className="hero-shortcuts" aria-label="Browse by listening setup">
             {categories.slice(1).map(({ name, icon: Icon }) =>
               <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
+            <Link href="/bitchord-forks"><GitFork size={15} />BitChord Forks</Link>
           </div>
         </div>
         {featured && <div className="hero-showcase" aria-label="Featured players">
@@ -256,22 +292,25 @@ export default function Directory({ apps }: { apps: Listing[] }) {
             })}
           </div>
         </div>}
-      </section>
+      </section>}
       <section className="directory wrap" id="directory" ref={section} aria-labelledby="directory-title">
-        <div className="section-title"><h2 id="directory-title">{savedOnly ? "Saved apps" : "Explore the directory"}</h2>
+        <div className="section-title"><h2 id="directory-title">{savedOnly ? "Saved apps" : isForksPage ? "Explore BitChord forks" : "Explore the directory"}</h2>
           <span className="total" aria-live="polite">{filtered.length} {filtered.length === 1 ? "app" : "apps"}</span>
         </div>
         <form className="searchbox" role="search" aria-label="Search apps" onSubmit={event => event.preventDefault()}>
           <Search size={20} aria-hidden="true" />
-          <input ref={directorySearch} aria-label="Search apps" placeholder="Search apps, services, or platforms…" value={query}
+          <input ref={directorySearch} aria-label="Search apps" placeholder={isForksPage ? "Search BitChord forks, services, or platforms…" : "Search apps, services, or platforms…"} value={query}
             onChange={event => updateSearch(event.target.value)} />
           {query ? <button type="button" aria-label="Clear search" onClick={() => { updateSearch(""); directorySearch.current?.focus(); }}>
             <X size={16} aria-hidden="true" />
           </button> : <kbd aria-hidden="true">/</kbd>}
         </form>
         <div className="category-bar" aria-label="Categories">
-          {directoryCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
+          {activeCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
             onClick={() => { setCategory(name); setLimit(9); }}><Icon size={16} />{name}</button>)}
+          {!isForksPage && <Link href="/bitchord-forks" className="category-link">
+            <GitFork size={16} aria-hidden="true" />BitChord Forks<span>{forkApps.length}</span>
+          </Link>}
         </div>
         <div className="filter-row"><div className="filters">
           <SelectFilter label="All platforms" value={platform} set={v => { setPlatform(v); setLimit(9); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
@@ -281,14 +320,19 @@ export default function Directory({ apps }: { apps: Listing[] }) {
           set={value => { setSort(value); setLimit(9); }} options={["Name A–Z","Name Z–A"]}/></div></div>
         <div className="card-grid">
           {filtered.slice(0,limit).map(app => {
-            const CategoryIcon = categories.find(item => item.name === app.categories[0])?.icon ?? Grid2X2;
+            const primaryCategory = app.categories.find(c => c !== bitchordForksCategory && c !== triedAndTested) ?? app.categories[0];
+            const CategoryIcon = categories.find(item => item.name === primaryCategory)?.icon ?? Grid2X2;
+            const isFork = app.categories.includes(bitchordForksCategory);
             return <article className={`app-card ${colorFor(app)}`} key={app.id}>
               <div className="card-sleeve">
                 <div className="card-media">
                   <Art app={app} color={colorFor(app)} />
-                  <span className="card-category"><CategoryIcon size={14} aria-hidden="true" />{app.categories[0]}</span>
+                  <span className="card-category"><CategoryIcon size={14} aria-hidden="true" />{primaryCategory}</span>
                   {app.categories.includes(triedAndTested) && <span className="card-category tried-badge">
                     <Check size={14} aria-hidden="true" />{triedAndTested}
+                  </span>}
+                  {!app.categories.includes(triedAndTested) && isFork && <span className="card-category tried-badge">
+                    <GitFork size={14} aria-hidden="true" />BitChord Fork
                   </span>}
                 </div>
                 <button className="circle-button save" aria-label={`${saved.includes(app.id) ? "Unsave" : "Save"} ${app.name}`} aria-pressed={saved.includes(app.id)}
@@ -319,8 +363,9 @@ export default function Directory({ apps }: { apps: Listing[] }) {
     </main>
     <footer>
       <div className="wrap">
-        <a href="/" className="wordmark"><RecordMark/>Sidefind</a>
+        <Link href="/" className="wordmark"><RecordMark/>Sidefind</Link>
         <div className="footer-actions">
+          <Link href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
           <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
         </div>

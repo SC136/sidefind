@@ -1,0 +1,365 @@
+[
+  {
+    "id": "zenith",
+    "name": "Zenith",
+    "summary": "An Android YouTube Music client with an Apple Music-inspired interface, word-synced lyrics, and beat-matched transitions.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Sign in with Google for personalized YouTube Music content.",
+    "offline": "Download tracks for offline playback or play local files.",
+    "maintenance": "v16.1.0 released in November 2026.",
+    "url": "https://github.com/rezapranata089-bit/Zenith",
+    "checked": "2026-12-10",
+    "image": "/media/zenith.webp",
+    "screenshotSource": "https://github.com/rezapranata089-bit/Zenith/blob/main/.github/assets/screenshots/18.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "dial",
+    "name": "Dial",
+    "website": "https://shteeeb.github.io/Dial/",
+    "summary": "An Android fork of BitChord with a customizable Speed Dial for pinned songs, albums, playlists, and artists.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "Self-hosted",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Plex",
+      "Local files",
+      "Spotify",
+      "Podcasts",
+      "Monochrome"
+    ],
+    "price": "Free",
+    "account": "Sign in for connected services and account features.",
+    "offline": "Play local files and downloaded tracks offline.",
+    "maintenance": "v2.0.3 released in December 2026.",
+    "url": "https://github.com/shteeeb/Dial",
+    "checked": "2026-12-10",
+    "image": "/media/dial.webp",
+    "screenshotSource": "https://github.com/shteeeb/Dial/blob/main/docs/screenshots/01-overview.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "auris",
+    "name": "Auris",
+    "summary": "Lossless-first Android fork of BitChord with built-in JamesDSP processing and addon sources.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Optional YouTube Music sign-in; addons manage their own sources.",
+    "offline": "Cache and download tracks for offline playback.",
+    "maintenance": "v3.3 released November 25, 2026.",
+    "url": "https://github.com/OreoMuncher45/Auris",
+    "checked": "2026-12-15",
+    "image": "/media/auris.webp",
+    "screenshotSource": "https://auris.shehriyar.ink",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/OreoMuncher45/Auris/blob/main/LICENSE"
+    },
+    "website": "https://auris.shehriyar.ink"
+  },
+  {
+    "id": "rechord",
+    "name": "ReChord",
+    "summary": "Audiophile Android fork of BitChord featuring Vinyl and Poster skins, USB DAC output, and local hi-res playback.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Optional Google sign-in for YouTube Music library sync.",
+    "offline": "Play local hi-res files and downloaded tracks offline.",
+    "maintenance": "v1.21.3 released December 14, 2026.",
+    "url": "https://github.com/dabestakoh/ReChord",
+    "checked": "2026-12-15",
+    "image": "/media/rechord.webp",
+    "screenshotSource": "https://github.com/dabestakoh/ReChord/blob/main/docs/screenshots/now-playing-default.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/dabestakoh/ReChord/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "laya",
+    "name": "Laya",
+    "summary": "Cross-platform BitChord fork adding built-in Tidal and Qobuz lossless integrations, karaoke separation, and AutoEQ.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Tidal",
+      "Qobuz",
+      "Spotify",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Optional Google or streaming service sign-in depending on source.",
+    "offline": "Download FLAC, ALAC, and YouTube Music tracks for offline playback.",
+    "maintenance": "v1.9.8 released December 10, 2026.",
+    "url": "https://github.com/impin2rex/Laya",
+    "checked": "2026-12-15",
+    "image": "/media/laya.webp",
+    "screenshotSource": "https://github.com/impin2rex/Laya/blob/main/assets/screenshots/now-playing-lyrics.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/impin2rex/Laya/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "bitchord-desktop-revived",
+    "name": "BitChord Desktop Revived",
+    "summary": "Community-maintained BitChord desktop client for Windows and Linux with Automix, music videos, and Spotify playlists.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional Google sign-in and Spotify playlist integration.",
+    "offline": "Supports local files and cached playback.",
+    "maintenance": "v1.10.4 released December 13, 2026.",
+    "url": "https://github.com/Bntagaaa/BitChord-Desktop-Revived",
+    "checked": "2026-12-15",
+    "image": "/media/bitchord-desktop-revived.webp",
+    "screenshotSource": "https://github.com/Bntagaaa/BitChord-Desktop-Revived#readme",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/1.10.4-final/LICENSE"
+    }
+  },
+  {
+    "id": "kuromusic",
+    "name": "KuroMusic",
+    "summary": "Material You Android fork of BitChord with Aurora backgrounds, spatial audio, and USB DAC support.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required for playback.",
+    "offline": "Play local files and downloaded songs offline.",
+    "maintenance": "2.2.1 released December 9, 2026.",
+    "url": "https://github.com/kiritoapt2/kuromusic",
+    "checked": "2026-12-15",
+    "image": "/media/kuromusic.webp",
+    "screenshotSource": "https://github.com/kiritoapt2/kuromusic/blob/main/screenshots/player.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/KiritoAPT2/KuroMusic/blob/main/LICENSE"
+    },
+    "website": "https://kiritoapt2.github.io/KuroMusic-Web/"
+  },
+  {
+    "id": "tunetable",
+    "name": "TuneTable",
+    "summary": "Redesigned Android and Wear OS fork of BitChord with Panorama and Turntable player styles.",
+    "categories": [
+      "Streaming clients",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional YouTube Music sign-in.",
+    "offline": "Download tracks and play local audio offline.",
+    "maintenance": "v1.0.10 released December 3, 2026.",
+    "url": "https://github.com/darkvoidz/TuneTable",
+    "checked": "2026-12-15",
+    "image": "/media/tunetable.webp",
+    "screenshotSource": "https://github.com/darkvoidz/TuneTable/blob/main/docs/readme/style-glow.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/darkvoidz/TuneTable/blob/main/LICENSE"
+    },
+    "website": "https://darkvoidz.github.io/TuneTable/"
+  },
+  {
+    "id": "bitchord-ios",
+    "name": "BitChord (iOS)",
+    "summary": "Independent iPhone and iPad port of BitChord with AutoMix, synced lyrics, WebDAV libraries, and scrobbling.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Self-hosted",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "WebDAV"
+    ],
+    "price": "Free",
+    "account": "Optional Google sign-in; sideloaded via unsigned IPA.",
+    "offline": "Download songs and play local files offline.",
+    "maintenance": "v1.1.1 released December 14, 2026.",
+    "url": "https://github.com/flyingsquirrel0419/BitChord",
+    "checked": "2026-12-15",
+    "image": "/media/bitchord-ios.webp",
+    "screenshotSource": "https://github.com/flyingsquirrel0419/BitChord/blob/main/artwork/readme/iphone-listen-now.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/flyingsquirrel0419/BitChord/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "music-paglu",
+    "name": "Music Paglu",
+    "summary": "Liquid Glass fork of Dial and BitChord adding Droplet Elastic Physics and Tidal or Qobuz integrations.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Tidal",
+      "Qobuz",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional sign-in depending on provider.",
+    "offline": "Supports offline cached tracks and local playback.",
+    "maintenance": "v3.1.1 released December 14, 2026.",
+    "url": "https://github.com/sudhanshu632008-hash/MusicpagluNew",
+    "checked": "2026-12-15",
+    "image": "/media/music-paglu.webp",
+    "screenshotSource": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/Banner.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "tubemusic",
+    "name": "TubeMusic",
+    "summary": "Native desktop music, media-server, and podcast player in Go grown from BitChord and MyGo Music.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Self-hosted",
+      "Personal library",
+      "BitChord Forks"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Apple Music",
+      "Deezer",
+      "Tidal",
+      "SoundCloud",
+      "Jellyfin",
+      "Plex",
+      "Subsonic",
+      "Local files",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "Sign-in depends on the streaming or server sources you connect.",
+    "offline": "Plays local files offline; plugin runtime supports custom sources.",
+    "maintenance": "v0.2.0 released December 13, 2026.",
+    "url": "https://github.com/pasiparuppu/TubeMusic",
+    "checked": "2026-12-15",
+    "image": null,
+    "screenshotSource": null,
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/pasiparuppu/TubeMusic/blob/main/LICENSE"
+    }
+  }
+]

@@ -436,34 +436,6 @@
     }
   },
   {
-    "id": "zenith",
-    "name": "Zenith",
-    "summary": "An Android YouTube Music client with an Apple Music-inspired interface, word-synced lyrics, and beat-matched transitions.",
-    "categories": [
-      "Streaming clients",
-      "Personal library"
-    ],
-    "platforms": [
-      "Android"
-    ],
-    "sources": [
-      "YouTube Music",
-      "Local files"
-    ],
-    "price": "Free",
-    "account": "Sign in with Google for personalized YouTube Music content.",
-    "offline": "Download tracks for offline playback or play local files.",
-    "maintenance": "v16.1.0 released in November 2026.",
-    "url": "https://github.com/rezapranata089-bit/Zenith",
-    "checked": "2026-12-10",
-    "image": "/media/zenith.webp",
-    "screenshotSource": "https://github.com/rezapranata089-bit/Zenith/blob/main/.github/assets/screenshots/18.jpg",
-    "license": {
-      "name": "GPL-3.0",
-      "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
-    }
-  },
-  {
     "id": "prism",
     "name": "Prism",
     "summary": "A YouTube Music client for Android phones and TVs with word-by-word lyrics, karaoke, and DJ mode.",
@@ -492,10 +464,357 @@
     }
   },
   {
-    "id": "dial",
-    "name": "Dial",
-    "website": "https://shteeeb.github.io/Dial/",
-    "summary": "An Android fork of BitChord with a customizable Speed Dial for pinned songs, albums, playlists, and artists.",
+    "id": "spotifast",
+    "name": "spotifast",
+    "summary": "Lightweight Rust Spotify desktop client with a classic Winamp mini player, MilkDrop visualizer, and Cast support.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Spotify",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Requires Spotify Premium and your own Spotify Developer Client ID.",
+    "offline": "Plays local files referenced in Spotify playlists.",
+    "maintenance": "v0.18.0 released December 7, 2026.",
+    "url": "https://github.com/crmne/spotifast",
+    "checked": "2026-12-15",
+    "image": "/media/spotifast.webp",
+    "screenshotSource": "https://github.com/crmne/spotifast/blob/main/docs/screenshot.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/crmne/spotifast/blob/main/LICENSE"
+    },
+    "website": "https://spotifast.rocks/"
+  },
+  {
+    "id": "archivetune",
+    "name": "ArchiveTune",
+    "summary": "Customizable Android and Android TV client for YouTube Music and local files with SponsorBlock and 10-band EQ.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional Google account sync.",
+    "offline": "Download tracks and play local audio offline.",
+    "maintenance": "v16.1.0 released November 23, 2026.",
+    "url": "https://github.com/rukamori/ArchiveTune",
+    "checked": "2026-12-15",
+    "image": "/media/archivetune.webp",
+    "screenshotSource": "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/rukamori/ArchiveTune/blob/main/LICENSE"
+    },
+    "website": "https://archivetune.miuka.moe"
+  },
+  {
+    "id": "moekoe-music",
+    "name": "MoeKoe Music",
+    "summary": "Polished third-party Kugou Music desktop and PWA client with desktop lyrics and VIP playback via your account.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web"
+    ],
+    "sources": [
+      "Kugou Music"
+    ],
+    "price": "Free",
+    "account": "Sign in with your Kugou account.",
+    "offline": "Requires an internet connection to stream.",
+    "maintenance": "v1.7.3 released December 12, 2026.",
+    "url": "https://github.com/MoeKoeMusic/MoeKoeMusic",
+    "checked": "2026-12-15",
+    "image": "/media/moekoe-music.webp",
+    "screenshotSource": "https://github.com/MoeKoeMusic/MoeKoeMusic/blob/main/images/hero.png",
+    "license": {
+      "name": "GPL-2.0",
+      "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/blob/main/LICENSE"
+    },
+    "website": "https://Music.MoeKoe.cn"
+  },
+  {
+    "id": "cliamp",
+    "name": "cliamp",
+    "summary": "Winamp-inspired terminal music player in Go supporting local files, radio, podcasts, Spotify, and self-hosted servers.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library",
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio",
+      "Podcasts",
+      "Spotify",
+      "Navidrome",
+      "Jellyfin",
+      "Plex",
+      "Emby",
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Sign-in depends on which servers or services you configure.",
+    "offline": "Plays local files offline; supports Wasm plugins and yt-dlp.",
+    "maintenance": "v3.0.1 released December 15, 2026.",
+    "url": "https://github.com/bjarneo/cliamp",
+    "checked": "2026-12-15",
+    "image": "/media/cliamp.webp",
+    "screenshotSource": "https://github.com/bjarneo/cliamp/blob/main/site/src/assets/cliamp-cover.webp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/bjarneo/cliamp/blob/main/LICENSE"
+    },
+    "website": "https://cliamp.stream"
+  },
+  {
+    "id": "ytm-rs",
+    "name": "ytm-rs",
+    "summary": "Native Rust YouTube Music desktop client with karaoke lyrics, 30 themes, 10-band EQ, and tagged offline downloads.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "YouTube or YouTube Music sign-in unlocks full library access.",
+    "offline": "Download songs offline as tagged .m4a or .opus files.",
+    "maintenance": "v0.4.2 released December 10, 2026.",
+    "url": "https://github.com/grapedjuice/ytm-rs",
+    "checked": "2026-12-15",
+    "image": "/media/ytm-rs.webp",
+    "screenshotSource": "https://github.com/grapedjuice/ytm-rs/blob/main/docs/readme/v3/hero.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/grapedjuice/ytm-rs/blob/main/LICENSE"
+    },
+    "website": "https://grapedjuice.github.io/ytm-rs/"
+  },
+  {
+    "id": "levyra",
+    "name": "Levyra",
+    "summary": "Cross-platform music player combining YouTube Music, JioSaavn 320 kbps matching, optional FLAC, and local files.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "JioSaavn",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "No Levyra account needed; Google sign-in is optional.",
+    "offline": "Download tracks and manage local files offline.",
+    "maintenance": "v3.2.11 released December 13, 2026.",
+    "url": "https://github.com/LUC4N3X/Levyra-deepsound",
+    "checked": "2026-12-15",
+    "image": "/media/levyra.webp",
+    "screenshotSource": "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/assets/levyra-atelier/player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/LICENSE"
+    },
+    "website": "https://levyra.dpdns.org"
+  },
+  {
+    "id": "sonora",
+    "name": "Sonora",
+    "summary": "Native Rust and GPUI multi-service desktop music client unifying major streaming platforms and self-hosted servers.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Apple Music",
+      "Deezer",
+      "Tidal",
+      "SoundCloud",
+      "Jellyfin",
+      "Subsonic",
+      "Plex",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Sign in only to the services or servers you enable.",
+    "offline": "Supports local files alongside connected streaming accounts.",
+    "maintenance": "v0.53.0 released December 8, 2026.",
+    "url": "https://github.com/sonorahq/sonora",
+    "checked": "2026-12-15",
+    "image": "/media/sonora.webp",
+    "screenshotSource": "https://github.com/sonorahq/sonora/blob/main/.github/screenshots/now-playing.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/sonorahq/sonora/blob/main/COPYING"
+    },
+    "website": "https://sonorahq.org/"
+  },
+  {
+    "id": "harmony-music",
+    "name": "Harmony Music",
+    "summary": "Cross-platform Flutter player for streaming YouTube and YouTube Music without ads or login.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Cache and download tracks for offline playback.",
+    "maintenance": "v1.12.2 released December 7, 2025.",
+    "url": "https://github.com/anandnet/Harmony-Music",
+    "checked": "2026-12-15",
+    "image": "/media/harmony-music.webp",
+    "screenshotSource": "https://github.com/anandnet/Harmony-Music/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/anandnet/Harmony-Music/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "orpheon",
+    "name": "Orpheon",
+    "summary": "Extension-based Android, Android TV, and Wear OS music player supporting local files, live radio, and third-party addons.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Depends on the third-party extensions you install.",
+    "offline": "Plays local files and extension downloads offline.",
+    "maintenance": "v1.0.0 released November 17, 2026.",
+    "url": "https://github.com/kota-zo/Orpheon",
+    "checked": "2026-12-15",
+    "image": "/media/orpheon.webp",
+    "screenshotSource": "https://github.com/kota-zo/Orpheon/blob/main/docs/screenshots/immersive-player.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/kota-zo/Orpheon/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "limusic",
+    "name": "Limusic",
+    "summary": "Native Rust and Tauri desktop YouTube Music client built to stay fast and ad-free without Electron.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Optional YouTube Music account sign-in.",
+    "offline": "Cache tracks for offline desktop listening.",
+    "maintenance": "v1.5.0 released December 3, 2026.",
+    "url": "https://github.com/SimoHypers/limusic",
+    "checked": "2026-12-15",
+    "image": "/media/limusic.webp",
+    "screenshotSource": "https://github.com/SimoHypers/limusic/blob/master/website/src/assets/screen-lyrics.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/SimoHypers/limusic/blob/master/LICENSE"
+    },
+    "website": "https://limusic.app"
+  },
+  {
+    "id": "limusic-android",
+    "name": "Limusic Android",
+    "summary": "Android companion to Limusic streaming YouTube Music directly with Media3 and synced lyrics.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Optional YouTube Music sign-in.",
+    "offline": "Cache and download tracks on Android.",
+    "maintenance": "v1.1.0 released December 4, 2026.",
+    "url": "https://github.com/SimoHypers/limusic-android",
+    "checked": "2026-12-15",
+    "image": "/media/limusic-android.webp",
+    "screenshotSource": "https://github.com/SimoHypers/limusic-android/blob/master/assets/screenshots/home.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/SimoHypers/limusic-android/blob/master/LICENSE"
+    },
+    "website": "https://limusic.app"
+  },
+  {
+    "id": "convx",
+    "name": "Convx",
+    "summary": "Android music player with Liquid Glass UI for YouTube Music, local files, SMB, and WebDAV shares.",
     "categories": [
       "Streaming clients",
       "Multi-source",
@@ -507,23 +826,695 @@
     ],
     "sources": [
       "YouTube Music",
-      "Plex",
       "Local files",
-      "Spotify",
-      "Podcasts",
-      "Monochrome"
+      "SMB",
+      "WebDAV"
     ],
     "price": "Free",
-    "account": "Sign in for connected services and account features.",
-    "offline": "Play local files and downloaded tracks offline.",
-    "maintenance": "v2.0.3 released in December 2026.",
-    "url": "https://github.com/shteeeb/Dial",
-    "checked": "2026-12-10",
-    "image": "/media/dial.webp",
-    "screenshotSource": "https://github.com/shteeeb/Dial/blob/main/docs/screenshots/01-overview.jpg",
+    "account": "Optional Google sign-in and Spotify playlist import.",
+    "offline": "Supports local files and cached downloads offline.",
+    "maintenance": "v1.5.2 released August 15, 2026.",
+    "url": "https://github.com/cosmictaserdev-creator/Convx",
+    "checked": "2026-12-15",
+    "image": "/media/convx.webp",
+    "screenshotSource": "https://cosmictaser.de5.net",
     "license": {
       "name": "GPL-3.0",
-      "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
+      "url": "https://github.com/cosmictaserdev-creator/Convx/blob/main/LICENSE"
+    },
+    "website": "https://cosmictaser.de5.net"
+  },
+  {
+    "id": "ytmdesktop2",
+    "name": "YouTube Music for Desktop",
+    "summary": "Unofficial desktop client wrapping YouTube Music with theming, timed lyrics, Last.fm, and Discord RPC.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Sign in inside the embedded YouTube Music player.",
+    "offline": "Streams online via YouTube Music.",
+    "maintenance": "v1.9.1 released November 27, 2026.",
+    "url": "https://github.com/Venipa/ytmdesktop2",
+    "checked": "2026-12-15",
+    "image": "/media/ytmdesktop2.webp",
+    "screenshotSource": "https://github.com/Venipa/ytmdesktop2/blob/master/apps/docs/public/images/features-lyrics-player.png",
+    "license": {
+      "name": "CC0-1.0",
+      "url": "https://github.com/Venipa/ytmdesktop2/blob/master/LICENSE"
+    },
+    "website": "https://youtube-music.app"
+  },
+  {
+    "id": "opentune",
+    "name": "NepTune (OpenTune)",
+    "summary": "Cross-platform YouTube Music and local audio player with word-synced lyrics, USB DAC bit-perfect mode, and Automix.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required; optional Google sign-in.",
+    "offline": "Download tracks and play local files offline.",
+    "maintenance": "v1.2.0 released December 9, 2026.",
+    "url": "https://github.com/justshivv/Opentune",
+    "checked": "2026-12-15",
+    "image": "/media/opentune.webp",
+    "screenshotSource": "https://github.com/justshivv/Opentune/blob/main/docs/cards/01-taste.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/justshivv/Opentune/blob/main/LICENSE"
+    },
+    "website": "https://justshivv.github.io/Opentune/"
+  },
+  {
+    "id": "musike",
+    "name": "Musike",
+    "summary": "Account-free multi-platform YouTube Music player running on desktop, mobile, Web PWA, and Docker.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Web"
+    ],
+    "sources": [
+      "YouTube Music",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "No account required; supports Spotify Exportify ZIP import.",
+    "offline": "Streams online with SponsorBlock and LRCLIB lyrics.",
+    "maintenance": "v1.6.0 released December 2, 2026.",
+    "url": "https://github.com/Ernani1234/musike",
+    "checked": "2026-12-15",
+    "image": "/media/musike.webp",
+    "screenshotSource": "https://github.com/Ernani1234/musike/blob/main/docs/screenshots/home.jpg",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/Ernani1234/musike/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "zuno",
+    "name": "Zuno",
+    "summary": "Tauri and React desktop YouTube Music client with Google library sync, lyrics, and offline downloads.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Sign in with Google to sync playlists and likes.",
+    "offline": "Download tracks for offline desktop listening.",
+    "maintenance": "v1.6.0 released December 3, 2026.",
+    "url": "https://github.com/noFAYZ/zuno",
+    "checked": "2026-12-15",
+    "image": "/media/zuno.webp",
+    "screenshotSource": "https://github.com/noFAYZ/zuno/blob/main/assets/img/zuno-d1-1.2.PNG",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/noFAYZ/zuno/blob/main/LICENSE"
+    },
+    "website": "https://zuno.fayzan.xyz"
+  },
+  {
+    "id": "soranix",
+    "name": "Soranix",
+    "summary": "Winamp-skinned desktop player streaming Spotify, YouTube Music, SoundCloud, Navidrome, Plex, and local files.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sources": [
+      "Spotify",
+      "YouTube Music",
+      "SoundCloud",
+      "Navidrome",
+      "Plex",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Sign in to the streaming services or servers you use.",
+    "offline": "Plays local files and includes in-app song downloads.",
+    "maintenance": "v1.0.348 released December 14, 2026.",
+    "url": "https://github.com/mixooo/Soranix",
+    "checked": "2026-12-15",
+    "image": "/media/soranix.webp",
+    "screenshotSource": "https://github.com/mixooo/Soranix/blob/main/docs/screenshots/hero.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/mixooo/Soranix/blob/main/LICENSE"
+    },
+    "website": "https://soranix.pages.dev/"
+  },
+  {
+    "id": "melo",
+    "name": "Melo",
+    "summary": "Minimal Android YouTube Music client with Spotify library integration, AutoMix, and Listen Together rooms.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Optional Google and Spotify account sign-in.",
+    "offline": "Supports offline caching and downloaded tracks.",
+    "maintenance": "v1.5.0 released December 10, 2026.",
+    "url": "https://github.com/aarush-io/melo",
+    "checked": "2026-12-15",
+    "image": "/media/melo.webp",
+    "screenshotSource": "https://github.com/aarush-io/melo/blob/main/docs/assets/img/readme/player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/aarush-io/melo/blob/main/LICENSE"
+    },
+    "website": "https://melo.aarushsagar.com"
+  },
+  {
+    "id": "pixelmusic",
+    "name": "PixelMusic",
+    "summary": "Android Material 3 Expressive player blending hi-res local files, YouTube Music, and Telegram audio channels.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files",
+      "YouTube Music",
+      "Telegram"
+    ],
+    "price": "Free",
+    "account": "Optional Google or Telegram sign-in depending on source.",
+    "offline": "Plays local hi-res files up to 24-bit/192kHz offline.",
+    "maintenance": "v2.0 released December 12, 2026.",
+    "url": "https://github.com/ianshulyadav/PixelMusic",
+    "checked": "2026-12-15",
+    "image": "/media/pixelmusic.webp",
+    "screenshotSource": "https://github.com/ianshulyadav/PixelMusic/blob/main/assets/site/s-player.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/ianshulyadav/PixelMusic/blob/main/LICENSE"
+    },
+    "website": "https://pixelmusic.me"
+  },
+  {
+    "id": "riplay",
+    "name": "RiPlay",
+    "summary": "Multiplatform Kotlin music player wrapping YouTube's IFrame Player API alongside local files and DLNA casting.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required for playback.",
+    "offline": "Plays local files offline.",
+    "maintenance": "v0.8.9 released December 4, 2026.",
+    "url": "https://github.com/fast4x/RiPlay",
+    "checked": "2026-12-15",
+    "image": "/media/riplay.webp",
+    "screenshotSource": "https://github.com/fast4x/RiPlay/blob/main/androidApp/src/main/res/drawable-nodpi/theme_preview_deck.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/fast4x/RiPlay/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "revera",
+    "name": "Revera",
+    "summary": "Community fork of Orpheon for Android, Android TV, and Wear OS supporting Spotify, YouTube Music, and addons.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Spotify",
+      "YouTube Music",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Depends on Spotify, Google, or extension sources.",
+    "offline": "Offline downloads via installed extensions.",
+    "maintenance": "v1.0.10 released November 26, 2026.",
+    "url": "https://github.com/caruno-git/Revera",
+    "checked": "2026-12-15",
+    "image": "/media/revera.webp",
+    "screenshotSource": "https://github.com/caruno-git/Revera/blob/main/docs/screenshots/immersive-player.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/caruno-git/Revera/blob/main/LICENSE"
+    },
+    "website": "https://revera.caruno.wtf/"
+  },
+  {
+    "id": "spatialflow",
+    "name": "SpatialFlow",
+    "summary": "Hybrid Android YouTube Music and local player featuring real-time 8D spatial audio and loudness normalization.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional Google sign-in.",
+    "offline": "Plays local audio files and cached downloads offline.",
+    "maintenance": "v1.8.2 released October 18, 2026.",
+    "url": "https://github.com/MythicalSHUB/SpatialFlow",
+    "checked": "2026-12-15",
+    "image": "/media/spatialflow.webp",
+    "screenshotSource": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/AppScreenShot/1.png",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/LICENSE"
+    },
+    "website": "https://spatialflow.go.altare.global/"
+  },
+  {
+    "id": "shadetube",
+    "name": "ShadeTube",
+    "summary": "Lightweight native C++20 player across desktop and Android for YouTube Music, local libraries, radio, and podcasts.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Internet radio",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "No account required; optional Google sign-in and Spotify ZIP import.",
+    "offline": "Supports offline downloads and local libraries.",
+    "maintenance": "v0.17.0 released December 8, 2026.",
+    "url": "https://github.com/shadesofdeath/ShadeTube",
+    "checked": "2026-12-15",
+    "image": "/media/shadetube.webp",
+    "screenshotSource": "https://github.com/shadesofdeath/ShadeTube/blob/main/site/img/artist.webp",
+    "license": {
+      "name": "BSD-4-Clause",
+      "url": "https://github.com/shadesofdeath/ShadeTube/blob/main/LICENSE"
+    },
+    "website": "https://shadesofdeath.github.io/ShadeTube/"
+  },
+  {
+    "id": "umihi-music",
+    "name": "Umihi Music",
+    "summary": "Clean Material You YouTube Music player for Android distributed on F-Droid and IzzyOnDroid.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "No login required for search or playback.",
+    "offline": "Download tracks and playlists for offline playback.",
+    "maintenance": "v1.17.0 released December 4, 2026.",
+    "url": "https://github.com/ilianoKokoro/umihi-music",
+    "checked": "2026-12-15",
+    "image": "/media/umihi-music.webp",
+    "screenshotSource": "https://github.com/ilianoKokoro/umihi-music/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/home1.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/ilianoKokoro/umihi-music/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "intertune",
+    "name": "InterTune",
+    "summary": "Android fork uniting InnerTune and OuterTune with local file blending, Chromecast, and word-by-word lyrics.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Optional YouTube Music sign-in.",
+    "offline": "Plays local audio alongside offline cached tracks.",
+    "maintenance": "v0.13.5 released December 7, 2026.",
+    "url": "https://github.com/ItzSkyeYT/InterTune",
+    "checked": "2026-12-15",
+    "image": "/media/intertune.webp",
+    "screenshotSource": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/LICENSE"
+    },
+    "website": "https://intertune.app"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora Music Player",
+    "summary": "Audiophile multi-source player for Android, Windows, and Linux supporting self-hosted servers, streaming, and IEM presets.",
+    "categories": [
+      "Multi-source",
+      "Streaming clients",
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Navidrome",
+      "Jellyfin",
+      "Plex",
+      "YouTube Music",
+      "SoundCloud",
+      "Apple Music",
+      "Spotify"
+    ],
+    "price": "Free",
+    "account": "Sign in only to the servers or services you connect.",
+    "offline": "Plays local files and offline caches with bit-perfect audio options.",
+    "maintenance": "V4.1.0 released November 30, 2026.",
+    "url": "https://github.com/nessli420/aurora",
+    "checked": "2026-12-15",
+    "image": "/media/aurora.webp",
+    "screenshotSource": "https://github.com/nessli420/aurora/blob/main/docs/readme/phone-player.png",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/nessli420/aurora/blob/main/LICENSE"
+    },
+    "website": "https://auroraplayer.lol"
+  },
+  {
+    "id": "ink-music",
+    "name": "ink music",
+    "summary": "Cross-platform player uniting your local files, Navidrome server, YouTube Music, and independent radio.",
+    "categories": [
+      "Multi-source",
+      "Streaming clients",
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Navidrome",
+      "YouTube Music",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No ink account required; optional Navidrome or Google login.",
+    "offline": "Plays local music offline.",
+    "maintenance": "v3.0.0 released December 10, 2026.",
+    "url": "https://github.com/inkappdev/ink-music",
+    "checked": "2026-12-15",
+    "image": "/media/ink-music.webp",
+    "screenshotSource": "https://github.com/inkappdev/ink-music/blob/main/.github/hero.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/inkappdev/ink-music/blob/main/LICENSE"
+    },
+    "website": "https://inkhome.app/music/"
+  },
+  {
+    "id": "colosseum",
+    "name": "Colosseum",
+    "summary": "C++/Qt multi-media app with an extension-powered Vinyl music mode and local Vault media library.",
+    "categories": [
+      "Multi-source",
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux",
+      "Android",
+      "macOS"
+    ],
+    "sources": [
+      "Plugins",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No core account required; extensions provide online catalogs.",
+    "offline": "Local Vault files and downloaded albums play offline.",
+    "maintenance": "v1.7.0 released December 13, 2026.",
+    "url": "https://github.com/kingoftheseas56/Colosseum",
+    "checked": "2026-12-15",
+    "image": "/media/colosseum.webp",
+    "screenshotSource": "https://github.com/kingoftheseas56/Colosseum/blob/master/.github/readme-showcase/01-home.webp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/kingoftheseas56/Colosseum/blob/master/LICENSE"
+    },
+    "website": "https://getcolosseum.world/"
+  },
+  {
+    "id": "cadence",
+    "name": "Cadence",
+    "summary": "Minimal native macOS Spotify player built with Rust and GPUI using roughly 120 MB of memory.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "macOS"
+    ],
+    "sources": [
+      "Spotify"
+    ],
+    "price": "Free",
+    "account": "Requires Spotify Premium and your own Spotify Developer Client ID.",
+    "offline": "Streams online via Spotify.",
+    "maintenance": "v0.7.3 released December 3, 2026.",
+    "url": "https://github.com/infomiho/cadence",
+    "checked": "2026-12-15",
+    "image": "/media/cadence.webp",
+    "screenshotSource": "https://github.com/infomiho/cadence/blob/main/assets/cadence.webp",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/infomiho/cadence/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "simpmusic-wearos",
+    "name": "SimpMusic Wear OS",
+    "summary": "Standalone Wear OS YouTube Music player forked from SimpMusic with an Android phone companion.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Guest playback works without signing in; optional Google login.",
+    "offline": "Download tracks directly onto your watch for phone-free listening.",
+    "maintenance": "Active; pushed December 12, 2026.",
+    "url": "https://github.com/Rahyan/SimpMusic-WearOS",
+    "checked": "2026-12-15",
+    "image": "/media/simpmusic-wearos.webp",
+    "screenshotSource": "https://github.com/Rahyan/SimpMusic-WearOS/blob/main/asset/readme/current/watch-player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Rahyan/SimpMusic-WearOS/blob/main/LICENSE"
+    },
+    "website": "https://simpmusicwear.faceoff.watch/"
+  },
+  {
+    "id": "kaaninhos-mp3",
+    "name": "kaaninhos-mp3",
+    "summary": "Retro pixel-art desktop player with 16 themes, Web Audio EQ, mini player, and YouTube plus MP3 playback.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows"
+    ],
+    "sources": [
+      "YouTube",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No login required; imports Spotify and YouTube Music playlists.",
+    "offline": "Plays local MP3 folders offline.",
+    "maintenance": "v1.6.1 released December 12, 2026.",
+    "url": "https://github.com/halilkaandogan/kaaninhos-mp3",
+    "checked": "2026-12-15",
+    "image": "/media/kaaninhos-mp3.webp",
+    "screenshotSource": "https://github.com/halilkaandogan/kaaninhos-mp3/blob/master/assets/screenshot1.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/halilkaandogan/kaaninhos-mp3/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "hivefy",
+    "name": "Hivefy",
+    "summary": "Flutter YouTube Music mobile client with a Spotify-inspired dark theme, synced lyrics, and offline downloads.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Supports offline track and album downloads.",
+    "maintenance": "v2.0.0 released November 10, 2026.",
+    "url": "https://github.com/Harish-Srinivas-07/hivefy",
+    "checked": "2026-12-15",
+    "image": "/media/hivefy.webp",
+    "screenshotSource": "https://github.com/Harish-Srinivas-07/hivefy/blob/main/docs/player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Harish-Srinivas-07/hivefy/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "smusic",
+    "name": "SMusic",
+    "summary": "Jetpack Compose YouTube Music client for Android with modular sources and 12 synced-lyrics providers.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "Optional Google sign-in.",
+    "offline": "Download songs for offline Android playback.",
+    "maintenance": "v2.3.0+9 released December 7, 2026.",
+    "url": "https://github.com/devxrohan/SMusic",
+    "checked": "2026-12-15",
+    "image": "/media/smusic.webp",
+    "screenshotSource": "https://github.com/devxrohan/SMusic/blob/main/docs/screenshots/now-playing.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/devxrohan/SMusic/blob/main/LICENSE.txt"
+    },
+    "website": "https://smusic-es5.pages.dev/"
+  },
+  {
+    "id": "dot-play",
+    "name": "Dot Music",
+    "summary": "Lightweight Tauri and Rust YouTube Music desktop player with kinetic lyrics, themes, and Listen Together rooms.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Requires a YouTube Music account; imports Spotify, Apple Music, and Deezer playlists.",
+    "offline": "Streams online via YouTube Music.",
+    "maintenance": "v1.8.3 released December 15, 2026.",
+    "url": "https://github.com/ansh-logics/Dot-Play",
+    "checked": "2026-12-15",
+    "image": "/media/dot-play.webp",
+    "screenshotSource": "https://github.com/ansh-logics/Dot-Play/blob/main/site/public/shots/app-apple.jpg",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/ansh-logics/Dot-Play/blob/main/LICENSE"
+    },
+    "website": "https://dot-music.anshbhatt.space"
   }
 ]
