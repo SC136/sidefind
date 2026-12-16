@@ -19,6 +19,7 @@ export type Listing = {
   url: string;
   website?: string;
   checked: string;
+  added?: string;
   image: string | null;
   screenshotSource: string | null;
   github?: { repo: string; stars: number };

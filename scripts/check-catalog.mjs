@@ -22,6 +22,13 @@ function checkUrl(value, label) {
   assert.equal(new URL(value).protocol, "https:", label);
 }
 
+function checkDate(value, label) {
+  checkText(value, label);
+  assert.match(value, /^\d{4}-\d{2}-\d{2}$/, label);
+  const parsed = new Date(`${value}T00:00:00Z`);
+  assert(Number.isFinite(parsed.getTime()) && parsed.toISOString().startsWith(value), label);
+}
+
 for (const file of files) {
   const contents = readFileSync(new URL(`catalog/${file}.json`, root), "utf8");
   const listings = JSON.parse(contents.replace(/^\uFEFF/, ""));
@@ -53,9 +60,8 @@ for (const file of files) {
       checkUrl(app.website, `${app.id}.website`);
       assert.notEqual(new URL(app.website).hostname, "github.com", `${app.id}.website must be separate from its GitHub repo`);
     }
-    assert.match(app.checked, /^\d{4}-\d{2}-\d{2}$/, `${app.id}.checked`);
-    const checked = new Date(`${app.checked}T00:00:00Z`);
-    assert(Number.isFinite(checked.getTime()) && checked.toISOString().startsWith(app.checked), `${app.id}.checked`);
+    checkDate(app.checked, `${app.id}.checked`);
+    if (app.added !== undefined) checkDate(app.added, `${app.id}.added`);
     if (app.image === null) {
       assert.equal(app.screenshotSource, null, `${app.id}: image missing for screenshot attribution`);
       continue;

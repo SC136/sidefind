@@ -27,6 +27,7 @@ const featuredColors: Record<string, string> = { mornye: "peach", metrolist: "li
 const allPlatforms = ["Android", "iOS", "Windows", "macOS", "Linux", "Web"];
 const normalize = (value: string) => value.trim().toLocaleLowerCase();
 const byName = (a: Listing, b: Listing) => a.name.localeCompare(b.name, "en");
+const addedDate = (app: Listing) => app.added ?? app.checked;
 const formatStars = new Intl.NumberFormat("en-US");
 
 function RecordMark() {
@@ -202,15 +203,17 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   }
   const pool = savedOnly ? apps : baseApps;
   const sources = [...new Set(pool.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
-  const ordered = [...pool].sort((a,b) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a,b));
+  const byStars = (a: Listing, b: Listing) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a, b);
+  const ordered = [...pool].sort(byStars);
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   const filtered = ordered.filter(a => (!savedOnly || saved.includes(a.id)) &&
     (category === defaultCategory || a.categories.includes(category)) && (!platform || a.platforms.includes(platform)) &&
     (!source || a.sources.includes(source)) &&
     (!platform || !source || (a.sourcePlatforms?.[source] ?? a.platforms).includes(platform)) &&
     terms.every(term => normalize([a.name, a.summary, ...a.categories, ...a.sources, ...a.platforms].join(" ")).includes(term)));
+  if (sort === "Newly added") filtered.sort((a, b) => addedDate(b).localeCompare(addedDate(a)) || byStars(a, b));
   if (sort === "Name A–Z") filtered.sort(byName);
-  if (sort === "Name Z–A") filtered.sort((a,b) => byName(b,a));
+  if (sort === "Name Z–A") filtered.sort((a, b) => byName(b, a));
   const hasFilters = category !== defaultCategory || !!platform || !!source || !!query;
   const active = apps.find(app => app.id === detail);
   const projectIsGitHub = active && new URL(active.url).hostname === "github.com";
@@ -317,7 +320,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <SelectFilter label="All sources" value={source} set={v => { setSource(v); setLimit(9); }} options={sources} icon={<Layers size={16} />} />
           {hasFilters && <button className="reset" onClick={clearFilters}>Clear filters</button>}
         </div><div className="sort"><span>Sort by</span><SelectFilter label="GitHub stars" ariaLabel="Sort apps" value={sort}
-          set={value => { setSort(value); setLimit(9); }} options={["Name A–Z","Name Z–A"]}/></div></div>
+          set={value => { setSort(value); setLimit(9); }} options={["Newly added","Name A–Z","Name Z–A"]}/></div></div>
         <div className="card-grid">
           {filtered.slice(0,limit).map(app => {
             const primaryCategory = app.categories.find(c => c !== bitchordForksCategory && c !== triedAndTested) ?? app.categories[0];

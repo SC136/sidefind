@@ -22,6 +22,7 @@
     "maintenance": "14.1.0 released December 3, 2026.",
     "url": "https://metrolist.cc",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/metrolist.webp",
     "screenshotSource": "https://metrolist.cc",
     "license": {
@@ -55,6 +56,7 @@
     "maintenance": "6.2.0 released December 8, 2026.",
     "url": "https://github.com/team-spotube/spotube",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/spotube.webp",
     "screenshotSource": "https://github.com/team-spotube/spotube/blob/master/assets/screenshots/home-desktop-dark.png",
     "license": {
@@ -83,6 +85,7 @@
     "maintenance": "3.12.1 released November 15, 2026.",
     "url": "https://github.com/pear-devs/pear-desktop",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/pear-desktop.webp",
     "screenshotSource": "https://github.com/pear-devs/pear-desktop/blob/master/web/screenshot.png",
     "license": {
@@ -110,6 +113,7 @@
     "maintenance": "Latest release was 0.5.10 on September 1, 2024.",
     "url": "https://github.com/z-huang/InnerTune",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/innertune.webp",
     "screenshotSource": "https://github.com/z-huang/InnerTune#screenshots",
     "license": {
@@ -144,6 +148,7 @@
     "maintenance": "2.5.0 released October 24, 2026.",
     "url": "https://github.com/staniel359/muffon",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/muffon.webp",
     "screenshotSource": "https://github.com/staniel359/muffon",
     "license": {
@@ -173,6 +178,7 @@
     "maintenance": "1.58.0 released December 4, 2026.",
     "url": "https://nuclearplayer.com",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/nuclear.webp",
     "screenshotSource": "https://github.com/nukeop/nuclear#screenshots",
     "license": {
@@ -202,6 +208,7 @@
     "maintenance": "0.25.2 released November 5, 2026.",
     "url": "https://github.com/aome510/spotify-player",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/spotify-player.webp",
     "screenshotSource": "https://github.com/aome510/spotify-player/blob/master/examples/README.md",
     "license": {
@@ -228,6 +235,7 @@
     "maintenance": "9.0.1 released November 2, 2026.",
     "url": "https://github.com/Mastermindzh/tidal-hifi",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/tidal-hifi.webp",
     "screenshotSource": "https://github.com/Mastermindzh/tidal-hifi",
     "license": {
@@ -259,6 +267,7 @@
     "maintenance": "2.7.0 released November 27, 2026.",
     "url": "https://github.com/maxrave-dev/SimpMusic",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/simpmusic.webp",
     "screenshotSource": "https://github.com/maxrave-dev/SimpMusic#screenshots",
     "license": {
@@ -285,6 +294,7 @@
     "maintenance": "26.08.3 released November 5, 2026.",
     "url": "https://apps.kde.org/audiotube/",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/audiotube.webp",
     "screenshotSource": "https://apps.kde.org/audiotube/",
     "license": {
@@ -317,6 +327,7 @@
     "maintenance": "1.10.1 released November 28, 2026.",
     "url": "https://github.com/kushagrasinghx/BitChord",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/bitchord.webp",
     "screenshotSource": "https://github.com/kushagrasinghx/BitChord/blob/main/Banner.png",
     "license": {
@@ -347,6 +358,7 @@
     "maintenance": "5.3.0 released November 24, 2026.",
     "url": "https://github.com/Clash-Projects/LastWave-Native",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/lastwave.webp",
     "screenshotSource": "https://github.com/Clash-Projects/LastWave-Native/blob/main/assets/LastWave_banner_v2_1440p.png",
     "license": {
@@ -373,6 +385,7 @@
     "maintenance": "0.10.1 released in December 2025.",
     "url": "https://github.com/OuterTune/OuterTune",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/outertune.webp",
     "screenshotSource": "https://github.com/OuterTune/OuterTune",
     "license": {
@@ -401,6 +414,7 @@
     "maintenance": "v2.12.1 released in December 2026.",
     "url": "https://github.com/Lelonio/Square",
     "checked": "2026-12-09",
+    "added": "2026-12-09",
     "image": "/media/square.webp",
     "screenshotSource": "https://github.com/Lelonio/Square/blob/master/docs/screenshots/player-2.png",
     "license": {
@@ -428,6 +442,7 @@
     "url": "https://github.com/realidkroo/Mochy-Music",
     "website": "https://mochy.fun/",
     "checked": "2026-12-10",
+    "added": "2026-12-10",
     "image": "/media/mochy-music.webp",
     "screenshotSource": "https://github.com/realidkroo/Mochy-Music#some-prview",
     "license": {
@@ -456,6 +471,7 @@
     "maintenance": "v1.8.9 released in December 2026.",
     "url": "https://github.com/Yigder/Prism",
     "checked": "2026-12-10",
+    "added": "2026-12-10",
     "image": "/media/prism.webp",
     "screenshotSource": "https://github.com/Yigder/Prism/blob/main/docs/screenshots/player.jpg",
     "license": {
@@ -485,6 +501,7 @@
     "maintenance": "v0.18.0 released December 7, 2026.",
     "url": "https://github.com/crmne/spotifast",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/spotifast.webp",
     "screenshotSource": "https://github.com/crmne/spotifast/blob/main/docs/screenshot.png",
     "license": {
@@ -514,6 +531,7 @@
     "maintenance": "v16.1.0 released November 23, 2026.",
     "url": "https://github.com/rukamori/ArchiveTune",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/archivetune.webp",
     "screenshotSource": "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg",
     "license": {
@@ -544,6 +562,7 @@
     "maintenance": "v1.7.3 released December 12, 2026.",
     "url": "https://github.com/MoeKoeMusic/MoeKoeMusic",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/moekoe-music.webp",
     "screenshotSource": "https://github.com/MoeKoeMusic/MoeKoeMusic/blob/main/images/hero.png",
     "license": {
@@ -584,6 +603,7 @@
     "maintenance": "v3.0.1 released December 15, 2026.",
     "url": "https://github.com/bjarneo/cliamp",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/cliamp.webp",
     "screenshotSource": "https://github.com/bjarneo/cliamp/blob/main/site/src/assets/cliamp-cover.webp",
     "license": {
@@ -613,6 +633,7 @@
     "maintenance": "v0.4.2 released December 10, 2026.",
     "url": "https://github.com/grapedjuice/ytm-rs",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/ytm-rs.webp",
     "screenshotSource": "https://github.com/grapedjuice/ytm-rs/blob/main/docs/readme/v3/hero.webp",
     "license": {
@@ -647,6 +668,7 @@
     "maintenance": "v3.2.11 released December 13, 2026.",
     "url": "https://github.com/LUC4N3X/Levyra-deepsound",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/levyra.webp",
     "screenshotSource": "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/assets/levyra-atelier/player.png",
     "license": {
@@ -688,6 +710,7 @@
     "maintenance": "v0.53.0 released December 8, 2026.",
     "url": "https://github.com/sonorahq/sonora",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/sonora.webp",
     "screenshotSource": "https://github.com/sonorahq/sonora/blob/main/.github/screenshots/now-playing.png",
     "license": {
@@ -718,6 +741,7 @@
     "maintenance": "v1.12.2 released December 7, 2025.",
     "url": "https://github.com/anandnet/Harmony-Music",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/harmony-music.webp",
     "screenshotSource": "https://github.com/anandnet/Harmony-Music/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
     "license": {
@@ -748,6 +772,7 @@
     "maintenance": "v1.0.0 released November 17, 2026.",
     "url": "https://github.com/kota-zo/Orpheon",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/orpheon.webp",
     "screenshotSource": "https://github.com/kota-zo/Orpheon/blob/main/docs/screenshots/immersive-player.jpg",
     "license": {
@@ -776,6 +801,7 @@
     "maintenance": "v1.5.0 released December 3, 2026.",
     "url": "https://github.com/SimoHypers/limusic",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/limusic.webp",
     "screenshotSource": "https://github.com/SimoHypers/limusic/blob/master/website/src/assets/screen-lyrics.webp",
     "license": {
@@ -803,6 +829,7 @@
     "maintenance": "v1.1.0 released December 4, 2026.",
     "url": "https://github.com/SimoHypers/limusic-android",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/limusic-android.webp",
     "screenshotSource": "https://github.com/SimoHypers/limusic-android/blob/master/assets/screenshots/home.webp",
     "license": {
@@ -836,6 +863,7 @@
     "maintenance": "v1.5.2 released August 15, 2026.",
     "url": "https://github.com/cosmictaserdev-creator/Convx",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/convx.webp",
     "screenshotSource": "https://cosmictaser.de5.net",
     "license": {
@@ -865,6 +893,7 @@
     "maintenance": "v1.9.1 released November 27, 2026.",
     "url": "https://github.com/Venipa/ytmdesktop2",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/ytmdesktop2.webp",
     "screenshotSource": "https://github.com/Venipa/ytmdesktop2/blob/master/apps/docs/public/images/features-lyrics-player.png",
     "license": {
@@ -898,6 +927,7 @@
     "maintenance": "v1.2.0 released December 9, 2026.",
     "url": "https://github.com/justshivv/Opentune",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/opentune.webp",
     "screenshotSource": "https://github.com/justshivv/Opentune/blob/main/docs/cards/01-taste.webp",
     "license": {
@@ -931,6 +961,7 @@
     "maintenance": "v1.6.0 released December 2, 2026.",
     "url": "https://github.com/Ernani1234/musike",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/musike.webp",
     "screenshotSource": "https://github.com/Ernani1234/musike/blob/main/docs/screenshots/home.jpg",
     "license": {
@@ -959,6 +990,7 @@
     "maintenance": "v1.6.0 released December 3, 2026.",
     "url": "https://github.com/noFAYZ/zuno",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/zuno.webp",
     "screenshotSource": "https://github.com/noFAYZ/zuno/blob/main/assets/img/zuno-d1-1.2.PNG",
     "license": {
@@ -996,6 +1028,7 @@
     "maintenance": "v1.0.348 released December 14, 2026.",
     "url": "https://github.com/mixooo/Soranix",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/soranix.webp",
     "screenshotSource": "https://github.com/mixooo/Soranix/blob/main/docs/screenshots/hero.png",
     "license": {
@@ -1026,6 +1059,7 @@
     "maintenance": "v1.5.0 released December 10, 2026.",
     "url": "https://github.com/aarush-io/melo",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/melo.webp",
     "screenshotSource": "https://github.com/aarush-io/melo/blob/main/docs/assets/img/readme/player.png",
     "license": {
@@ -1057,6 +1091,7 @@
     "maintenance": "v2.0 released December 12, 2026.",
     "url": "https://github.com/ianshulyadav/PixelMusic",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/pixelmusic.webp",
     "screenshotSource": "https://github.com/ianshulyadav/PixelMusic/blob/main/assets/site/s-player.webp",
     "license": {
@@ -1089,6 +1124,7 @@
     "maintenance": "v0.8.9 released December 4, 2026.",
     "url": "https://github.com/fast4x/RiPlay",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/riplay.webp",
     "screenshotSource": "https://github.com/fast4x/RiPlay/blob/main/androidApp/src/main/res/drawable-nodpi/theme_preview_deck.jpg",
     "license": {
@@ -1118,6 +1154,7 @@
     "maintenance": "v1.0.10 released November 26, 2026.",
     "url": "https://github.com/caruno-git/Revera",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/revera.webp",
     "screenshotSource": "https://github.com/caruno-git/Revera/blob/main/docs/screenshots/immersive-player.jpg",
     "license": {
@@ -1147,6 +1184,7 @@
     "maintenance": "v1.8.2 released October 18, 2026.",
     "url": "https://github.com/MythicalSHUB/SpatialFlow",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/spatialflow.webp",
     "screenshotSource": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/AppScreenShot/1.png",
     "license": {
@@ -1182,6 +1220,7 @@
     "maintenance": "v0.17.0 released December 8, 2026.",
     "url": "https://github.com/shadesofdeath/ShadeTube",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/shadetube.webp",
     "screenshotSource": "https://github.com/shadesofdeath/ShadeTube/blob/main/site/img/artist.webp",
     "license": {
@@ -1209,6 +1248,7 @@
     "maintenance": "v1.17.0 released December 4, 2026.",
     "url": "https://github.com/ilianoKokoro/umihi-music",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/umihi-music.webp",
     "screenshotSource": "https://github.com/ilianoKokoro/umihi-music/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/home1.png",
     "license": {
@@ -1237,6 +1277,7 @@
     "maintenance": "v0.13.5 released December 7, 2026.",
     "url": "https://github.com/ItzSkyeYT/InterTune",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/intertune.webp",
     "screenshotSource": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
     "license": {
@@ -1276,6 +1317,7 @@
     "maintenance": "V4.1.0 released November 30, 2026.",
     "url": "https://github.com/nessli420/aurora",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/aurora.webp",
     "screenshotSource": "https://github.com/nessli420/aurora/blob/main/docs/readme/phone-player.png",
     "license": {
@@ -1312,6 +1354,7 @@
     "maintenance": "v3.0.0 released December 10, 2026.",
     "url": "https://github.com/inkappdev/ink-music",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/ink-music.webp",
     "screenshotSource": "https://github.com/inkappdev/ink-music/blob/main/.github/hero.png",
     "license": {
@@ -1344,6 +1387,7 @@
     "maintenance": "v1.7.0 released December 13, 2026.",
     "url": "https://github.com/kingoftheseas56/Colosseum",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/colosseum.webp",
     "screenshotSource": "https://github.com/kingoftheseas56/Colosseum/blob/master/.github/readme-showcase/01-home.webp",
     "license": {
@@ -1371,6 +1415,7 @@
     "maintenance": "v0.7.3 released December 3, 2026.",
     "url": "https://github.com/infomiho/cadence",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/cadence.webp",
     "screenshotSource": "https://github.com/infomiho/cadence/blob/main/assets/cadence.webp",
     "license": {
@@ -1398,6 +1443,7 @@
     "maintenance": "Active; pushed December 12, 2026.",
     "url": "https://github.com/Rahyan/SimpMusic-WearOS",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/simpmusic-wearos.webp",
     "screenshotSource": "https://github.com/Rahyan/SimpMusic-WearOS/blob/main/asset/readme/current/watch-player.png",
     "license": {
@@ -1427,6 +1473,7 @@
     "maintenance": "v1.6.1 released December 12, 2026.",
     "url": "https://github.com/halilkaandogan/kaaninhos-mp3",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/kaaninhos-mp3.webp",
     "screenshotSource": "https://github.com/halilkaandogan/kaaninhos-mp3/blob/master/assets/screenshot1.png",
     "license": {
@@ -1453,6 +1500,7 @@
     "maintenance": "v2.0.0 released November 10, 2026.",
     "url": "https://github.com/Harish-Srinivas-07/hivefy",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/hivefy.webp",
     "screenshotSource": "https://github.com/Harish-Srinivas-07/hivefy/blob/main/docs/player.png",
     "license": {
@@ -1481,6 +1529,7 @@
     "maintenance": "v2.3.0+9 released December 7, 2026.",
     "url": "https://github.com/devxrohan/SMusic",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/smusic.webp",
     "screenshotSource": "https://github.com/devxrohan/SMusic/blob/main/docs/screenshots/now-playing.jpg",
     "license": {
@@ -1509,6 +1558,7 @@
     "maintenance": "v1.8.3 released December 15, 2026.",
     "url": "https://github.com/ansh-logics/Dot-Play",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/dot-play.webp",
     "screenshotSource": "https://github.com/ansh-logics/Dot-Play/blob/main/site/public/shots/app-apple.jpg",
     "license": {

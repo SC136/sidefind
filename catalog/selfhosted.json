@@ -24,6 +24,7 @@
     "maintenance": "Version 1.17.0 released in September 2026.",
     "url": "https://github.com/jeffvli/feishin",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/feishin.webp",
     "screenshotSource": "https://github.com/jeffvli/feishin/blob/development/media/preview_home.png",
     "license": {
@@ -54,6 +55,7 @@
     "maintenance": "Version 1.0.2 released in October 2026.",
     "url": "https://github.com/finamp-app/finamp",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/finamp.webp",
     "screenshotSource": "https://github.com/finamp-app/finamp/blob/redesign/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
     "license": {
@@ -85,6 +87,7 @@
     "maintenance": "Version 0.22.1 released in August 2026.",
     "url": "https://github.com/supersonic-app/supersonic",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/supersonic.webp",
     "screenshotSource": "https://github.com/supersonic-app/supersonic/blob/main/res/screenshots/AlbumsView.png",
     "license": {
@@ -113,6 +116,7 @@
     "maintenance": "Version 2.1.1 released in August 2026.",
     "url": "https://github.com/BLeeEZ/amperfy",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/amperfy.webp",
     "screenshotSource": "https://github.com/BLeeEZ/amperfy/blob/master/.github/Screenshots/Player.jpg",
     "license": {
@@ -142,6 +146,7 @@
     "maintenance": "Version 3.2.1 released in November 2026.",
     "url": "https://github.com/austinried/subtracks",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/subtracks.webp",
     "screenshotSource": "https://github.com/austinried/subtracks/blob/main/metadata/en-US/images/phoneScreenshots/02_now-playing.png",
     "license": {
@@ -170,6 +175,7 @@
     "maintenance": "Version 1.4.2 released in November 2026.",
     "url": "https://github.com/Jellify-Music/App",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/jellify.webp",
     "screenshotSource": "https://github.com/Jellify-Music/App/blob/main/android/fastlane/metadata/android/en-US/images/phoneScreenshots/02_player.png",
     "license": {
@@ -198,6 +204,7 @@
     "maintenance": "Version 2.4.6 released in August 2025.",
     "url": "https://github.com/leinelissen/fintunes",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/fintunes.webp",
     "screenshotSource": "https://github.com/leinelissen/fintunes/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01PlayModal.png",
     "license": {
@@ -229,6 +236,7 @@
     "maintenance": "Version 4.33.0 released in November 2026.",
     "url": "https://github.com/eddyizm/tempus",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/tempus.webp",
     "screenshotSource": "https://github.com/eddyizm/tempus/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_dark.png",
     "license": {
@@ -259,6 +267,7 @@
     "maintenance": "Project build released in April 2026.",
     "url": "https://github.com/tamland/airsonic-refix",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/airsonic-refix.webp",
     "screenshotSource": "https://github.com/tamland/airsonic-refix/blob/master/screenshots/album-list.png",
     "license": {
@@ -286,6 +295,7 @@
     "maintenance": "The project is looking for a maintainer. 1.1.2 released in December 2024.",
     "url": "https://github.com/jellyfin-archive/jellyamp",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/jellyamp.webp",
     "screenshotSource": "https://github.com/jellyfin-archive/jellyamp",
     "license": {
@@ -316,6 +326,7 @@
     "maintenance": "Repository archived. 0.12.0 released in June 2023.",
     "url": "https://github.com/sublime-music/sublime-music",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/sublime-music.webp",
     "screenshotSource": "https://github.com/sublime-music/sublime-music",
     "license": {
@@ -349,6 +360,7 @@
     "maintenance": "v2.14.0 released December 14, 2026.",
     "url": "https://github.com/avdept/JellyBoxPlayer",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/jellybox.webp",
     "screenshotSource": "https://github.com/avdept/JellyBoxPlayer/blob/main/docs/screenshots/home.png",
     "license": {
@@ -381,6 +393,7 @@
     "maintenance": "v1.0.0 released December 12, 2026.",
     "url": "https://github.com/TraceApps/fathom",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/fathom.webp",
     "screenshotSource": "https://github.com/TraceApps/fathom/blob/main/docs/screenshots/01-home.png",
     "license": {
@@ -409,6 +422,7 @@
     "maintenance": "Active; pushed December 15, 2026.",
     "url": "https://github.com/marvinvr/dusk-player",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/dusk.webp",
     "screenshotSource": "https://github.com/marvinvr/dusk-player/blob/main/screenshots/dusk_website_screenshot.png",
     "license": {
@@ -447,6 +461,7 @@
     "maintenance": "v3.8.5 released December 11, 2026.",
     "url": "https://github.com/thecrateapp/crate",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": null,
     "screenshotSource": null,
     "license": {
@@ -481,6 +496,7 @@
     "maintenance": "v1.12.0 released December 12, 2026.",
     "url": "https://github.com/samyyy2311/CassetteCat",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/cassettecat.webp",
     "screenshotSource": "https://github.com/samyyy2311/CassetteCat/blob/main/assets/screenshots/framed/01_home.png",
     "license": {

@@ -39,6 +39,7 @@
     "maintenance": "Mobile v5.5.1 released December 2026.",
     "url": "https://github.com/mornyeapp/Mornye",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/mornye.webp",
     "screenshotSource": "https://mornye.com/",
     "license": {
@@ -71,6 +72,7 @@
     "maintenance": "Desktop v3.0.24 released September 2026.",
     "url": "https://www.videolan.org/vlc/",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/vlc.webp",
     "screenshotSource": "https://www.videolan.org/vlc/download-android.html",
     "license": {
@@ -97,6 +99,7 @@
     "maintenance": "Version 2026.1 released April 2026.",
     "url": "https://apps.gnome.org/Amberol/",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/amberol.webp",
     "screenshotSource": "https://apps.gnome.org/Amberol/",
     "license": {
@@ -127,6 +130,7 @@
     "maintenance": "KDE released v26.08.3 in November 2026.",
     "url": "https://apps.kde.org/elisa/",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/elisa.webp",
     "screenshotSource": "https://apps.kde.org/elisa/",
     "license": {
@@ -157,6 +161,7 @@
     "maintenance": "Version 4.6.2 released October 2026.",
     "url": "https://audacious-media-player.org/",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/audacious.webp",
     "screenshotSource": "https://audacious-media-player.org/",
     "license": {
@@ -183,6 +188,7 @@
     "maintenance": "Version 1.8.6 released November 2026.",
     "url": "https://www.fossify.org/apps/music-player",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/fossify-music-player.webp",
     "screenshotSource": "https://www.fossify.org/apps/music-player",
     "license": {
@@ -213,6 +219,7 @@
     "maintenance": "1.2.31 released in October 2026.",
     "url": "https://github.com/strawberrymusicplayer/strawberry",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/strawberry.webp",
     "screenshotSource": "https://www.strawberrymusicplayer.org/",
     "license": {
@@ -244,6 +251,7 @@
     "maintenance": "4.7.1 released in May 2025.",
     "url": "https://github.com/quodlibet/quodlibet",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/quodlibet.webp",
     "screenshotSource": "https://quodlibet.readthedocs.io/en/latest/screenshots.html",
     "license": {
@@ -271,6 +279,7 @@
     "maintenance": "1.1.2 released in August 2026.",
     "url": "https://github.com/FoedusProgramme/Gramophone",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/gramophone.webp",
     "screenshotSource": "https://github.com/FoedusProgramme/Gramophone",
     "license": {
@@ -297,6 +306,7 @@
     "maintenance": "7.0.3 released in August 2026.",
     "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/retro-music.webp",
     "screenshotSource": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
     "license": {
@@ -327,6 +337,7 @@
     "maintenance": "4.4.3 released in November 2026.",
     "url": "https://github.com/ravachol/kew",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/kew.webp",
     "screenshotSource": "https://kewplayer.com/",
     "license": {
@@ -360,6 +371,7 @@
     "maintenance": "v0.4.0 released in October 2026.",
     "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS",
     "checked": "2026-12-08",
+    "added": "2026-12-08",
     "image": "/media/pixelplayeross.webp",
     "screenshotSource": "https://github.com/PixelPlayerHQ/PixelPlayerOSS#readme",
     "license": {
@@ -386,6 +398,7 @@
     "maintenance": "v0.17 released December 13, 2026.",
     "url": "https://github.com/alexrel/macamp",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/macamp.webp",
     "screenshotSource": "https://github.com/alexrel/macamp/blob/main/.github/readme/skins.webp",
     "license": {
@@ -420,6 +433,7 @@
     "maintenance": "Desktop v22.0.0 active December 15, 2026.",
     "url": "https://github.com/lokal-music/desktop",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/lokal.webp",
     "screenshotSource": "https://github.com/lokal-music/desktop/blob/main/docs/screenshots/home.webp",
     "license": {
@@ -451,6 +465,7 @@
     "maintenance": "3.11.0 released December 14, 2026.",
     "url": "https://github.com/axel10/vynody",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/vynody.webp",
     "screenshotSource": "https://github.com/axel10/vynody/blob/main/assets/readme/general_playback_pc.jpg",
     "license": {
@@ -479,6 +494,7 @@
     "maintenance": "v0.9.8 released December 10, 2026.",
     "url": "https://github.com/Nikita-sud/latentjam",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/latentjam.webp",
     "screenshotSource": "https://github.com/Nikita-sud/latentjam/blob/main/docs/media/player.png",
     "license": {
@@ -506,6 +522,7 @@
     "maintenance": "v1.4.3 released December 14, 2026.",
     "url": "https://github.com/vespertineapp/Vespertine",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/vespertine.webp",
     "screenshotSource": "https://github.com/vespertineapp/Vespertine/blob/main/docs/screenshots/albums-3d-records.png",
     "license": {
@@ -533,6 +550,7 @@
     "maintenance": "v2.3.2 released December 13, 2026.",
     "url": "https://github.com/yoneshmurugan/YMProPlayer",
     "checked": "2026-12-15",
+    "added": "2026-12-15",
     "image": "/media/ym-pro.webp",
     "screenshotSource": "https://github.com/yoneshmurugan/YMProPlayer/blob/main/YM%20pro%20ranking/app_store_promo_1.png",
     "license": {
