@@ -388,6 +388,10 @@
     "added": "2026-12-08",
     "image": "/media/outertune.webp",
     "screenshotSource": "https://github.com/OuterTune/OuterTune",
+    "forkOf": {
+      "name": "InnerTune",
+      "url": "https://github.com/z-huang/InnerTune"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/OuterTune/OuterTune/blob/lite/LICENSE"
@@ -534,6 +538,10 @@
     "added": "2026-12-15",
     "image": "/media/archivetune.webp",
     "screenshotSource": "https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg",
+    "forkOf": {
+      "name": "Metrolist",
+      "url": "https://github.com/MetrolistGroup/Metrolist"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/rukamori/ArchiveTune/blob/main/LICENSE"
@@ -832,6 +840,10 @@
     "added": "2026-12-15",
     "image": "/media/limusic-android.webp",
     "screenshotSource": "https://github.com/SimoHypers/limusic-android/blob/master/assets/screenshots/home.webp",
+    "forkOf": {
+      "name": "SimpMusic",
+      "url": "https://github.com/maxrave-dev/SimpMusic"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/SimoHypers/limusic-android/blob/master/LICENSE"
@@ -866,6 +878,10 @@
     "added": "2026-12-15",
     "image": "/media/convx.webp",
     "screenshotSource": "https://cosmictaser.de5.net",
+    "forkOf": {
+      "name": "Vivi Music",
+      "url": "https://github.com/vivizzz007/vivi-music"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/cosmictaserdev-creator/Convx/blob/main/LICENSE"
@@ -993,6 +1009,10 @@
     "added": "2026-12-15",
     "image": "/media/zuno.webp",
     "screenshotSource": "https://github.com/noFAYZ/zuno/blob/main/assets/img/zuno-d1-1.2.PNG",
+    "forkOf": {
+      "name": "JustAnotherMusicClient",
+      "url": "https://github.com/2latemc/JustAnotherMusicClient"
+    },
     "license": {
       "name": "Apache-2.0",
       "url": "https://github.com/noFAYZ/zuno/blob/main/LICENSE"
@@ -1157,6 +1177,10 @@
     "added": "2026-12-15",
     "image": "/media/revera.webp",
     "screenshotSource": "https://github.com/caruno-git/Revera/blob/main/docs/screenshots/immersive-player.jpg",
+    "forkOf": {
+      "name": "Orpheon",
+      "url": "https://github.com/kota-zo/Orpheon"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/caruno-git/Revera/blob/main/LICENSE"
@@ -1187,6 +1211,10 @@
     "added": "2026-12-15",
     "image": "/media/spatialflow.webp",
     "screenshotSource": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/AppScreenShot/1.png",
+    "forkOf": {
+      "name": "ArchiveTune",
+      "url": "https://github.com/4nx3b/ArchiveTune"
+    },
     "license": {
       "name": "Apache-2.0",
       "url": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/LICENSE"
@@ -1280,6 +1308,10 @@
     "added": "2026-12-15",
     "image": "/media/intertune.webp",
     "screenshotSource": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
+    "forkOf": {
+      "name": "OuterTune",
+      "url": "https://github.com/OuterTune/OuterTune"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/LICENSE"
@@ -1446,6 +1478,10 @@
     "added": "2026-12-15",
     "image": "/media/simpmusic-wearos.webp",
     "screenshotSource": "https://github.com/Rahyan/SimpMusic-WearOS/blob/main/asset/readme/current/watch-player.png",
+    "forkOf": {
+      "name": "SimpMusic",
+      "url": "https://github.com/maxrave-dev/SimpMusic"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Rahyan/SimpMusic-WearOS/blob/main/LICENSE"

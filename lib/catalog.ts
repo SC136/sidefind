@@ -23,6 +23,7 @@ export type Listing = {
   image: string | null;
   screenshotSource: string | null;
   github?: { repo: string; stars: number };
+  forkOf?: { name: string; url: string };
   license: { name: string; url: string };
   sourceUrl?: string;
 };

@@ -24,6 +24,10 @@
     "added": "2026-12-10",
     "image": "/media/zenith.webp",
     "screenshotSource": "https://github.com/rezapranata089-bit/Zenith/blob/main/.github/assets/screenshots/18.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
@@ -61,6 +65,10 @@
     "added": "2026-12-10",
     "image": "/media/dial.webp",
     "screenshotSource": "https://github.com/shteeeb/Dial/blob/main/docs/screenshots/01-overview.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
@@ -93,6 +101,10 @@
     "added": "2026-12-15",
     "image": "/media/auris.webp",
     "screenshotSource": "https://auris.shehriyar.ink",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/OreoMuncher45/Auris/blob/main/LICENSE"
@@ -126,6 +138,10 @@
     "added": "2026-12-15",
     "image": "/media/rechord.webp",
     "screenshotSource": "https://github.com/dabestakoh/ReChord/blob/main/docs/screenshots/now-playing-default.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/dabestakoh/ReChord/blob/main/LICENSE"
@@ -165,6 +181,10 @@
     "added": "2026-12-15",
     "image": "/media/laya.webp",
     "screenshotSource": "https://github.com/impin2rex/Laya/blob/main/assets/screenshots/now-playing-lyrics.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/impin2rex/Laya/blob/main/LICENSE"
@@ -197,6 +217,10 @@
     "added": "2026-12-15",
     "image": "/media/bitchord-desktop-revived.webp",
     "screenshotSource": "https://github.com/Bntagaaa/BitChord-Desktop-Revived#readme",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/1.10.4-final/LICENSE"
@@ -227,6 +251,10 @@
     "added": "2026-12-15",
     "image": "/media/kuromusic.webp",
     "screenshotSource": "https://github.com/kiritoapt2/kuromusic/blob/main/screenshots/player.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/KiritoAPT2/KuroMusic/blob/main/LICENSE"
@@ -257,6 +285,10 @@
     "added": "2026-12-15",
     "image": "/media/tunetable.webp",
     "screenshotSource": "https://github.com/darkvoidz/TuneTable/blob/main/docs/readme/style-glow.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/darkvoidz/TuneTable/blob/main/LICENSE"
@@ -290,6 +322,10 @@
     "added": "2026-12-15",
     "image": "/media/bitchord-ios.webp",
     "screenshotSource": "https://github.com/flyingsquirrel0419/BitChord/blob/main/artwork/readme/iphone-listen-now.jpg",
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/flyingsquirrel0419/BitChord/blob/main/LICENSE"
@@ -325,6 +361,10 @@
     "added": "2026-12-15",
     "image": "/media/music-paglu.webp",
     "screenshotSource": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/Banner.png",
+    "forkOf": {
+      "name": "Dial",
+      "url": "https://github.com/shteeeb/Dial"
+    },
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/LICENSE"
@@ -368,6 +408,10 @@
     "added": "2026-12-15",
     "image": null,
     "screenshotSource": null,
+    "forkOf": {
+      "name": "BitChord",
+      "url": "https://github.com/kushagrasinghx/BitChord"
+    },
     "license": {
       "name": "AGPL-3.0",
       "url": "https://github.com/pasiparuppu/TubeMusic/blob/main/LICENSE"

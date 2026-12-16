@@ -55,6 +55,10 @@ for (const file of files) {
     checkText(app.license?.name, `${app.id}.license.name`);
     assert(app.license.name.split(" OR ").every(license => acceptedLicenses.has(license)), `${app.id}: review license ${app.license.name}`);
     checkUrl(app.license.url, `${app.id}.license.url`);
+    if (app.forkOf) {
+      checkText(app.forkOf.name, `${app.id}.forkOf.name`);
+      checkUrl(app.forkOf.url, `${app.id}.forkOf.url`);
+    }
     if (app.sourceUrl) checkUrl(app.sourceUrl, `${app.id}.sourceUrl`);
     if (app.website) {
       checkUrl(app.website, `${app.id}.website`);

@@ -308,7 +308,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .card-meta > div {display: flex; align-items: flex-start; gap: .45rem}
 .card-meta svg {color: #b8cab5}
 .load,.empty,.thanks{display:grid;justify-items:center;text-align:center}.load{padding-top:1.8rem}
-.empty{padding:3rem 1rem;gap:.65rem;border:1px dashed var(--line);border-radius:10px}.empty h3{font-size:1.5rem;letter-spacing:-.04em}.empty p{color:var(--muted)}
+.empty{padding:3rem 1rem;gap:.65rem;border:1px dashed var(--line);border-radius:10px}.empty h3{font-size:1.5rem;letter-spacing:-.04em}.empty p{color:var(--muted)}.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
 footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:flex;align-items:center;justify-content:space-between}footer .wordmark{font-size:1.25rem}footer .record-mark{width:28px;height:28px}footer button{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
 @font-face {font-family: Docallisme; src: url('/fonts/docallismeonstreet.otf') format('opentype'); font-display: swap}
 .footer-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1rem}
@@ -359,6 +359,7 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 }
 .detail-categories > span {padding: .24rem .5rem; border: 1px solid #26201760; border-radius: 5px}
 .detail-categories .detail-tested {background: #24362c; color: #fff8e8; border-color: #24362c}
+.detail-categories .detail-fork {background: #26201714; border-color: #26201780}
 .detail-cover h2 {
   z-index: 1;
   margin: .6rem 0;
@@ -418,7 +419,7 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 .suggest-dialog input,.suggest-dialog textarea{border:1px solid #abafa2;border-radius:5px;padding:.6rem .7rem;background:#fffefa;width:100%;font-weight:400}.suggest-dialog textarea{resize:vertical}.suggest-dialog [role=alert]{color:#9a361c}
 @media(max-width:950px){.wrap{width:calc(100% - 7vw)}.card-grid{gap:.8rem}.card-info{padding:.85rem}.filter-row{flex-wrap:wrap}nav{gap:1.35rem}}
 @media(max-width:760px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artwork{height:clamp(155px,23vw,210px)}.filter-row{row-gap:.35rem}.nav-inner{min-height:64px}nav{gap:1rem}.wordmark{font-size:1.45rem}}
-@media(max-width:570px){.wrap{width:calc(100% - 36px)}.nav-inner{min-height:60px}.wordmark{font-size:1.28rem;gap:.4rem}.record-mark{width:28px;height:28px}nav{gap:.75rem}.nav-link{font-size:.82rem}.nav-link:first-child{display:none}.suggest-top{font-size:.81rem;padding:.4rem .62rem;min-height:36px;gap:.22rem}.suggest-top svg{width:13px}.saved-nav{gap:.2rem}.saved-nav svg{width:15px}
+@media(max-width:570px){.wrap{width:calc(100% - 36px)}.nav-inner{min-height:60px}.wordmark{font-size:1.28rem;gap:.4rem}.record-mark{width:28px;height:28px}nav{gap:.75rem}.nav-link{font-size:.82rem}nav:not(.forks-nav) .nav-link:first-child,nav.forks-nav .nav-link:nth-child(2){display:none}.suggest-top{font-size:.81rem;padding:.4rem .62rem;min-height:36px;gap:.22rem}.suggest-top svg{width:13px}.saved-nav{gap:.2rem}.saved-nav svg{width:15px}
 .directory{padding-top:1.55rem}.section-title{gap:.55rem}.section-title h2{font-size:1.95rem}.total{font-size:.75rem}.category-bar{gap:.4rem;margin:1rem 0 .75rem}.category-bar button,.category-bar .category-link{padding:.35rem .6rem;min-height:34px;font-size:.8rem}.category-bar svg{width:14px}.nav-hide-sm{display:none}.filter-row{margin:.7rem 0 1rem;gap:.45rem;align-items:start}.filters{gap:.4rem}.select-control select{font-size:.82rem;max-width:155px}.sort{margin-left:auto;gap:.1rem}.sort>span{display:none}.card-grid{grid-template-columns:1fr;gap:1.1rem}.artwork{height:clamp(170px,48vw,240px)}.card-info{padding:1rem}.card-title h3{font-size:1.95rem}}
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.saved-nav svg{display:none}nav{gap:.4rem}.suggest-top{font-size:.76rem;padding-inline:.4rem}.suggest-top svg{display:none}.nav-inner .wordmark{font-size:1.12rem}.nav-inner .record-mark{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

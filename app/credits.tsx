@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const phrases = [
   ["orchestrated by", "& his"],
@@ -16,18 +16,19 @@ const phrases = [
 ];
 const glyphs = "01#@*&%$§∆λΨ⌘~_/<>{}=+";
 const agents = "agents";
+let initialPhrase: number | undefined;
+const subscribe = () => () => {};
+const getClientPhrase = () => (initialPhrase ??= Math.floor(Math.random() * phrases.length));
+const getServerPhrase = () => 0;
 
 export default function Credits() {
-  const [phrase, setPhrase] = useState(0);
+  const phrase = useSyncExternalStore(subscribe, getClientPhrase, getServerPhrase);
   const [letters, setLetters] = useState(agents);
   const frame = useRef<number | null>(null);
 
-  useEffect(() => {
-    setPhrase(Math.floor(Math.random() * phrases.length));
-    return () => {
-      if (frame.current !== null) cancelAnimationFrame(frame.current);
-      frame.current = null;
-    };
+  useEffect(() => () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
   }, []);
 
   function scramble() {
