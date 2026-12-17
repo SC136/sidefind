@@ -558,5 +558,46 @@
       "url": "https://github.com/yoneshmurugan/YMProPlayer/blob/main/LICENSE"
     },
     "website": "https://apps.apple.com/in/app/ym-pro/id6804453207"
+  },
+  {
+    "id": "chilpa",
+    "name": "Chilpa",
+    "summary": "Rust and Qt 6 desktop player with bit-perfect DAC output, genre taxonomy, self-hosted servers, DAP sync, and sandboxed plugins.",
+    "categories": [
+      "Personal library",
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "sources": [
+      "Local files",
+      "Jellyfin",
+      "Plex",
+      "Navidrome",
+      "OpenSubsonic",
+      "Subsonic",
+      "SMB",
+      "Internet radio",
+      "Podcasts",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "No account required; optional login for connected self-hosted servers.",
+    "offline": "Local-first offline playback with an offline firewall switch and server downloads.",
+    "maintenance": "v0.1.5 released December 14, 2026.",
+    "url": "https://github.com/vicrodh/chilpa",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/chilpa.webp",
+    "screenshotSource": "https://github.com/vicrodh/chilpa/blob/main/assets/captures/01_home.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/vicrodh/chilpa/blob/main/LICENSE"
+    },
+    "website": "https://chilpa.app/"
   }
 ]

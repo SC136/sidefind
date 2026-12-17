@@ -1602,5 +1602,35 @@
       "url": "https://github.com/ansh-logics/Dot-Play/blob/main/LICENSE"
     },
     "website": "https://dot-music.anshbhatt.space"
+  },
+  {
+    "id": "mutui",
+    "name": "Mutui",
+    "summary": "Lightweight Rust terminal music player for Linux with Vim-style navigation, local library browsing, and YouTube search.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Plays local music folders offline; YouTube search and playback require yt-dlp and internet.",
+    "maintenance": "v0.5.4 released December 4, 2026.",
+    "url": "https://github.com/notliad/mutui",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/mutui.webp",
+    "screenshotSource": "https://github.com/notliad/mutui/blob/main/README.md",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/notliad/mutui/blob/main/LICENSE"
+    },
+    "website": "https://notliad.github.io/mutui/"
   }
 ]

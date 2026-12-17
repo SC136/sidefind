@@ -504,5 +504,38 @@
       "url": "https://github.com/samyyy2311/CassetteCat/blob/main/LICENSE"
     },
     "website": "https://cassettecat.caffeinelabs.in/"
+  },
+  {
+    "id": "codetta",
+    "name": "Codetta",
+    "summary": "Self-hosted music library manager and player for tagging, MusicBrainz matching, organizing files, and Subsonic streaming.",
+    "categories": [
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Web",
+      "Linux",
+      "macOS"
+    ],
+    "sources": [
+      "Local files",
+      "Subsonic",
+      "OpenSubsonic"
+    ],
+    "price": "Free",
+    "account": "Self-hosted server account.",
+    "offline": "Streams from your self-hosted server and manages local library files; installs as a PWA.",
+    "maintenance": "Beta; v0.20.0 released December 16, 2026.",
+    "url": "https://github.com/gavndev/codetta",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/codetta.webp",
+    "screenshotSource": "https://github.com/gavndev/codetta/blob/main/docs/screenshots/album-dark.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/gavndev/codetta/blob/main/LICENSE"
+    },
+    "website": "https://gavndev.github.io/codetta/"
   }
 ]
