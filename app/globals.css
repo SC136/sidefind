@@ -306,6 +306,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .card-info p {font-size: .94rem; line-height: 1.43; margin-top: .58rem}
 .card-meta {display: grid; gap: .32rem; padding: .68rem .55rem .26rem; color: #e8eddd; font-size: .8rem; line-height: 1.3}
 .card-meta > div {display: flex; align-items: flex-start; gap: .45rem}
+.card-meta span {min-width: 0; overflow-wrap: anywhere}
 .card-meta svg {color: #b8cab5}
 .load,.empty,.thanks{display:grid;justify-items:center;text-align:center}.load{padding-top:1.8rem}
 .empty{padding:3rem 1rem;gap:.65rem;border:1px dashed var(--line);border-radius:10px}.empty h3{font-size:1.5rem;letter-spacing:-.04em}.empty p{color:var(--muted)}.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}

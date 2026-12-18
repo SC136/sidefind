@@ -13,7 +13,7 @@
       ]
     },
     "name": "Mornye",
-    "summary": "Play a hi-res personal library with synced lyrics, or connect to a Subsonic server on mobile.",
+    "summary": "Play a hi-res personal library with embedded or online synced lyrics, or connect to a Subsonic server on mobile.",
     "categories": [
       "Personal library",
       "Self-hosted",
@@ -35,10 +35,10 @@
     ],
     "price": "Free",
     "account": "No account for local files. Private servers use their own credentials.",
-    "offline": "Plays local files offline. Community extensions add online metadata and lyrics sources.",
+    "offline": "Plays local files and embedded lyrics offline; online providers and community extensions fetch missing lyrics and metadata.",
     "maintenance": "Mobile v5.5.1 released December 2026.",
     "url": "https://github.com/mornyeapp/Mornye",
-    "checked": "2026-12-08",
+    "checked": "2026-12-18",
     "added": "2026-12-08",
     "image": "/media/mornye.webp",
     "screenshotSource": "https://mornye.com/",
@@ -73,6 +73,7 @@
     "url": "https://www.videolan.org/vlc/",
     "checked": "2026-12-08",
     "added": "2026-12-08",
+    "released": "2026-09-01",
     "image": "/media/vlc.webp",
     "screenshotSource": "https://www.videolan.org/vlc/download-android.html",
     "license": {
@@ -100,6 +101,7 @@
     "url": "https://apps.gnome.org/Amberol/",
     "checked": "2026-12-08",
     "added": "2026-12-08",
+    "released": "2026-04-05",
     "image": "/media/amberol.webp",
     "screenshotSource": "https://apps.gnome.org/Amberol/",
     "license": {
@@ -131,6 +133,7 @@
     "url": "https://apps.kde.org/elisa/",
     "checked": "2026-12-08",
     "added": "2026-12-08",
+    "released": "2026-11-01",
     "image": "/media/elisa.webp",
     "screenshotSource": "https://apps.kde.org/elisa/",
     "license": {
@@ -231,7 +234,7 @@
   {
     "id": "quodlibet",
     "name": "Quod Libet",
-    "summary": "Build large local libraries with tag editing, advanced search, and flexible browsing views.",
+    "summary": "Build large local libraries with tag editing, local and synced lyrics plugins, advanced search, and flexible browsing views.",
     "categories": [
       "Personal library"
     ],
@@ -250,7 +253,7 @@
     "offline": "Plays local files offline.",
     "maintenance": "4.7.1 released in May 2025.",
     "url": "https://github.com/quodlibet/quodlibet",
-    "checked": "2026-12-08",
+    "checked": "2026-12-18",
     "added": "2026-12-08",
     "image": "/media/quodlibet.webp",
     "screenshotSource": "https://quodlibet.readthedocs.io/en/latest/screenshots.html",
@@ -599,5 +602,60 @@
       "url": "https://github.com/vicrodh/chilpa/blob/main/LICENSE"
     },
     "website": "https://chilpa.app/"
+  },
+  {
+    "id": "arbital-star",
+    "name": "Arbital Star",
+    "summary": "Native C++20 and Oboe Android player with 3D binaural HRTF spatial audio, gapless playback, AutoEQ, and synced lyrics.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "100% offline local library playback with optional HRTF pack extensions.",
+    "maintenance": "v1.5.0 released December 17, 2026.",
+    "url": "https://github.com/SniperOfTDM/ArbitalStar",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/arbital-star.webp",
+    "screenshotSource": "https://github.com/SniperOfTDM/ArbitalStar/blob/main/docs/screenshots/player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/SniperOfTDM/ArbitalStar/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "amp",
+    "name": "amp",
+    "summary": "Native iOS local player with Liquid Glass UI, bit-perfect playback, studio visualizers, synced lyrics, tag editor, and Wi-Fi transfer.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Plays local audio files offline; sideloaded via IPA (AltStore, SideStore, or FlareStore).",
+    "maintenance": "v1.1.405 released December 17, 2026.",
+    "url": "https://github.com/SRJW/amp",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/amp.webp",
+    "screenshotSource": "https://github.com/SRJW/amp/blob/without-animated-art/docs/screenshots/app/now-playing.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/SRJW/amp/blob/without-animated-art/LICENSE"
+    }
   }
 ]

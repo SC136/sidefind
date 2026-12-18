@@ -6,7 +6,7 @@ import Credits from "./credits";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
-  ExternalLink, Headphones, Info, Layers, MonitorSmartphone, Plus, Radio, Search, Server, Star, X,
+  ExternalLink, Headphones, Info, Layers, MonitorSmartphone, Plus, Radio, Search, Server, Star, Tag, X,
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
@@ -28,6 +28,13 @@ const allPlatforms = ["Android", "iOS", "Windows", "macOS", "Linux", "Web"];
 const normalize = (value: string) => value.trim().toLocaleLowerCase();
 const byName = (a: Listing, b: Listing) => a.name.localeCompare(b.name, "en");
 const addedDate = (app: Listing) => app.added ?? app.checked;
+const releaseDate = (app: Listing) =>
+  app.github?.lastRelease?.date ?? app.released ?? (new URL(app.url).hostname === "github.com" ? app.github?.pushedAt : undefined);
+const releaseSummary = (app: Listing) => {
+  if (app.github?.lastRelease) return `Last release ${formatDate(app.github.lastRelease.date)} · ${app.github.lastRelease.tag}`;
+  if (app.github?.pushedAt && new URL(app.url).hostname === "github.com") return `Updated ${formatDate(app.github.pushedAt)}`;
+  return app.maintenance;
+};
 const formatDate = (value: string) => new Date(`${value}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const formatStars = new Intl.NumberFormat("en-US");
 
@@ -215,6 +222,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const filtered = ordered.filter(a => (!savedOnly || saved.includes(a.id)) &&
     (category === defaultCategory || a.categories.includes(category)) && matchesFilters(a));
   const matchingForksCount = !isForksPage && !savedOnly && terms.length > 0 ? forkApps.filter(matchesFilters).length : 0;
+  if (sort === "Last release") filtered.sort((a, b) => (releaseDate(b) ?? "").localeCompare(releaseDate(a) ?? "") || byStars(a, b));
   if (sort === "Newly added") filtered.sort((a, b) => addedDate(b).localeCompare(addedDate(a)) || byStars(a, b));
   if (sort === "Name A–Z") filtered.sort(byName);
   if (sort === "Name Z–A") filtered.sort((a, b) => byName(b, a));
@@ -331,7 +339,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <SelectFilter label="All sources" value={source} set={v => { setSource(v); setLimit(pageSize); }} options={sources} icon={<Layers size={16} />} />
           {hasFilters && <button className="reset" onClick={clearFilters}>Clear filters</button>}
         </div><div className="sort"><span>Sort by</span><SelectFilter label="GitHub stars" ariaLabel="Sort apps" value={sort}
-          set={value => { setSort(value); setLimit(pageSize); }} options={["Newly added","Name A–Z","Name Z–A"]}/></div></div>
+          set={value => { setSort(value); setLimit(pageSize); }} options={["Last release","Newly added","Name A–Z","Name Z–A"]}/></div></div>
         <div className="card-grid">
           {filtered.slice(0,limit).map(app => {
             const primaryCategory = app.categories.find(c => c !== bitchordForksCategory && c !== triedAndTested) ?? app.categories[0];
@@ -363,9 +371,10 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
                 </div>
               </div>
               <div className="card-meta">
-                <div><MonitorSmartphone size={15} aria-hidden="true" />{app.platforms.join(" · ")}</div>
-                <div><Layers size={15} aria-hidden="true" />{app.sources.slice(0,3).join(" · ")}{app.sources.length > 3 ? ` +${app.sources.length - 3}` : ""}</div>
-                {sort === "Newly added" && <div><Calendar size={15} aria-hidden="true" />Added {formatDate(addedDate(app))}</div>}
+                <div><MonitorSmartphone size={15} aria-hidden="true" /><span>{app.platforms.join(" · ")}</span></div>
+                <div><Layers size={15} aria-hidden="true" /><span>{app.sources.slice(0,3).join(" · ")}{app.sources.length > 3 ? ` +${app.sources.length - 3}` : ""}</span></div>
+                <div><Tag size={15} aria-hidden="true" /><span>{releaseSummary(app)}</span></div>
+                {sort === "Newly added" && <div><Calendar size={15} aria-hidden="true" /><span>Added {formatDate(addedDate(app))}</span></div>}
               </div>
             </article>;
           })}
@@ -429,6 +438,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <div><dt>Open-source license</dt><dd><a href={active.license.url} target="_blank" rel="noreferrer">{active.license.name}</a></dd></div>
             <div><dt>Account</dt><dd>{active.account}</dd></div>
             <div><dt>Offline listening</dt><dd>{active.offline}</dd></div>
+            {active.github?.lastRelease && repoUrl && <div><dt>Last release</dt><dd><a href={`${repoUrl}/releases/tag/${encodeURIComponent(active.github.lastRelease.tag)}`} target="_blank" rel="noreferrer">{active.github.lastRelease.tag}</a> · {formatDate(active.github.lastRelease.date)}</dd></div>}
             <div><dt>Maintenance</dt><dd>{active.maintenance}</dd></div>
           </dl>
           <div className="detail-actions">

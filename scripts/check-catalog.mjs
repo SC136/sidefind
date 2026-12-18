@@ -66,6 +66,7 @@ for (const file of files) {
     }
     checkDate(app.checked, `${app.id}.checked`);
     if (app.added !== undefined) checkDate(app.added, `${app.id}.added`);
+    if (app.released !== undefined) checkDate(app.released, `${app.id}.released`);
     if (app.image === null) {
       assert.equal(app.screenshotSource, null, `${app.id}: image missing for screenshot attribution`);
       continue;

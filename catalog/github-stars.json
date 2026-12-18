@@ -1,393 +1,898 @@
 {
-  "checkedAt": "2026-12-17T20:51:20.796Z",
+  "checkedAt": "2026-12-18T12:28:47.065Z",
   "repos": {
     "airsonic-refix": {
       "repo": "tamland/airsonic-refix",
-      "stars": 456
+      "stars": 456,
+      "pushedAt": "2026-04-27",
+      "lastRelease": {
+        "tag": "sha-f5a14e3f95814c13c95deb17c061635c9247401c",
+        "date": "2026-04-27"
+      }
+    },
+    "amp": {
+      "repo": "SRJW/amp",
+      "stars": 2,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.1.405",
+        "date": "2026-12-17"
+      }
     },
     "amperfy": {
       "repo": "BLeeEZ/amperfy",
-      "stars": 1891
+      "stars": 1893,
+      "pushedAt": "2026-11-17",
+      "lastRelease": {
+        "tag": "v2.1.1",
+        "date": "2026-08-13"
+      }
+    },
+    "arbital-star": {
+      "repo": "SniperOfTDM/ArbitalStar",
+      "stars": 14,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.5.0",
+        "date": "2026-12-17"
+      }
     },
     "archivetune": {
       "repo": "rukamori/ArchiveTune",
-      "stars": 9533
+      "stars": 9551,
+      "pushedAt": "2026-12-11",
+      "lastRelease": {
+        "tag": "v16.1.0",
+        "date": "2026-11-23"
+      }
     },
     "audacious": {
       "repo": "audacious-media-player/audacious",
-      "stars": 1324
+      "stars": 1324,
+      "pushedAt": "2026-12-06",
+      "lastRelease": {
+        "tag": "audacious-4.6.2",
+        "date": "2026-10-19"
+      }
     },
     "audiotube": {
       "repo": "KDE/audiotube",
-      "stars": 97
+      "stars": 97,
+      "pushedAt": "2026-12-14"
     },
     "auris": {
       "repo": "OreoMuncher45/Auris",
-      "stars": 326
+      "stars": 326,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v3.3",
+        "date": "2026-11-25"
+      }
     },
     "aurora": {
       "repo": "nessli420/aurora",
-      "stars": 154
+      "stars": 154,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "V4.1.0",
+        "date": "2026-11-30"
+      }
     },
     "bitchord": {
       "repo": "kushagrasinghx/BitChord",
-      "stars": 8810
+      "stars": 8839,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.11.1",
+        "date": "2026-12-17"
+      }
     },
     "bitchord-desktop-revived": {
       "repo": "Bntagaaa/BitChord-Desktop-Revived",
-      "stars": 222
+      "stars": 224,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.10.4",
+        "date": "2026-12-13"
+      }
     },
     "bitchord-ios": {
       "repo": "flyingsquirrel0419/BitChord",
-      "stars": 20
+      "stars": 21,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.1.2",
+        "date": "2026-12-16"
+      }
     },
     "cadence": {
       "repo": "infomiho/cadence",
-      "stars": 86
+      "stars": 87,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v0.7.5",
+        "date": "2026-12-17"
+      }
     },
     "cassettecat": {
       "repo": "samyyy2311/CassetteCat",
-      "stars": 34
+      "stars": 34,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.12.0",
+        "date": "2026-12-12"
+      }
     },
     "chilpa": {
       "repo": "vicrodh/chilpa",
-      "stars": 166
+      "stars": 172,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.1.5",
+        "date": "2026-12-14"
+      }
     },
     "cliamp": {
       "repo": "bjarneo/cliamp",
-      "stars": 4821
+      "stars": 4822,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v3.0.2",
+        "date": "2026-12-15"
+      }
     },
     "codetta": {
       "repo": "gavndev/codetta",
-      "stars": 120
+      "stars": 127,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.21.1",
+        "date": "2026-12-18"
+      }
     },
     "colosseum": {
       "repo": "kingoftheseas56/Colosseum",
-      "stars": 119
+      "stars": 120,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.7.0",
+        "date": "2026-12-13"
+      }
     },
     "convx": {
       "repo": "cosmictaserdev-creator/Convx",
-      "stars": 1676
+      "stars": 1678,
+      "pushedAt": "2026-12-05",
+      "lastRelease": {
+        "tag": "v1.5.2",
+        "date": "2026-08-15"
+      }
     },
     "crate": {
       "repo": "thecrateapp/crate",
-      "stars": 42
+      "stars": 42,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v3.8.6",
+        "date": "2026-12-16"
+      }
     },
     "dial": {
       "repo": "shteeeb/Dial",
-      "stars": 149
+      "stars": 150,
+      "pushedAt": "2026-12-15",
+      "lastRelease": {
+        "tag": "v2.0.5.1",
+        "date": "2026-12-15"
+      }
     },
     "dot-play": {
       "repo": "ansh-logics/Dot-Play",
-      "stars": 43
+      "stars": 45,
+      "pushedAt": "2026-12-15",
+      "lastRelease": {
+        "tag": "v1.8.3",
+        "date": "2026-12-15"
+      }
     },
     "dusk": {
       "repo": "marvinvr/dusk-player",
-      "stars": 108
+      "stars": 108,
+      "pushedAt": "2026-12-18"
+    },
+    "dust": {
+      "repo": "domknez/dust",
+      "stars": 13,
+      "pushedAt": "2026-12-15",
+      "lastRelease": {
+        "tag": "v0.53.0",
+        "date": "2026-12-16"
+      }
     },
     "elisa": {
       "repo": "KDE/elisa",
-      "stars": 371
+      "stars": 372,
+      "pushedAt": "2026-12-18"
     },
     "fathom": {
       "repo": "TraceApps/fathom",
-      "stars": 174
+      "stars": 175,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.0.1",
+        "date": "2026-12-17"
+      }
     },
     "feishin": {
       "repo": "jeffvli/feishin",
-      "stars": 10686
+      "stars": 10691,
+      "pushedAt": "2026-12-10",
+      "lastRelease": {
+        "tag": "v1.17.0",
+        "date": "2026-09-15"
+      }
     },
     "finamp": {
       "repo": "finamp-app/finamp",
-      "stars": 4680
+      "stars": 4683,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "1.0.2",
+        "date": "2026-10-29"
+      }
     },
     "fintunes": {
       "repo": "leinelissen/fintunes",
-      "stars": 1432
+      "stars": 1432,
+      "pushedAt": "2026-07-17",
+      "lastRelease": {
+        "tag": "v2.4.6",
+        "date": "2025-08-04"
+      }
     },
     "fossify-music-player": {
       "repo": "FossifyOrg/Music-Player",
-      "stars": 992
+      "stars": 994,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "1.8.6",
+        "date": "2026-11-21"
+      }
     },
     "gramophone": {
       "repo": "FoedusProgramme/Gramophone",
-      "stars": 2448
+      "stars": 2449,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "1.1.2",
+        "date": "2026-08-20"
+      }
     },
     "harmony-music": {
       "repo": "anandnet/Harmony-Music",
-      "stars": 3089
+      "stars": 3089,
+      "pushedAt": "2025-12-08",
+      "lastRelease": {
+        "tag": "v1.12.2",
+        "date": "2025-12-07"
+      }
     },
     "hivefy": {
       "repo": "Harish-Srinivas-07/hivefy",
-      "stars": 40
+      "stars": 40,
+      "pushedAt": "2026-11-10",
+      "lastRelease": {
+        "tag": "v2.0.0",
+        "date": "2026-11-10"
+      }
     },
     "ink-music": {
       "repo": "inkappdev/ink-music",
-      "stars": 132
+      "stars": 133,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v3.0.2",
+        "date": "2026-12-17"
+      }
     },
     "innertune": {
       "repo": "z-huang/InnerTune",
-      "stars": 6167
+      "stars": 6169,
+      "pushedAt": "2025-11-13",
+      "lastRelease": {
+        "tag": "v0.5.10",
+        "date": "2024-09-01"
+      }
     },
     "intertune": {
       "repo": "ItzSkyeYT/InterTune",
-      "stars": 265
+      "stars": 266,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.13.5",
+        "date": "2026-12-07"
+      }
     },
     "jellify": {
       "repo": "Jellify-Music/App",
-      "stars": 1893
+      "stars": 1893,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "1.4.2",
+        "date": "2026-11-27"
+      }
     },
     "jellyamp": {
       "repo": "jellyfin-archive/jellyamp",
-      "stars": 368
+      "stars": 368,
+      "pushedAt": "2025-09-06",
+      "lastRelease": {
+        "tag": "v1.1.2",
+        "date": "2024-12-16"
+      }
     },
     "jellybox": {
       "repo": "avdept/JellyBoxPlayer",
-      "stars": 935
+      "stars": 936,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v2.14.0",
+        "date": "2026-12-14"
+      }
     },
     "kaaninhos-mp3": {
       "repo": "halilkaandogan/kaaninhos-mp3",
-      "stars": 42
+      "stars": 42,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.8.0",
+        "date": "2026-12-18"
+      }
     },
     "kew": {
       "repo": "ravachol/kew",
-      "stars": 3249
+      "stars": 3248,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v4.4.5",
+        "date": "2026-12-17"
+      }
     },
     "kuromusic": {
       "repo": "KiritoAPT2/KuroMusic",
-      "stars": 43
+      "stars": 43,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "2.2.1",
+        "date": "2026-12-09"
+      }
     },
     "lastwave": {
       "repo": "Clash-Projects/LastWave-Native",
-      "stars": 6376
+      "stars": 6492,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "5.4.0",
+        "date": "2026-12-10"
+      }
     },
     "latentjam": {
       "repo": "Nikita-sud/latentjam",
-      "stars": 85
+      "stars": 85,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.9.8",
+        "date": "2026-12-10"
+      }
     },
     "laya": {
       "repo": "impin2rex/Laya",
-      "stars": 231
+      "stars": 236,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v1.9.9",
+        "date": "2026-12-15"
+      }
     },
     "levyra": {
       "repo": "LUC4N3X/Levyra-deepsound",
-      "stars": 4138
+      "stars": 4146,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v3.2.11",
+        "date": "2026-12-13"
+      }
     },
     "limusic": {
       "repo": "SimoHypers/limusic",
-      "stars": 2531
+      "stars": 2539,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.5.0",
+        "date": "2026-12-03"
+      }
     },
     "limusic-android": {
       "repo": "SimoHypers/limusic-android",
-      "stars": 230
+      "stars": 233,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.1.0",
+        "date": "2026-12-04"
+      }
     },
     "lokal": {
       "repo": "lokal-music/desktop",
-      "stars": 233
+      "stars": 233,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "desktop",
+        "date": "2026-12-15"
+      }
     },
     "macamp": {
       "repo": "alexrel/macamp",
-      "stars": 294
+      "stars": 304,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v0.18",
+        "date": "2026-12-16"
+      }
+    },
+    "meiro": {
+      "repo": "elianiva/meiro",
+      "stars": 384,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "desktop-v0.9.5",
+        "date": "2026-12-18"
+      }
     },
     "melo": {
       "repo": "aarush-io/melo",
-      "stars": 701
+      "stars": 703,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.6.0",
+        "date": "2026-12-17"
+      }
     },
     "metrolist": {
       "repo": "MetrolistGroup/Metrolist",
-      "stars": 16328
+      "stars": 16355,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v14.2.0",
+        "date": "2026-12-18"
+      }
     },
     "mochy-music": {
       "repo": "realidkroo/Mochy-Music",
-      "stars": 8546
+      "stars": 8725,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "mochy-10.3.2",
+        "date": "2026-12-17"
+      }
     },
     "moekoe-music": {
       "repo": "MoeKoeMusic/MoeKoeMusic",
-      "stars": 7436
+      "stars": 7434,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.7.3",
+        "date": "2026-12-12"
+      }
     },
     "mornye": {
       "repo": "mornyeapp/Mornye",
-      "stars": 8677
+      "stars": 8686,
+      "pushedAt": "2026-12-05",
+      "lastRelease": {
+        "tag": "v5.5.1",
+        "date": "2026-12-05"
+      }
     },
     "muffon": {
       "repo": "staniel359/muffon",
-      "stars": 2280
+      "stars": 2279,
+      "pushedAt": "2026-12-12",
+      "lastRelease": {
+        "tag": "v2.5.0",
+        "date": "2026-10-24"
+      }
     },
     "music-paglu": {
       "repo": "sudhanshu632008-hash/MusicpagluNew",
-      "stars": 3
+      "stars": 3,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v3.1.2",
+        "date": "2026-12-16"
+      }
     },
     "musike": {
       "repo": "Ernani1234/musike",
-      "stars": 877
+      "stars": 877,
+      "pushedAt": "2026-12-02",
+      "lastRelease": {
+        "tag": "v1.6.0",
+        "date": "2026-12-02"
+      }
     },
     "mutui": {
       "repo": "notliad/mutui",
-      "stars": 6
+      "stars": 6,
+      "pushedAt": "2026-12-04",
+      "lastRelease": {
+        "tag": "v0.5.4",
+        "date": "2026-12-04"
+      }
     },
     "nuclear": {
       "repo": "nukeop/nuclear",
-      "stars": 19183
+      "stars": 19185,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "player@1.59.0",
+        "date": "2026-12-13"
+      }
     },
     "opentune": {
       "repo": "justshivv/Opentune",
-      "stars": 1436
+      "stars": 1459,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.2.0",
+        "date": "2026-12-09"
+      }
     },
     "orpheon": {
       "repo": "kota-zo/Orpheon",
-      "stars": 2558
+      "stars": 2562,
+      "pushedAt": "2026-11-17",
+      "lastRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-11-17"
+      }
     },
     "outertune": {
       "repo": "OuterTune/OuterTune",
-      "stars": 5485
+      "stars": 5483,
+      "pushedAt": "2026-10-12",
+      "lastRelease": {
+        "tag": "v0.10.1",
+        "date": "2025-12-19"
+      }
     },
     "pear-desktop": {
       "repo": "pear-devs/pear-desktop",
-      "stars": 34259
+      "stars": 34267,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v3.12.1",
+        "date": "2026-11-15"
+      }
     },
     "pixelmusic": {
       "repo": "ianshulyadav/PixelMusic",
-      "stars": 543
+      "stars": 544,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v2.0",
+        "date": "2026-12-12"
+      }
     },
     "pixelplayeross": {
       "repo": "PixelPlayerHQ/PixelPlayerOSS",
-      "stars": 517
+      "stars": 518,
+      "pushedAt": "2026-12-14",
+      "lastRelease": {
+        "tag": "v0.4.0",
+        "date": "2026-10-17"
+      }
     },
     "prism": {
       "repo": "Yigder/Prism",
-      "stars": 993
+      "stars": 998,
+      "pushedAt": "2026-12-12",
+      "lastRelease": {
+        "tag": "v1.8.9.5",
+        "date": "2026-12-12"
+      }
     },
     "quodlibet": {
       "repo": "quodlibet/quodlibet",
-      "stars": 1776
+      "stars": 1776,
+      "pushedAt": "2026-12-04",
+      "lastRelease": {
+        "tag": "release-4.7.1",
+        "date": "2025-05-31"
+      }
     },
     "rechord": {
       "repo": "dabestakoh/ReChord",
-      "stars": 311
+      "stars": 318,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.21.3",
+        "date": "2026-12-14"
+      }
     },
     "retro-music": {
       "repo": "RetroMusicPlayer/RetroMusicPlayer",
-      "stars": 5446
+      "stars": 5447,
+      "pushedAt": "2026-12-01",
+      "lastRelease": {
+        "tag": "v7.0.3",
+        "date": "2026-08-13"
+      }
     },
     "revera": {
       "repo": "caruno-git/Revera",
-      "stars": 554
+      "stars": 559,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.1.0",
+        "date": "2026-12-16"
+      }
     },
     "riplay": {
       "repo": "fast4x/RiPlay",
-      "stars": 534
+      "stars": 535,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.8.10",
+        "date": "2026-12-18"
+      }
     },
     "shadetube": {
       "repo": "shadesofdeath/ShadeTube",
-      "stars": 441
+      "stars": 442,
+      "pushedAt": "2026-12-08",
+      "lastRelease": {
+        "tag": "v0.17.0",
+        "date": "2026-12-08"
+      }
     },
     "simpmusic": {
       "repo": "maxrave-dev/SimpMusic",
-      "stars": 14853
+      "stars": 14879,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v2.8.0",
+        "date": "2026-12-12"
+      }
     },
     "simpmusic-wearos": {
       "repo": "Rahyan/SimpMusic-WearOS",
-      "stars": 44
+      "stars": 44,
+      "pushedAt": "2026-12-12",
+      "lastRelease": {
+        "tag": "v0.4.0-beta.2",
+        "date": "2026-12-11"
+      }
     },
     "smusic": {
       "repo": "devxrohan/SMusic",
-      "stars": 43
+      "stars": 43,
+      "pushedAt": "2026-12-15",
+      "lastRelease": {
+        "tag": "v2.4.0+12",
+        "date": "2026-12-15"
+      }
     },
     "sonora": {
       "repo": "sonorahq/sonora",
-      "stars": 3900
+      "stars": 3924,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.54.0",
+        "date": "2026-12-15"
+      }
     },
     "soranix": {
       "repo": "mixooo/Soranix",
-      "stars": 789
+      "stars": 791,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v1.0.349",
+        "date": "2026-12-16"
+      }
     },
     "spatialflow": {
       "repo": "MythicalSHUB/SpatialFlow",
-      "stars": 470
+      "stars": 474,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "v1.8.3.1",
+        "date": "2026-12-17"
+      }
     },
     "spotifast": {
       "repo": "crmne/spotifast",
-      "stars": 12196
+      "stars": 12229,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.18.0",
+        "date": "2026-12-07"
+      }
     },
     "spotify-player": {
       "repo": "aome510/spotify-player",
-      "stars": 7354
+      "stars": 7356,
+      "pushedAt": "2026-11-17",
+      "lastRelease": {
+        "tag": "v0.25.2",
+        "date": "2026-11-05"
+      }
     },
     "spotube": {
       "repo": "team-spotube/spotube",
-      "stars": 51400
+      "stars": 51412,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v6.2.0",
+        "date": "2026-12-08"
+      }
     },
     "square": {
       "repo": "Lelonio/Square",
-      "stars": 735
+      "stars": 735,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v2.13.4",
+        "date": "2026-12-17"
+      }
     },
     "strawberry": {
       "repo": "strawberrymusicplayer/strawberry",
-      "stars": 4148
+      "stars": 4147,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "1.2.31",
+        "date": "2026-10-02"
+      }
     },
     "sublime-music": {
       "repo": "sublime-music/sublime-music",
-      "stars": 113
+      "stars": 113,
+      "pushedAt": "2024-12-24",
+      "lastRelease": {
+        "tag": "v0.12.0",
+        "date": "2023-06-10"
+      }
     },
     "subtracks": {
       "repo": "austinried/subtracks",
-      "stars": 825
+      "stars": 825,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v3.2.1",
+        "date": "2026-11-23"
+      }
     },
     "supersonic": {
       "repo": "supersonic-app/supersonic",
-      "stars": 2455
+      "stars": 2455,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v0.22.1",
+        "date": "2026-08-09"
+      }
     },
     "tempus": {
       "repo": "eddyizm/tempus",
-      "stars": 1493
+      "stars": 1494,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v4.34.0",
+        "date": "2026-12-10"
+      }
     },
     "tidal-hifi": {
       "repo": "Mastermindzh/tidal-hifi",
-      "stars": 1758
+      "stars": 1760,
+      "pushedAt": "2026-12-17",
+      "lastRelease": {
+        "tag": "9.1.0",
+        "date": "2026-12-17"
+      }
     },
     "tubemusic": {
       "repo": "pasiparuppu/TubeMusic",
-      "stars": 1
+      "stars": 1,
+      "pushedAt": "2026-12-13",
+      "lastRelease": {
+        "tag": "v0.2.0",
+        "date": "2026-12-13"
+      }
     },
     "tunetable": {
       "repo": "darkvoidz/TuneTable",
-      "stars": 17
+      "stars": 19,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v2.0",
+        "date": "2026-12-16"
+      }
     },
     "umihi-music": {
       "repo": "ilianoKokoro/umihi-music",
-      "stars": 327
+      "stars": 326,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v1.17.0",
+        "date": "2026-12-04"
+      }
     },
     "vespertine": {
       "repo": "vespertineapp/Vespertine",
-      "stars": 70
+      "stars": 72,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v1.4.4",
+        "date": "2026-12-16"
+      }
     },
     "vlc": {
       "repo": "videolan/vlc",
-      "stars": 20860
+      "stars": 20858,
+      "pushedAt": "2026-12-18"
     },
     "vynody": {
       "repo": "axel10/vynody",
-      "stars": 206
+      "stars": 207,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "3.11.4",
+        "date": "2026-12-18"
+      }
     },
     "ym-pro": {
       "repo": "yoneshmurugan/YMProPlayer",
-      "stars": 39
+      "stars": 39,
+      "pushedAt": "2026-12-15",
+      "lastRelease": {
+        "tag": "V2.3.2",
+        "date": "2026-12-13"
+      }
     },
     "ytm-rs": {
       "repo": "grapedjuice/ytm-rs",
-      "stars": 5037
+      "stars": 5091,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v0.4.2",
+        "date": "2026-12-10"
+      }
     },
     "ytmdesktop2": {
       "repo": "Venipa/ytmdesktop2",
-      "stars": 1171
+      "stars": 1171,
+      "pushedAt": "2026-12-06",
+      "lastRelease": {
+        "tag": "v1.9.1",
+        "date": "2026-11-27"
+      }
     },
     "zenith": {
       "repo": "rezapranata089-bit/Zenith",
-      "stars": 245
+      "stars": 249,
+      "pushedAt": "2026-12-18",
+      "lastRelease": {
+        "tag": "v16.2.9",
+        "date": "2026-12-11"
+      }
     },
     "zuno": {
       "repo": "noFAYZ/zuno",
-      "stars": 755
+      "stars": 755,
+      "pushedAt": "2026-12-16",
+      "lastRelease": {
+        "tag": "v1.6.0",
+        "date": "2026-12-03"
+      }
     }
   }
 }

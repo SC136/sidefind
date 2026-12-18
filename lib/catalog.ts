@@ -20,9 +20,15 @@ export type Listing = {
   website?: string;
   checked: string;
   added?: string;
+  released?: string;
   image: string | null;
   screenshotSource: string | null;
-  github?: { repo: string; stars: number };
+  github?: {
+    repo: string;
+    stars: number;
+    pushedAt?: string;
+    lastRelease?: { tag: string; date: string };
+  };
   forkOf?: { name: string; url: string };
   license: { name: string; url: string };
   sourceUrl?: string;

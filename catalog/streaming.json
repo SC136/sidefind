@@ -295,6 +295,7 @@
     "url": "https://apps.kde.org/audiotube/",
     "checked": "2026-12-08",
     "added": "2026-12-08",
+    "released": "2026-11-05",
     "image": "/media/audiotube.webp",
     "screenshotSource": "https://apps.kde.org/audiotube/",
     "license": {
@@ -1632,5 +1633,73 @@
       "url": "https://github.com/notliad/mutui/blob/main/LICENSE"
     },
     "website": "https://notliad.github.io/mutui/"
+  },
+  {
+    "id": "meiro",
+    "name": "Meiro",
+    "summary": "Native YouTube Music desktop player (~100 MB RAM) with synced lyrics, Last.fm scrobbling, Discord RPC, and zero web-page ads.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "No account needed to browse and play; optional Google sign-in for YouTube Music library and Last.fm.",
+    "offline": "Streams online; optionally caches recently played tracks for faster loading.",
+    "maintenance": "Beta; desktop-v0.9.5 released December 18, 2026.",
+    "url": "https://github.com/elianiva/meiro",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/meiro.webp",
+    "screenshotSource": "https://github.com/elianiva/meiro/blob/master/docs/screenshots/player.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/elianiva/meiro/blob/master/LICENSE"
+    },
+    "website": "https://meiro.elianiva.com/"
+  },
+  {
+    "id": "dust",
+    "name": "dust",
+    "summary": "Lightweight Rust desktop player uniting Deezer, Navidrome or Subsonic servers, and local folders with AirPlay 2 streaming.",
+    "categories": [
+      "Streaming clients",
+      "Multi-source",
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "sources": [
+      "Deezer",
+      "Navidrome",
+      "Subsonic",
+      "OpenSubsonic",
+      "Local files",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "No account for local files; requires Deezer Premium for Deezer or login for your Subsonic server.",
+    "offline": "Plays local files offline; streams from Deezer and Navidrome or Subsonic servers.",
+    "maintenance": "v0.53.0 released December 16, 2026.",
+    "url": "https://github.com/domknez/dust",
+    "checked": "2026-12-18",
+    "added": "2026-12-18",
+    "image": "/media/dust.webp",
+    "screenshotSource": "https://github.com/domknez/dust/blob/main/assets/screenshots/home-dark.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/domknez/dust/blob/main/LICENSE"
+    }
   }
 ]
