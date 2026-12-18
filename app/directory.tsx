@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import Credits from "./credits";
 import type { Listing } from "../lib/catalog";
@@ -22,6 +22,20 @@ const showcase = [
   { id: "metrolist", caption: "YouTube Music", style: "stream", icon: Radio },
   { id: "feishin", caption: "Self-hosted", style: "server", icon: Server },
 ];
+const showcaseIntervalMs = 5000;
+function subscribeReducedMotion(callback: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+const getReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const getServerReducedMotion = () => true;
+function subscribeVisibility(callback: () => void) {
+  document.addEventListener("visibilitychange", callback);
+  return () => document.removeEventListener("visibilitychange", callback);
+}
+const getPageHidden = () => document.hidden;
+const getServerPageHidden = () => false;
 const colors = ["mint", "lilac", "amber", "blue", "coral", "sage"];
 const featuredColors: Record<string, string> = { mornye: "peach", metrolist: "lilac", feishin: "sage" };
 const allPlatforms = ["Android", "iOS", "Windows", "macOS", "Linux", "Web"];
@@ -141,8 +155,17 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const [detail, setDetail] = useState("");
   const [suggest, setSuggest] = useState(false);
   const [showcaseId, setShowcaseId] = useState(showcase[0].id);
+  const [showcaseHovered, setShowcaseHovered] = useState(false);
+  const [showcaseFocused, setShowcaseFocused] = useState(false);
+  const lastSlide = useRef(showcase[0].id);
+  const remainingMs = useRef(showcaseIntervalMs);
   const section = useRef<HTMLElement>(null);
   const directorySearch = useRef<HTMLInputElement>(null);
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getServerReducedMotion);
+  const pageHidden = useSyncExternalStore(subscribeVisibility, getPageHidden, getServerPageHidden);
+  const showcaseCount = showcase.filter(pick => apps.some(entry => entry.id === pick.id)).length;
+  const canAutoPlay = !isForksPage && !reducedMotion && showcaseCount > 1;
+  const showcaseActive = canAutoPlay && !showcaseHovered && !showcaseFocused && !pageHidden && !detail && !suggest;
 
   const forkApps = apps.filter(a => a.categories.includes(bitchordForksCategory));
   const mainApps = apps.filter(a => !a.categories.includes(bitchordForksCategory));
@@ -176,6 +199,28 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
       window.removeEventListener("keydown", shortcuts);
     };
   }, [apps]);
+
+  useEffect(() => {
+    if (lastSlide.current !== showcaseId) {
+      lastSlide.current = showcaseId;
+      remainingMs.current = showcaseIntervalMs;
+    }
+    if (!showcaseActive) return;
+    const items = showcase.filter(pick => apps.some(entry => entry.id === pick.id));
+    if (items.length < 2) return;
+    const startedAt = performance.now();
+    const timer = window.setTimeout(() => {
+      remainingMs.current = showcaseIntervalMs;
+      setShowcaseId(current => {
+        const index = items.findIndex(item => item.id === current);
+        return items[(index + 1) % items.length].id;
+      });
+    }, Math.max(0, remainingMs.current));
+    return () => {
+      window.clearTimeout(timer);
+      remainingMs.current = Math.max(0, remainingMs.current - (performance.now() - startedAt));
+    };
+  }, [showcaseActive, showcaseId, apps]);
 
   function showApp(id: string) {
     const url = new URL(location.href);
@@ -297,9 +342,15 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <Link href="/bitchord-forks"><GitFork size={15} />BitChord Forks</Link>
           </div>
         </div>
-        {featured && <div className="hero-showcase" aria-label="Featured players">
+        {featured && <div className="hero-showcase" aria-label="Featured players"
+          data-autoplay={canAutoPlay ? "true" : "false"}
+          data-paused={showcaseActive ? "false" : "true"}
+          onMouseEnter={() => setShowcaseHovered(true)}
+          onMouseLeave={() => setShowcaseHovered(false)}
+          onFocus={() => setShowcaseFocused(true)}
+          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setShowcaseFocused(false); }}>
           <div className={`showcase-screen showcase-${selection.style}`}>
-            <div className="showcase-copy">
+            <div className="showcase-copy" key={`copy-${featured.id}`}>
               <span><selection.icon size={16} />{selection.caption}</span>
               <h2>{featured.name}</h2>
               <a href={`?app=${featured.id}`} onClick={e => openListing(e, featured.id)}><Info size={16} />App details</a>

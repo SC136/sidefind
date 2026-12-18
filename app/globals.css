@@ -104,6 +104,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
   border-radius: 7px;
   background: var(--panel);
   color: var(--panel-ink);
+  transition: background-color .35s ease, color .35s ease;
 }
 .showcase-stream {--panel: #ccc1f1; --panel-ink: #2d2447; --groove: #7761a164}
 .showcase-server {--panel: #bed7a8; --panel-ink: #20331d; --groove: #52754366}
@@ -119,6 +120,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .showcase-copy {
   z-index: 1;
   padding: clamp(1rem,2.1vw,1.75rem);
+  animation: showcase-copy-in .36s cubic-bezier(.22,1,.36,1);
 }
 .showcase-copy > span, .showcase-copy a {display: flex; align-items: center; gap: .4rem; width: fit-content}
 .showcase-copy > span {font-size: .9rem; font-weight: 700}
@@ -154,6 +156,7 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
   background: #282824;
   box-shadow: 0 .9rem 1.5rem #17191454;
   transform: rotate(-8deg);
+  animation: showcase-fade .38s ease;
 }
 .showcase-local img {
   width: 38%;
@@ -166,6 +169,8 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 }
 .showcase-switch {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-top: .55rem}
 .showcase-switch button {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -180,6 +185,27 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 }
 .showcase-switch button:hover {background: #3a4e40}
 .showcase-switch button[aria-pressed=true] {background: #f4f1df; color: #263329; border-color: #f4f1df}
+.hero-showcase[data-autoplay="true"] .showcase-switch button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: showcase-progress 5s linear forwards;
+}
+.hero-showcase[data-paused="true"] .showcase-switch button[aria-pressed=true]::after {
+  animation-play-state: paused;
+}
+@keyframes showcase-progress {from {transform: scaleX(0)} to {transform: scaleX(1)}}
+@keyframes showcase-fade {from {opacity: 0} to {opacity: 1}}
+@keyframes showcase-copy-in {from {opacity: 0; transform: translateY(6px)} to {opacity: 1; transform: translateY(0)}}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-copy, .showcase-screen img {animation: none}
+  .hero-showcase .showcase-switch button[aria-pressed=true]::after {display: none}
+}
 @media (max-width: 930px) {
   .showcase-screen:not(.showcase-local) img {right: -10%}
 }
