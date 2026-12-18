@@ -27,6 +27,8 @@ nav{gap:2rem}
 .nav-link:hover,.nav-link.current{color:var(--ink)}
 .nav-link.current:after{content:"";height:2px;width:18px;position:absolute;bottom:1px;background:var(--accent);left:0}
 .nav-link span{font-size:.8rem;background:#eae9df;border-radius:10px;padding:0 .38rem}
+.nav-github{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);text-decoration:none}
+.nav-github:hover{border-color:var(--ink);background:#f0f0e8}
 .dark-btn,.outline-btn{width:max-content;min-height:42px;justify-content:center;gap:.5rem;border-radius:7px;padding:.55rem 1rem;text-decoration:none;font-weight:650;font-size:.92rem}
 .dark-btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}.dark-btn:hover{background:#424639}
 .outline-btn{border:1px solid #a1a396;background:var(--paper)}.outline-btn:hover,.category-bar button:hover,.category-bar .category-link:hover,.select-control:hover{border-color:var(--ink);background:#f0f0e8}
@@ -422,5 +424,6 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 @media(max-width:760px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artwork{height:clamp(155px,23vw,210px)}.filter-row{row-gap:.35rem}.nav-inner{min-height:64px}nav{gap:1rem}.wordmark{font-size:1.45rem}}
 @media(max-width:570px){.wrap{width:calc(100% - 36px)}.nav-inner{min-height:60px}.wordmark{font-size:1.28rem;gap:.4rem}.record-mark{width:28px;height:28px}nav{gap:.75rem}.nav-link{font-size:.82rem}nav:not(.forks-nav) .nav-link:first-child,nav.forks-nav .nav-link:nth-child(2){display:none}.suggest-top{font-size:.81rem;padding:.4rem .62rem;min-height:36px;gap:.22rem}.suggest-top svg{width:13px}.saved-nav{gap:.2rem}.saved-nav svg{width:15px}
 .directory{padding-top:1.55rem}.section-title{gap:.55rem}.section-title h2{font-size:1.95rem}.total{font-size:.75rem}.category-bar{gap:.4rem;margin:1rem 0 .75rem}.category-bar button,.category-bar .category-link{padding:.35rem .6rem;min-height:34px;font-size:.8rem}.category-bar svg{width:14px}.nav-hide-sm{display:none}.filter-row{margin:.7rem 0 1rem;gap:.45rem;align-items:start}.filters{gap:.4rem}.select-control select{font-size:.82rem;max-width:155px}.sort{margin-left:auto;gap:.1rem}.sort>span{display:none}.card-grid{grid-template-columns:1fr;gap:1.1rem}.artwork{height:clamp(170px,48vw,240px)}.card-info{padding:1rem}.card-title h3{font-size:1.95rem}}
+@media(max-width:480px){.nav-github{display:none}}
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.saved-nav svg{display:none}nav{gap:.4rem}.suggest-top{font-size:.76rem;padding-inline:.4rem}.suggest-top svg{display:none}.nav-inner .wordmark{font-size:1.12rem}.nav-inner .record-mark{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
