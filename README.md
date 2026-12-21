@@ -67,6 +67,10 @@ Submissions from the original ChatGPT Sites deployment are stored separately in 
 
 </details>
 
+## License
+
+Sidefind's code is licensed under the [MIT License](LICENSE). Listed app screenshots in [public/media/](public/media/) are credited to their respective projects, bundled font licenses live in [public/fonts/](public/fonts/), and vendored styles keep their notice in [vendor/shadcn-tailwind-4.13.0.LICENSE.md](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
+
 ---
 
 <div align="center">
