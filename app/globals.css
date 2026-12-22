@@ -27,8 +27,10 @@ nav{gap:2rem}
 .nav-link:hover,.nav-link.current{color:var(--ink)}
 .nav-link.current:after{content:"";height:2px;width:18px;position:absolute;bottom:1px;background:var(--accent);left:0}
 .nav-link span{font-size:.8rem;background:#eae9df;border-radius:10px;padding:0 .38rem}
-.nav-github{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);text-decoration:none}
-.nav-github:hover{border-color:var(--ink);background:#f0f0e8}
+.nav-socials {display: flex; gap: 6px}
+.nav-socials a {display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px}
+.nav-github:hover {border-color: var(--ink); background: #f0f0e8}
+.nav-discord:hover, .nav-discord:focus-visible {color: #414bb5; background: #ebeaff; border-color: #858be2}
 .dark-btn,.outline-btn{width:max-content;min-height:42px;justify-content:center;gap:.5rem;border-radius:7px;padding:.55rem 1rem;text-decoration:none;font-weight:650;font-size:.92rem}
 .dark-btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}.dark-btn:hover{background:#424639}
 .outline-btn{border:1px solid #a1a396;background:var(--paper)}.outline-btn:hover,.category-bar button:hover,.category-bar .category-link:hover,.select-control:hover{border-color:var(--ink);background:#f0f0e8}
@@ -357,6 +359,53 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .card-meta svg {color: #b8cab5}
 .load,.empty,.thanks{display:grid;justify-items:center;text-align:center}.load{padding-top:1.8rem}
 .empty{padding:3rem 1rem;gap:.65rem;border:1px dashed var(--line);border-radius:10px}.empty h3{font-size:1.5rem;letter-spacing:-.04em}.empty p{color:var(--muted)}.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
+.community {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "art heading action" "art copy action";
+  gap: .35rem clamp(1.2rem, 2.6vw, 2.4rem);
+  margin-top: 2.25rem;
+  padding: 1.75rem clamp(1.3rem, 3vw, 2.75rem);
+  background: #eeebfb;
+  border: 1px solid #d6d0e9;
+  border-radius: 13px;
+}
+.community h2 {grid-area: heading; align-self: end; font-size: clamp(1.8rem, 2.7vw, 2.5rem); letter-spacing: -.045em; line-height: 1.08}
+.community em {font: 400 1.1em/1 Instrument, Georgia, serif; color: #51439a}
+.community p {grid-area: copy; color: #514d60; font-size: .96rem}
+.community a {grid-area: action; align-self: center}
+.community a:hover {background: #51439a}
+.community-art {
+  grid-area: art;
+  position: relative;
+  align-self: center;
+  width: 112px;
+  height: 78px;
+  transform: rotate(-8deg);
+}
+.community-art .record-mark {position: absolute; right: 0; top: 2%; width: 67%; height: 96%}
+.community-art .record-mark i {width: 34%; height: 34%}
+.community-art svg {
+  position: relative;
+  width: 70%;
+  height: 100%;
+  padding: 15%;
+  color: #fff9e8;
+  background: repeating-radial-gradient(circle at 100% 100%, transparent 0 9px, #ffffff29 10px 11px), #6151b0;
+  border: 1px solid #403570;
+  border-radius: 4px;
+  box-shadow: 1px 3px 0 #3e325f;
+}
+@media (max-width: 740px) {
+  .community {grid-template-columns: auto 1fr; grid-template-areas: "art heading" "art copy" "art action"; row-gap: .7rem}
+  .community-art {width: 90px; height: 63px}
+}
+@media (max-width: 500px) {
+  .community {grid-template-areas: "art heading" "copy copy" "action action"; gap: .9rem; padding: 1.3rem 1.1rem}
+  .community h2 {align-self: center; font-size: 1.65rem; text-wrap: balance}
+  .community-art {width: 72px; height: 50px}
+  .community a {width: 100%}
+}
 footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:flex;align-items:center;justify-content:space-between}footer .wordmark{font-size:1.25rem}footer .record-mark{width:28px;height:28px}footer button{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
 @font-face {font-family: Docallisme; src: url('/fonts/docallismeonstreet.otf') format('opentype'); font-display: swap}
 .footer-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1rem}
@@ -469,18 +518,19 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 @media(max-width:760px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artwork{height:clamp(155px,23vw,210px)}.filter-row{row-gap:.35rem}.nav-inner{min-height:64px}nav{gap:1rem}.wordmark{font-size:1.45rem}}
 @media(max-width:570px){.wrap{width:calc(100% - 36px)}.nav-inner{min-height:60px}.wordmark{font-size:1.28rem;gap:.4rem}.record-mark{width:28px;height:28px}nav{gap:.75rem}.nav-link{font-size:.82rem}.suggest-top{font-size:.81rem;padding:.4rem .62rem;min-height:36px;gap:.22rem}.suggest-top svg{width:13px}.saved-nav{gap:.2rem}.saved-nav svg{width:15px}
 .directory{padding-top:1.55rem}.section-title{gap:.55rem}.section-title h2{font-size:1.95rem}.total{font-size:.75rem}.category-bar{gap:.4rem;margin:1rem 0 .75rem}.category-bar button,.category-bar .category-link{padding:.35rem .6rem;min-height:34px;font-size:.8rem}.category-bar svg{width:14px}.nav-hide-sm{display:none}.filter-row{margin:.7rem 0 1rem;gap:.45rem;align-items:start}.filters{gap:.4rem}.select-control select{font-size:.82rem;max-width:155px}.sort{margin-left:auto;gap:.1rem}.sort>span{display:none}.card-grid{grid-template-columns:1fr;gap:1.1rem}.artwork{height:clamp(170px,48vw,240px)}.card-info{padding:1rem}.card-title h3{font-size:1.95rem}}
-@media (min-width: 611px) and (max-width: 850px) {
+@media (min-width: 661px) and (max-width: 920px) {
   .nav-hide-sm {display: none}
   nav:not(.forks-nav) .nav-link:first-child, nav.forks-nav .nav-link:nth-child(2) {display: none}
   .nav-inner nav {gap: .7rem}
   .nav-inner .suggest-top {padding-inline: .6rem}
 }
-@media (max-width: 610px) {
+@media (max-width: 660px) {
   .nav-inner {position: relative; flex-direction: column; align-items: stretch; padding-block: .5rem .25rem}
   .nav-inner .wordmark {align-self: flex-start; min-height: 36px}
   .nav-inner nav {justify-content: space-between; gap: .25rem; flex-wrap: wrap}
-  .nav-inner .nav-github {position: absolute; right: 0; top: .5rem; width: 36px; height: 36px}
-  .nav-inner .suggest-top {position: absolute; right: 44px; top: .5rem; min-height: 36px; padding-block: .4rem}
+  .nav-socials {position: absolute; right: 0; top: .5rem}
+  .nav-socials a {width: 36px; height: 36px}
+  .nav-inner .suggest-top {position: absolute; right: 86px; top: .5rem; min-height: 36px; padding-block: .4rem}
 }
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.saved-nav svg{display:none}nav{gap:.4rem}.suggest-top{font-size:.76rem;padding-inline:.4rem}.suggest-top svg{display:none}.nav-inner .wordmark{font-size:1.12rem}.nav-inner .record-mark{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

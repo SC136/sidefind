@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
+const discordInvite = "https://discord.gg/UVWjuAh";
+const discordTitle = "Join our Discord server · Annoyance & Ignorance";
 const bitchordForksCategory = "BitChord Forks";
 const categories = [
   { name: "All apps", icon: Grid2X2 }, { name: "Streaming clients", icon: Radio },
@@ -58,6 +60,16 @@ function GitHubMark({ size = 18 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
   </svg>;
+}
+
+function DiscordLink({ className, children }: { className: string; children?: ReactNode }) {
+  return <a href={discordInvite} target="_blank" rel="noreferrer" className={className}
+    title={discordTitle} aria-label={children ? undefined : discordTitle}>
+    <svg width="20" height="16" viewBox="0 0 256 199" fill="currentColor" aria-hidden="true">
+      <path d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18" />
+    </svg>
+    {children}
+  </a>;
 }
 
 function CardRepository({ app }: { app: Listing }) {
@@ -321,9 +333,12 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <Bookmark size={17} />Saved{saved.length > 0 && <span>{saved.length}</span>}
         </button>
         <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest<span className="nav-hide-sm"> an app</span></button>
-        <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer" className="nav-github" aria-label="Sidefind GitHub repository" title="GitHub repository">
-          <GitHubMark />
-        </a>
+        <div className="nav-socials">
+          <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer" className="nav-github" aria-label="Sidefind GitHub repository" title="GitHub repository">
+            <GitHubMark />
+          </a>
+          <DiscordLink className="nav-discord" />
+        </div>
       </nav>
     </div></header>
     <main>
@@ -464,9 +479,16 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <button className={matchingForksCount > 0 ? "outline-btn" : "dark-btn"} onClick={() => savedOnly && !saved.length ? navigate(false) : clearFilters()}>
               {savedOnly && !saved.length ? "Browse the directory" : "Clear filters"}
             </button>
+            {!savedOnly && !matchingForksCount && <DiscordLink className="outline-btn">Ask on Discord</DiscordLink>}
           </div>
         </div>}
         {filtered.length > limit && <div className="load"><button className="outline-btn" onClick={() => setLimit(v => v + pageSize)}>Show more apps <Plus size={16}/></button></div>}
+        {!savedOnly && filtered.length > 0 && <aside className="community" id="community" aria-labelledby="community-title">
+          <div className="community-art" aria-hidden="true"><RecordMark /><AudioLines /></div>
+          <h2 id="community-title">Still looking for a <em>player?</em></h2>
+          <p>Share your setup and ask other listeners what they’d recommend.</p>
+          <DiscordLink className="dark-btn">Join our Discord server <ExternalLink size={15} aria-hidden="true" /></DiscordLink>
+        </aside>}
       </section>
     </main>
     <footer>
