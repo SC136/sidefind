@@ -1701,5 +1701,279 @@
       "name": "MIT",
       "url": "https://github.com/domknez/dust/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "vivi-music",
+    "name": "VIVI Music",
+    "summary": "Switch between Material 3 and Apple-style players, with colors that follow the album art and lyrics timed to each word.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "YouTube"
+    ],
+    "price": "Free",
+    "account": "Sign in with Google to sync your YouTube Music library.",
+    "offline": "Download songs or replay cached tracks offline.",
+    "maintenance": "b7.0.4-r13 released December 21, 2026.",
+    "url": "https://github.com/vivizzz007/vivi-music",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/vivi-music.webp",
+    "screenshotSource": "https://github.com/vivizzz007/vivi-music/blob/main/assets/screenshots/2.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/vivizzz007/vivi-music/blob/main/LICENSE"
+    },
+    "website": "https://vivimusic.mkmdevilmi.workers.dev/"
+  },
+  {
+    "id": "sone",
+    "name": "SONE",
+    "summary": "Stream lossless TIDAL audio on Linux with custom themes, synced lyrics and exclusive ALSA output for a DAC.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "TIDAL"
+    ],
+    "price": "Free app",
+    "account": "Requires an active paid TIDAL subscription.",
+    "offline": "Streaming only. SONE does not download songs for offline listening.",
+    "maintenance": "v0.24.0 released December 21, 2026.",
+    "url": "https://github.com/lullabyX/sone",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/sone.webp",
+    "screenshotSource": "https://github.com/lullabyX/sone/blob/master/data/sone_drawer_readme.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/lullabyX/sone/blob/master/LICENSE"
+    }
+  },
+  {
+    "id": "featherplay",
+    "name": "Featherplay",
+    "summary": "A native YouTube Music player with synced lyrics and a queue beside the album art. Built for Windows with experimental Linux and macOS support.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Play without signing in. A Google account connects your library, history and playlists.",
+    "offline": "Streaming needs an internet connection.",
+    "maintenance": "v0.11.1 released December 18, 2026. The experimental macOS version must be built from source.",
+    "url": "https://github.com/candygoogy/featherplay",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/featherplay.webp",
+    "screenshotSource": "https://github.com/candygoogy/featherplay/blob/main/.github/readme/hero-lyrics-dark.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/candygoogy/featherplay/blob/main/LICENSE"
+    },
+    "website": "https://featherplay.candygoogy.dev/"
+  },
+  {
+    "id": "zenith-player",
+    "name": "Zenith Player",
+    "summary": "Follow word-by-word karaoke lyrics on the desktop, edit playlists and switch between YouTube Music accounts.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Google sign-in is optional and connects your YouTube Music library.",
+    "offline": "Download songs to play offline.",
+    "maintenance": "v4.10.2 released December 6, 2026.",
+    "url": "https://github.com/tonieninja/zenith-player",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/zenith-player.webp",
+    "screenshotSource": "https://github.com/tonieninja/zenith-player/blob/main/docs/screenshots/03-lyrics.webp",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/tonieninja/zenith-player/blob/main/LICENSE"
+    },
+    "website": "https://zenithplayer.me/"
+  },
+  {
+    "id": "viwaves",
+    "name": "ViWaves",
+    "summary": "Play YouTube Music alongside songs on your phone, import Spotify playlists and edit synced lyrics.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Local music needs no account. Playlist imports may require the source service.",
+    "offline": "Local files and cached songs play offline.",
+    "maintenance": "2.0.9 released December 12, 2026.",
+    "url": "https://github.com/heyjumanji/ViWaves",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/viwaves.webp",
+    "screenshotSource": "https://iili.io/nPFaBHJ.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/heyjumanji/ViWaves/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "tarane",
+    "name": "Tarane",
+    "summary": "Look up film soundtracks, follow synced lyrics and listen with friends in a shared YouTube Music queue.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Play without signing in. If you sign in, Tarane records your name, email and YouTube handle on its sign-up list.",
+    "offline": "Play downloads, cached tracks and a mix of frequently played songs offline.",
+    "maintenance": "v1.2.1 released December 15, 2026.",
+    "url": "https://github.com/manish0467/tarane",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/tarane.webp",
+    "screenshotSource": "https://github.com/manish0467/tarane/blob/main/tarane-site/public/shots/player.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/manish0467/tarane/blob/main/LICENSE"
+    },
+    "website": "https://tarane.gettarane.workers.dev/"
+  },
+  {
+    "id": "vibra",
+    "name": "Vibra",
+    "summary": "Crossfade between tracks, import Spotify playlists and extend playback with audio modules in this Android player built on ArchiveTune.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Plugins"
+    ],
+    "price": "Free",
+    "account": "You can skip account setup. Connect a service to import your library.",
+    "offline": "Play local files and downloaded tracks offline.",
+    "maintenance": "v2.1.0 released December 21, 2026.",
+    "url": "https://github.com/progettarsi/vibra-music",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/vibra.webp",
+    "screenshotSource": "https://github.com/progettarsi/vibra-music/blob/main/screenshots/02_now_playing.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/progettarsi/vibra-music/blob/main/LICENSE"
+    },
+    "forkOf": {
+      "name": "ArchiveTune",
+      "url": "https://github.com/rukamori/ArchiveTune"
+    }
+  },
+  {
+    "id": "obscuretune",
+    "name": "ObscureTune",
+    "summary": "Fit the library, queue and player side by side on a tablet or car head unit, or switch to a compact phone layout.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Search and play without signing in, or connect your Google account.",
+    "offline": "Play cached songs offline and save downloads to the device or an SD card.",
+    "maintenance": "v1.1.2 released December 21, 2026.",
+    "url": "https://github.com/ObscureNexus/ObscureTune",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/obscuretune.webp",
+    "screenshotSource": "https://github.com/ObscureNexus/ObscureTune/blob/main/docs/media/library-queue-player.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/ObscureNexus/ObscureTune/blob/main/LICENSE"
+    },
+    "forkOf": {
+      "name": "Metrolist",
+      "url": "https://github.com/MetrolistGroup/Metrolist"
+    }
+  },
+  {
+    "id": "vmusic",
+    "name": "VMusic",
+    "summary": "Switch between YouTube Music, live radio and music on your phone, or identify a song playing nearby.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Internet radio",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No Google account required.",
+    "offline": "Local music, cached tracks and saved lyrics work offline. Live radio needs a connection.",
+    "maintenance": "v1.2.2 released November 17, 2026.",
+    "url": "https://github.com/yashrajrocxx/VMusic",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/vmusic.webp",
+    "screenshotSource": "https://github.com/yashrajrocxx/VMusic/blob/main/assets/screenshots/3.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/yashrajrocxx/VMusic/blob/main/LICENSE"
+    },
+    "forkOf": {
+      "name": "ViMusic",
+      "url": "https://github.com/vfsfitvnm/ViMusic"
+    }
   }
 ]

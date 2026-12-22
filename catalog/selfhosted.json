@@ -537,5 +537,40 @@
       "url": "https://github.com/gavndev/codetta/blob/main/LICENSE"
     },
     "website": "https://gavndev.github.io/codetta/"
+  },
+  {
+    "id": "sonicfast",
+    "name": "Sonicfast",
+    "summary": "Browse a Navidrome library, rate tracks from one to five stars and switch to a Winamp-style mini player.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Navidrome",
+      "Subsonic",
+      "OpenSubsonic"
+    ],
+    "price": "Free",
+    "account": "Connect to your server with a password or API key.",
+    "offline": "Download original files for local playback. Library sync needs the server.",
+    "maintenance": "v0.17.2 released December 12, 2026.",
+    "url": "https://github.com/1800alex/sonicfast",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/sonicfast.webp",
+    "screenshotSource": "https://github.com/1800alex/sonicfast/blob/master/docs/assets/images/demo.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/1800alex/sonicfast/blob/master/LICENSE"
+    },
+    "forkOf": {
+      "name": "spotifast",
+      "url": "https://github.com/crmne/spotifast"
+    }
   }
 ]

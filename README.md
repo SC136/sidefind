@@ -6,7 +6,7 @@
 
 **Find an open-source music player for the way you listen.**
 
-[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (102 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
+[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (114 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
 
 </div>
 
@@ -21,16 +21,17 @@
 
 - **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
 - **Sort by what matters.** Order listings by **GitHub stars** (default), **Last release**, **Newly added**, or **Name (A–Z / Z–A)**. Cards surface each app's latest release date and tag.
+- **Go straight to the code.** Select the GitHub star count or **Source** on a card to open the repository in a new tab.
 - **Check the details.** Each listing covers platforms, sources, offline support, price, open-source license, addition date, and **Fork of …** lineage links where applicable.
 - **Save your picks.** Bookmarks stay in your browser. The **Tried & Tested** badge marks apps SC has personally tried and recommends.
 
 ## Full catalog
 
-Browse all **102 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
+Browse all **114 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
 
-- **Streaming clients:** 53 apps (`catalog/streaming.json`)
-- **Personal library:** 21 apps (`catalog/library.json`)
-- **Self-hosted:** 17 apps (`catalog/selfhosted.json`)
+- **Streaming clients:** 62 apps (`catalog/streaming.json`)
+- **Personal library:** 23 apps (`catalog/library.json`)
+- **Self-hosted:** 18 apps (`catalog/selfhosted.json`)
 - **BitChord Forks:** 11 apps (`catalog/bitchord-forks.json`)
 
 ## Run locally

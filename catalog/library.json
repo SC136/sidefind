@@ -385,22 +385,31 @@
   {
     "id": "macamp",
     "name": "MacAmp",
-    "summary": "Native Swift and AppKit reimplementation of Winamp 2.95 for macOS that loads classic .wsz skins as-is.",
+    "summary": "Load classic Winamp skins on macOS and browse your own music servers. Optional plugins add Jellyfin and Plex.",
     "categories": [
-      "Personal library"
+      "Personal library",
+      "Self-hosted"
     ],
     "platforms": [
       "macOS"
     ],
     "sources": [
-      "Local files"
+      "Local files",
+      "Jellyfin",
+      "Plex",
+      "Subsonic",
+      "Navidrome",
+      "Gonic",
+      "Airsonic",
+      "UPnP/DLNA",
+      "Internet radio"
     ],
     "price": "Free",
-    "account": "No account needed.",
-    "offline": "Plays your local audio files completely offline.",
-    "maintenance": "v0.17 released December 13, 2026.",
+    "account": "Local playback needs no account. Connect to your own server and enable the Jellyfin or Plex plugin in Preferences as needed.",
+    "offline": "Local files play offline. Radio and server libraries need a connection.",
+    "maintenance": "v0.20 released December 20, 2026. The Jellyfin and Plex plugins are off by default.",
     "url": "https://github.com/alexrel/macamp",
-    "checked": "2026-12-15",
+    "checked": "2026-12-23",
     "added": "2026-12-15",
     "image": "/media/macamp.webp",
     "screenshotSource": "https://github.com/alexrel/macamp/blob/main/.github/readme/skins.webp",
@@ -657,5 +666,65 @@
       "name": "GPL-3.0",
       "url": "https://github.com/SRJW/amp/blob/without-animated-art/LICENSE"
     }
+  },
+  {
+    "id": "wave-player",
+    "name": "Wave Player",
+    "summary": "Loop a section of a waveform, adjust the speed and export the result as a WAV file. This desktop player is still in alpha.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Local playback, track analysis and WAV export work offline.",
+    "maintenance": "v0.1.0-alpha.18 released November 5, 2026.",
+    "url": "https://github.com/iqhater/wave-player",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/wave-player.webp",
+    "screenshotSource": "https://github.com/iqhater/wave-player/blob/main/screenshots/main_view.png",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/iqhater/wave-player/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "gapless",
+    "name": "Gapless",
+    "summary": "Browse large music collections by artist or album in a lightweight GTK player for Linux, also known as G4Music.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "SMB"
+    ],
+    "price": "Free",
+    "account": "No account for local files. Network shares may require credentials.",
+    "offline": "Local music plays offline. Samba shares need a network connection.",
+    "maintenance": "v4.6.2 released June 27, 2026.",
+    "url": "https://github.com/neithern/g4music",
+    "checked": "2026-12-23",
+    "added": "2026-12-23",
+    "image": "/media/gapless.webp",
+    "screenshotSource": "https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/window.png",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://gitlab.gnome.org/neithern/g4music/-/blob/master/COPYING"
+    },
+    "released": "2026-06-27",
+    "website": "https://flathub.org/apps/com.github.neithern.g4music",
+    "sourceUrl": "https://gitlab.gnome.org/neithern/g4music"
   }
 ]
