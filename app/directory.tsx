@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
-const discordInvite = "https://discord.gg/UVWjuAh";
+const discordInvite = "https://discord.gg/qBQcPqwBvb";
 const discordTitle = "Join our Discord server · Annoyance & Ignorance";
 const bitchordForksCategory = "BitChord Forks";
 const categories = [
