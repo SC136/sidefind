@@ -11,7 +11,8 @@ export function cleanTerm(value: string) {
   const term = value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
   // Keep short music queries. Drop URLs, email addresses, long numbers and token-like strings.
   if (term.length < 2 || term.length > 40 || !/^[\p{L}\p{N}][\p{L}\p{M}\p{N} +&'-]*$/u.test(term)
-    || /\d{5}|[\p{L}\d]{21}|^www |^https? /u.test(term) || !/\p{L}/u.test(term)) return "";
+    || /\d{5}|[\p{L}\d]{21}|^www |^https? /u.test(term) || !/\p{L}/u.test(term)
+    || (term.match(/\p{N}/gu)?.length ?? 0) >= 6) return "";
   return term;
 }
 

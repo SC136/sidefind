@@ -1,12 +1,32 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { parseEvent } from "../../../lib/analytics/events";
-import { collecting, save } from "../../../lib/analytics/store";
+import { collecting, preview, save } from "../../../lib/analytics/store";
 import { getAllApps } from "../../../lib/catalog";
 import { invite } from "../../../lib/discord.json";
 
 export const runtime = "nodejs";
 const ids = new Set(getAllApps().map(app => app.id));
 const response = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
+
+// Best effort burst protection per running function. Discard the map and salt every minute.
+let minute = 0;
+let salt = randomBytes(16);
+const bursts = new Map<string, number>();
+function throttled(request: Request) {
+  const ip = request.headers.get("x-vercel-forwarded-for");
+  if (!ip || !process.env.VERCEL) return false;
+  const now = Math.floor(Date.now() / 60000);
+  if (minute !== now) {
+    minute = now;
+    bursts.clear();
+    salt = randomBytes(16);
+  }
+  const bucket = createHmac("sha256", salt).update(ip).digest("hex").slice(0, 16);
+  const hits = (bursts.get(bucket) ?? 0) + 1;
+  if (hits > 90 || bursts.size >= 10000) return true;
+  bursts.set(bucket, hits);
+  return false;
+}
 
 function authorized(request: Request) {
   const secret = process.env.SIDEFIND_SYNC_KEY;
@@ -48,7 +68,9 @@ export async function POST(request: Request) {
       if (request.headers.get("origin") !== origin ||
           (request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return response(403);
       const event = parseEvent(payload, ids);
-      if (!event) return response(400);
+      if (!event || (!preview && event.kind === "page")) return response(400);
+      if (request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1") return response(204);
+      if (throttled(request)) return response(429);
       await save(event);
     }
     return response(204);

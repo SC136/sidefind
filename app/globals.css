@@ -411,6 +411,11 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:fl
 .footer-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1rem}
 .footer-actions a {display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; text-underline-offset: .2em}
 .footer-actions button {padding-inline: 0}
+.activity-notice {width:min(90%,540px); margin:1rem auto 0; font-size:.85rem; color:var(--muted)}
+.activity-notice summary {text-align:center; cursor:pointer}
+.activity-notice p {margin:.75rem 0}
+.activity-notice div {display:flex; gap:.5rem; align-items:center; justify-content:center}
+.activity-notice button {text-decoration:underline; color:var(--ink)}
 @media (max-width: 480px) {
   footer .wrap {align-items: flex-start; gap: .75rem}
 }

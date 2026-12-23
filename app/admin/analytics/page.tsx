@@ -4,6 +4,7 @@ import { authorize } from "../../../lib/admin";
 import { getAllApps } from "../../../lib/catalog";
 import { collecting, loadDays, preview } from "../../../lib/analytics/store";
 import { report } from "../../../lib/analytics/report";
+import { loadTraffic } from "../../../lib/analytics/hub";
 import Dashboard from "./dashboard";
 import "./dashboard.css";
 
@@ -21,12 +22,14 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const apps = getAllApps();
   const names = Object.fromEntries(apps.map(app => [app.id, app.name]));
   const featured = ["metrolist", "mornye", "feishin", "bitchord", "fooyin", "vibra", "macamp", "sonicfast"];
-  const rows = sample
-    ? (await import("../../../lib/analytics/sample")).exampleDays(now, featured.filter(id => names[id]))
-    : collecting ? await loadDays(now).catch(() => null) : new Map();
+  const [rows, traffic] = await Promise.all([
+    sample ? (await import("../../../lib/analytics/sample")).exampleDays(now, featured.filter(id => names[id]))
+      : collecting ? loadDays(now).catch(() => null) : new Map(),
+    preview ? undefined : loadTraffic(),
+  ]);
   if (!rows) return <main className="analytics-error"><h2>Analytics unavailable</h2>
     <p>Check the private storage connection. No counts have been estimated.</p>
     <a href="/admin/analytics">Try again</a></main>;
   return <Dashboard reports={{ 7: report(rows, now, 7), 30: report(rows, now, 30) }}
-    names={names} local={local} sample={sample} now={now} collecting={collecting} />;
+    names={names} local={local} sample={sample} now={now} collecting={collecting} traffic={traffic} />;
 }

@@ -2,8 +2,44 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blank, dates, dayKey, record, report } from "../lib/analytics/report.ts";
 import { cleanTerm, parseEvent, referrer } from "../lib/analytics/events.ts";
+import { parseTraffic } from "../lib/analytics/hub.ts";
+import { decodeDay } from "../lib/analytics/redis.ts";
 
 const now = Date.parse("2026-01-07T18:45Z");
+
+test("Hub preserves UTC, period visitors, referral counts and measured zero days", () => {
+  const series = Array.from({ length: 7 }, (_, i) => ({
+    day: "2026-01-0" + (i + 1), visitors: i ? 4 : 0, pageviews: i ? 8 : 0,
+  }));
+  const body = { metric: "visitors", visitors: 12, pageviews: 48, series,
+    breakdowns: { referrers: [{ key: "reddit.com", value: 5 }] } };
+  const data = parseTraffic(body, 7);
+  assert.equal(data.visitors, 12);
+  assert.equal(data.sources["reddit.com"], 5);
+  assert.equal(data.series[0].pageviews, 0);
+  assert.equal(data.series.at(-1).day, "2026-01-07");
+  assert.equal(dayKey(now), "2026-01-08");
+  assert.throws(() => parseTraffic(body, 30));
+  assert.throws(() => parseTraffic({ ...body, pageviews: undefined }, 7));
+  assert.throws(() => parseTraffic({ ...body, series: series.map(() => series[0]) }, 7));
+});
+
+test("Redis counter fields map to existing daily reports without counting page views twice", () => {
+  assert.equal(decodeDay([], blank()), null);
+  const row = decodeDay(["first", JSON.stringify({ at: 10, uses: 2 }), "last", JSON.stringify({ at: 20, uses: 3 }),
+    "discord:header", "2", "discord:banner", "3", "view:app", "7", "repo:app", "4",
+    "searches", "2", "empty", "1", "term:radio", "2", "miss:radio", "1"], blank());
+  const result = report(new Map([[dayKey(now), row]]), now, 7);
+  assert.equal(result.pages, 0);
+  assert.equal(result.clicks, 5);
+  assert.equal(result.uses, 1);
+  assert.equal(result.conversion, 20);
+  assert.equal(result.views.app, 7);
+  assert.equal(result.repos.app, 4);
+  assert.equal(result.terms.radio, 2);
+  assert.equal(result.misses.radio, 1);
+  assert.throws(() => decodeDay(["first", "{}"], blank()));
+});
 
 test("windows end today and use Indian midnight", () => {
   assert.equal(dayKey(Date.parse("2026-01-07T18:29:59Z")), "2026-01-07");
@@ -78,7 +114,7 @@ test("ingestion limits dimensions, strips extra attributes and excludes private-
   assert.equal(referrer("www.reddit.com"), "reddit.com");
   assert.equal(referrer("https://example.org/private"), "Other");
   assert.equal(cleanTerm("  YouTube    MUSIC "), "youtube music");
-  for (const t of ["a@example.com", "https://example.org", "tel 1234567", "x".repeat(42)]) assert.equal(cleanTerm(t), "");
+  for (const t of ["a@example.com", "https://example.org", "tel 1234567", "call 123 456 789", "x".repeat(42)]) assert.equal(cleanTerm(t), "");
   const row = blank();
   record(row, parse({ kind: "search", term: "a@example.com", empty: true }));
   record(row, parse({ kind: "search", term: "Jazz", empty: false }));

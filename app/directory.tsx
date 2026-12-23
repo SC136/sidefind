@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { DiscordMark } from "./discord-mark";
 import Credits from "./credits";
-import { track, trackPage } from "./track";
+import { enabled, privacySignal, track, trackPage } from "./track";
 import { type Placement } from "../lib/analytics/events";
 import { invite } from "../lib/discord.json";
 import type { Listing } from "../lib/catalog";
@@ -130,6 +130,30 @@ function Dialog({ titleId, onDismiss, className = "", children }: { titleId: str
     <button className="circle-button dismiss" aria-label="Close dialog" onClick={onDismiss}><X size={19} /></button>
     {children}
   </dialog>;
+}
+
+function ActivityNotice() {
+  const [status, setStatus] = useState("");
+  function describe() {
+    setStatus(privacySignal() ? "Off by browser preference" : enabled() ? "On" : "Off");
+  }
+  function toggle() {
+    if (privacySignal()) return describe();
+    try {
+      if (enabled()) localStorage.setItem("sidefind:optout", "1");
+      else localStorage.removeItem("sidefind:optout");
+      describe();
+    } catch { setStatus("Off while browser storage is unavailable"); }
+  }
+  return <details className="activity-notice" onToggle={describe}>
+    <summary>Analytics preferences</summary>
+    <p>Sidefind counts app opens, repository clicks, Discord clicks and searches to improve the directory.
+      Short search terms can appear in private rankings for up to 35 days. Avoid entering personal details.
+      Discord supplies a total invite count. Vercel measures site traffic separately.</p>
+    <div>Interaction tracking · {status}
+      {(status === "On" || status === "Off") && <button type="button" onClick={toggle}>Turn {status === "On" ? "off" : "on"}</button>}
+    </div>
+  </details>;
 }
 
 function Suggest({ close }: { close: () => void }) {
@@ -529,6 +553,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         </div>
       </div>
       <Credits />
+      {process.env.NEXT_PUBLIC_SIDEFIND_ANALYTICS === "1" && <ActivityNotice />}
     </footer>
     {active && <Dialog titleId="detail-title" onDismiss={() => showApp("")} className={`detail-dialog ${colorFor(active)}`}>
       <div className="detail-layout">

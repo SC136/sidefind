@@ -6,6 +6,7 @@ import { ArrowUpRight, Download, GalleryHorizontalEnd, Globe2, LayoutPanelTop, L
   MousePointer2, RefreshCw, Search, SearchX, Users, Eye, PanelsTopLeft } from "lucide-react";
 import { invite } from "../../../lib/discord.json";
 import type { Counts, Report } from "../../../lib/analytics/report";
+import type { Traffic } from "../../../lib/analytics/hub";
 import { DiscordMark } from "../../discord-mark";
 import { GrowthChart, dateLabel, num } from "./chart";
 
@@ -52,9 +53,15 @@ function Stat({ label, value, icon, values }: { label: string; value: string; ic
   </div>;
 }
 
-function download(report: Report, sample: boolean) {
-  const content = ["Date (IST),Discord clicks,Invite uses,Page views,Searches,No results",
-    ...report.series.map(d => d.recorded ? [d.date, d.clicks, d.uses, d.pages, d.searches, d.empty].join(",") : d.date + ",,,,,")].join("\r\n");
+function download(report: Report, sample: boolean, traffic?: Traffic | null) {
+  const content = ["Activity date (IST),Discord clicks,Invite uses,Searches,No results,Traffic date (" +
+    (traffic === undefined ? "IST" : "UTC") + "),Page views,Daily visitors",
+    ...report.series.map((d, index) => {
+      const activity = d.recorded ? [d.date, d.clicks, d.uses, d.searches, d.empty] : [d.date, "", "", "", ""];
+      const row = traffic?.series[index];
+      const web = traffic === undefined ? [d.date, d.recorded ? d.pages : "", ""] : [row?.day, row?.pageviews, row?.visitors];
+      return [...activity, ...web].join(",");
+    })].join("\r\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
   link.download = "sidefind-" + (sample ? "sample-" : "") + report.series[0].date + ".csv";
@@ -63,13 +70,15 @@ function download(report: Report, sample: boolean) {
 }
 
 type CountsByName = Record<string, string>;
-export default function Dashboard({ reports, names, local, sample, now, collecting }: {
+export default function Dashboard({ reports, names, local, sample, now, collecting, traffic }: {
+  traffic?: Record<7 | 30, Traffic | null>;
   reports: Record<7 | 30, Report>; names: CountsByName; local: boolean; sample: boolean; now: number; collecting: boolean;
 }) {
   const [days, setDays] = useState<7 | 30>(7);
   const [appSort, setAppSort] = useState<"Views" | "Repo clicks">("Views");
   const [searchSort, setSearchSort] = useState<"Popular" | "No results">("Popular");
   const data = reports[days];
+  const web = traffic?.[days];
   const series = data.series;
   const latest = data.latest;
   const stale = latest && now - latest.at > 30 * 60000;
@@ -98,10 +107,10 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
         <div className="dash-tools">
           <Segments label="Date range" active={days} values={[7, 30] as const} set={setDays}/>
           <button title="Refresh data" aria-label="Refresh data" onClick={() => location.reload()}><RefreshCw size={16}/></button>
-          <button disabled={!collecting} onClick={() => download(data, sample)} aria-label="Export CSV" title="Export daily totals"><Download size={16}/><span>Export CSV</span></button>
+          <button disabled={!collecting && !web} onClick={() => download(data, sample, web)} aria-label="Export CSV" title="Export daily totals"><Download size={16}/><span>Export CSV</span></button>
         </div>
       </div>
-      {!collecting && <p className="collection-off" role="status"><strong>Collection is off.</strong> No activity has been recorded in this dashboard. Vercel Web Analytics is separate.</p>}
+      {!collecting && <p className="collection-off" role="status"><strong>Interaction tracking is off.</strong> Website traffic is collected separately.</p>}
       <section className="discord-grid" aria-label="Discord referrals">
         <article className="feature">
           <div className="panel-heading">
@@ -141,17 +150,20 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
       </section>
       <section className="traffic">
         <h2>{mixed ? "Local directory traffic" : "Directory traffic"}</h2>
+        {web && <p className="traffic-source">Page views, visitors and referrers from Analytics Hub · {dateLabel(web.series[0].day)} – {dateLabel(web.series[days - 1].day)} UTC</p>}
+        {web === null && <p className="traffic-source" role="status">Analytics Hub is unavailable. Traffic totals and referrers are hidden.</p>}
         <div className="stats">
-          <Stat label="Page views" icon={<Eye size={17}/>} value={num(data.pages)} values={series.map(d => d.pages)}/>
-          <Stat label="Est. visitors" icon={<Users size={17}/>} value={num(data.visitors)}/>
+          <Stat label="Page views" icon={<Eye size={17}/>} value={num(web === null ? null : web?.pages ?? data.pages)}
+            values={web ? web.series.map(d => d.pageviews) : series.map(d => d.pages)}/>
+          <Stat label={traffic ? "Visitors" : "Est. visitors"} icon={<Users size={17}/>} value={num(web === null ? null : web?.visitors ?? data.visitors)}/>
           <Stat label="Searches" icon={<Search size={17}/>} value={num(data.searches)} values={series.map(d => d.searches)}/>
           <Stat label="No results" icon={<SearchX size={17}/>} value={num(data.empty)} values={series.map(d => d.empty)}/>
         </div>
       </section>
       <section className="breakdowns" aria-label="Rankings">
         <article className="panel"><h2><Globe2/>Referrers</h2>
-          <p>Page views by source</p>
-          <Ranking counts={data.sources} empty="No page views yet."/>
+          <p>{traffic ? "Visitors by source · UTC" : "Page views by source"}</p>
+          <Ranking counts={web?.sources ?? data.sources} empty={web === null ? "No reading available." : "No referrers yet."}/>
         </article>
         <article className="panel"><h2><ListMusic/>Apps</h2>
           <Segments label="Rank apps by" values={["Views", "Repo clicks"] as const} active={appSort} set={setAppSort}/>
@@ -165,8 +177,9 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
         </article>
       </section>
       <details><summary>How these numbers are counted</summary>
-        <p>Each day starts at midnight in India. Today is still in progress. Invite uses are increases in the dedicated counter since the last daily reading or the first available baseline. A dash means no reading. Conversion divides observed uses by Discord clicks on sampled days. It can exceed 100% if someone shares the link.</p>
-        <p>Visitor estimates use random browser buckets that expire after 30 days. A page view is a visit to either directory. App views count detail opens. Searches count after a one second pause, excluding Saved. Filters affect empty results, and sensitive looking terms are omitted from rankings.</p>
+        <p>Interaction counts follow India time. Today is still in progress. Invite uses are increases in the dedicated counter since the last daily reading or the first available baseline. A dash means no reading. Conversion divides observed uses by Discord clicks on sampled days. It can exceed 100% if someone shares the link.</p>
+        <p>{traffic ? "Analytics Hub reads Vercel Web Analytics in UTC. Visitors are counted over the selected period." :
+          "Local visitor estimates use random browser buckets that expire after 30 days."} App views count detail opens. Searches count after a one second pause, excluding Saved. Filters affect empty results, and sensitive looking terms are omitted from rankings.</p>
       </details>
     </main>
   </div>;

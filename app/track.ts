@@ -1,8 +1,13 @@
 import { cleanTerm, type Event } from "../lib/analytics/events";
 
-function enabled() {
-  return process.env.NEXT_PUBLIC_SIDEFIND_ANALYTICS === "1" && navigator.doNotTrack !== "1" &&
-    !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+export function privacySignal() {
+  return navigator.doNotTrack === "1" ||
+    !!(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+}
+
+export function enabled() {
+  if (process.env.NEXT_PUBLIC_SIDEFIND_ANALYTICS !== "1" || privacySignal()) return false;
+  try { return localStorage.getItem("sidefind:optout") !== "1"; } catch { return false; }
 }
 
 export function track(event: Event) {
@@ -17,7 +22,8 @@ export function track(event: Event) {
 
 let entered = false;
 export function trackPage() {
-  if (!enabled()) return;
+  // Production traffic already comes from Vercel through Analytics Hub.
+  if (process.env.NODE_ENV !== "development" || !enabled()) return;
   let bucket: number | null = null;
   try {
     const key = "sidefind:audience";
