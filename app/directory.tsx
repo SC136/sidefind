@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
+import { DiscordMark } from "./discord-mark";
 import Credits from "./credits";
+import { track, trackPage } from "./track";
+import { type Placement } from "../lib/analytics/events";
+import { invite } from "../lib/discord.json";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
@@ -10,7 +15,7 @@ import {
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
-const discordInvite = "https://discord.gg/qBQcPqwBvb";
+const discordInvite = "https://discord.gg/" + invite;
 const discordTitle = "Join our Discord server · Annoyance & Ignorance";
 const bitchordForksCategory = "BitChord Forks";
 const categories = [
@@ -62,12 +67,11 @@ function GitHubMark({ size = 18 }: { size?: number }) {
   </svg>;
 }
 
-function DiscordLink({ className, children }: { className: string; children?: ReactNode }) {
+function DiscordLink({ placement, className, children }: { placement: Placement; className: string; children?: ReactNode }) {
   return <a href={discordInvite} target="_blank" rel="noreferrer" className={className}
+    onClick={() => track({ kind: "discord", placement })}
     title={discordTitle} aria-label={children ? undefined : discordTitle}>
-    <svg width="20" height="16" viewBox="0 0 256 199" fill="currentColor" aria-hidden="true">
-      <path d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18" />
-    </svg>
+    <DiscordMark />
     {children}
   </a>;
 }
@@ -79,6 +83,7 @@ function CardRepository({ app }: { app: Listing }) {
   const stars = app.github && formatStars.format(app.github.stars);
   const label = github ? `Open ${app.name} on GitHub` : `View ${app.name} source code`;
   return <a className="card-repo" href={url} target="_blank" rel="noreferrer"
+    onClick={() => track({ kind: "repo", id: app.id })}
     title={label} aria-label={stars ? `${label}, ${stars} GitHub stars` : label}>
     {github && <GitHubMark size={16} />}
     {stars ? <><Star size={12} aria-hidden="true" />{stars}</> : github ? "GitHub" : "Source"}
@@ -307,6 +312,28 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   if (sort === "Name Z–A") filtered.sort((a, b) => byName(b, a));
   const hasFilters = category !== defaultCategory || !!platform || !!source || !!query;
   const active = apps.find(app => app.id === detail);
+  const seenPage = useRef(false);
+  const seenDetail = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!seenPage.current) trackPage();
+    seenPage.current = true;
+  }, []);
+  useEffect(() => {
+    if (active && active.id !== seenDetail.current) track({ kind: "view", id: active.id });
+    seenDetail.current = active?.id;
+  }, [active]);
+  const emptySearch = !filtered.length && !matchingForksCount;
+  const lastSearch = useRef("");
+  useEffect(() => {
+    const term = normalize(query);
+    if (savedOnly || term.length < 2) { lastSearch.current = ""; return; }
+    if (lastSearch.current === term) return;
+    const timer = window.setTimeout(() => {
+      lastSearch.current = term;
+      track({ kind: "search", term, empty: emptySearch });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [query, savedOnly, emptySearch]);
   const projectIsGitHub = active && new URL(active.url).hostname === "github.com";
   const website = active?.website ?? (active && !projectIsGitHub ? active.url : undefined);
   const repoUrl = active && githubUrl(active);
@@ -316,6 +343,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
 
   return <>
     <a className="skip" href="#directory">Skip to directory</a>
+    <Analytics />
     <header className="topbar"><div className="wrap nav-inner">
       <Link href="/" className="wordmark" aria-label="Sidefind home"><RecordMark />Sidefind</Link>
       <nav aria-label="Main navigation" className={isForksPage ? "forks-nav" : undefined}>
@@ -337,7 +365,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer" className="nav-github" aria-label="Sidefind GitHub repository" title="GitHub repository">
             <GitHubMark />
           </a>
-          <DiscordLink className="nav-discord" />
+          <DiscordLink placement="header" className="nav-discord" />
         </div>
       </nav>
     </div></header>
@@ -479,7 +507,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <button className={matchingForksCount > 0 ? "outline-btn" : "dark-btn"} onClick={() => savedOnly && !saved.length ? navigate(false) : clearFilters()}>
               {savedOnly && !saved.length ? "Browse the directory" : "Clear filters"}
             </button>
-            {!savedOnly && !matchingForksCount && <DiscordLink className="outline-btn">Ask on Discord</DiscordLink>}
+            {!savedOnly && !matchingForksCount && <DiscordLink placement="empty" className="outline-btn">Ask on Discord</DiscordLink>}
           </div>
         </div>}
         {filtered.length > limit && <div className="load"><button className="outline-btn" onClick={() => setLimit(v => v + pageSize)}>Show more apps <Plus size={16}/></button></div>}
@@ -487,7 +515,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <div className="community-art" aria-hidden="true"><RecordMark /><AudioLines /></div>
           <h2 id="community-title">Still looking for a <em>player?</em></h2>
           <p>Share your setup and ask other listeners what they’d recommend.</p>
-          <DiscordLink className="dark-btn">Join our Discord server <ExternalLink size={15} aria-hidden="true" /></DiscordLink>
+          <DiscordLink placement="banner" className="dark-btn">Join our Discord server <ExternalLink size={15} aria-hidden="true" /></DiscordLink>
         </aside>}
       </section>
     </main>
@@ -538,10 +566,10 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           </dl>
           <div className="detail-actions">
             {website && <a href={website} className="dark-btn" target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" />Official website</a>}
-            {repoUrl && <a href={repoUrl} className={website ? "outline-btn" : "dark-btn"} target="_blank" rel="noreferrer">
+            {repoUrl && <a href={repoUrl} onClick={() => track({ kind: "repo", id: active.id })} className={website ? "outline-btn" : "dark-btn"} target="_blank" rel="noreferrer">
               GitHub repository
             </a>}
-            {active.sourceUrl && <a href={active.sourceUrl} className="outline-btn" target="_blank" rel="noreferrer">Source code</a>}
+            {active.sourceUrl && <a href={active.sourceUrl} onClick={() => track({ kind: "repo", id: active.id })} className="outline-btn" target="_blank" rel="noreferrer">Source code</a>}
             {active.id === "bitchord" && !isForksPage && <Link href="/bitchord-forks" className="outline-btn" onClick={() => setDetail("")}><GitFork size={16} aria-hidden="true" />Browse {forkApps.length} forks</Link>}
             <button className="outline-btn" aria-pressed={saved.includes(active.id)} onClick={() => toggleSave(active.id)}><Bookmark size={16}/>{saved.includes(active.id) ? "Saved" : "Save app"}</button></div>
           <div className="checked">Added {formatDate(addedDate(active))}

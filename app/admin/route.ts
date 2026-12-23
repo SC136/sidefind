@@ -1,27 +1,12 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { authorize, noCache } from "../../lib/admin";
 import { get, head, list, put } from "@vercel/blob";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const statuses = ["Pending", "Shortlisted", "Declined", "Added"] as const;
-const noCache = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" };
 const escape = (text: string) => text.replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
-
-function authorize(request: Request) {
-  const hash = process.env.PLAYERCRATE_ADMIN_SHA256;
-  if (!hash || !/^[a-f0-9]{64}$/.test(hash)) return new Response("Admin access is unavailable.", { status: 503, headers: noCache });
-  const auth = request.headers.get("authorization");
-  if (auth?.startsWith("Basic ")) {
-    const login = Buffer.from(auth.slice(6), "base64").toString("utf8");
-    const actual = createHash("sha256").update(login).digest();
-    if (timingSafeEqual(actual, Buffer.from(hash, "hex"))) return null;
-  }
-  return new Response("Sign in to review suggestions.", {
-    status: 401, headers: { ...noCache, "WWW-Authenticate": 'Basic realm="Sidefind Admin", charset="UTF-8"' },
-  });
-}
 
 async function readJson(path: string) {
   const blob = await get(path, { access: "private", useCache: false });
@@ -29,9 +14,12 @@ async function readJson(path: string) {
 }
 
 export async function GET(request: Request) {
-  const denied = authorize(request);
+  const denied = authorize(request.headers);
   if (denied) return denied;
   const params = new URL(request.url).searchParams;
+  if (params.get("next") === "analytics") {
+    return new Response(null, { status: 303, headers: { ...noCache, Location: "/admin/analytics" } });
+  }
   const cursor = params.get("cursor") || undefined;
   const filter = params.get("status") || "";
   try {
@@ -72,7 +60,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const denied = authorize(request);
+  const denied = authorize(request.headers);
   if (denied) return denied;
   if (request.headers.get("origin") !== new URL(request.url).origin ||
       !request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) {
@@ -99,7 +87,8 @@ export async function POST(request: Request) {
 function html(content: string, status = 200) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sidefind Admin</title>
-    <link rel="stylesheet" href="/admin.css"></head><body><main><a class="brand" href="/">Sidefind</a>${content}</main></body></html>`, {
+    <link rel="stylesheet" href="/admin.css"></head><body><main><a class="brand" href="/">Sidefind</a>
+    <nav aria-label="Admin"><a href="/admin" aria-current="page">Suggestions</a><a href="/admin/analytics">Analytics</a></nav>${content}</main></body></html>`, {
     status,
     headers: {
       ...noCache,

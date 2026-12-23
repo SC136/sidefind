@@ -6,5 +6,6 @@
 /.wrangler/
 /dist/
 /outputs/
+/work/
 /debug.log
 /*.tsbuildinfo

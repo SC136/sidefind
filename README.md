@@ -58,6 +58,20 @@ Every listing must be open source under an accepted license (see `acceptedLicens
 Vercel is connected to this GitHub repository (with Vercel Web Analytics enabled via `@vercel/analytics`). Push production changes to GitHub before deploying.
 
 <details>
+<summary>Private analytics and local preview</summary>
+
+Run `npm run dev:analytics` and open [local analytics](http://127.0.0.1:3000/admin/analytics) or [sample data](http://127.0.0.1:3000/admin/analytics?sample=1). This development launcher binds to loopback only. Keep it off shared networks and tunnels. The preview uses ignored files under `work/analytics/`. Sample data is generated in memory. Start with `SIDEFIND_TEST=1` for isolated browser tests without Discord sync.
+
+To sample Discord locally, set `SIDEFIND_BOT_ENV` to the path of the existing bot's environment file before starting the preview. The collector reads `TOKEN` separately and posts only the code and cumulative count every ten minutes. Do not copy the token into Sidefind. Stop the launcher to stop polling.
+
+Outside the preview, the dashboard uses the existing admin password and private Blob store. Site tracking is opt-in at build time via `NEXT_PUBLIC_SIDEFIND_ANALYTICS=1`. The collector and server need a separate shared `SIDEFIND_SYNC_KEY` of at least 32 random characters. Run `node scripts/sync-discord.mjs --watch` on the bot host with `SIDEFIND_ORIGIN` set to the site's HTTPS origin and the bot credentials available there. The bot must be able to read invite usage. No bot or Discord changes are made by the collector.
+
+Daily records use India time. Browser estimates use random 16-bit buckets with a 30-day local lifetime. The activity endpoint aggregates counts, short normalized search terms and referral domains. It drops URL-like and email-like searches and honors browser privacy signals in the client. Search filtering is heuristic. Review the site's privacy notice, rate limits and storage budget before enabling collection publicly. Each event updates a private daily Blob with a 35-day expiry. Local files persist until removed. Historical Vercel traffic is separate.
+
+Run `node --experimental-strip-types --test scripts/analytics.test.mjs` to check counters and validation.
+</details>
+
+<details>
 <summary>Suggestion storage and moderation</summary>
 
 The suggestion form stores one record per normalized app URL in a private Vercel Blob store under `suggestions/`. Connect a private store to your Vercel project for `BLOB_READ_WRITE_TOKEN`. For local form testing, pull development credentials with `vercel env pull .env.local`.
