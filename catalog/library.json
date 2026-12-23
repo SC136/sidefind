@@ -170,7 +170,10 @@
     "license": {
       "name": "BSD-2-Clause",
       "url": "https://github.com/audacious-media-player/audacious/blob/master/COPYING"
-    }
+    },
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "fossify-music-player",
@@ -217,6 +220,7 @@
       "Subsonic"
     ],
     "price": "Free on Linux; sponsor builds for Windows and macOS",
+    "costNote": "Sponsor builds on Windows and macOS",
     "account": "No account for local playback. Private servers may require credentials.",
     "offline": "Plays local files offline.",
     "maintenance": "1.2.31 released in October 2026.",
@@ -261,7 +265,10 @@
       "name": "GPL-2.0-or-later",
       "url": "https://github.com/quodlibet/quodlibet/blob/main/COPYING"
     },
-    "website": "https://quodlibet.readthedocs.io"
+    "website": "https://quodlibet.readthedocs.io",
+    "features": [
+      "Song ratings"
+    ]
   },
   {
     "id": "gramophone",
@@ -347,7 +354,11 @@
       "name": "GPL-2.0-or-later",
       "url": "https://github.com/ravachol/kew/blob/main/LICENSE"
     },
-    "website": "https://kewplayer.com"
+    "website": "https://kewplayer.com",
+    "features": [
+      "Custom layouts",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "pixelplayeross",
@@ -417,7 +428,10 @@
       "name": "MIT",
       "url": "https://github.com/alexrel/macamp/blob/main/LICENSE"
     },
-    "website": "https://alexrel.com/macamp"
+    "website": "https://alexrel.com/macamp",
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "lokal",
@@ -513,7 +527,10 @@
       "name": "Apache-2.0",
       "url": "https://github.com/Nikita-sud/latentjam/blob/main/LICENSE"
     },
-    "website": "https://latentjam.com"
+    "website": "https://latentjam.com",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "vespertine",
@@ -541,7 +558,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/vespertineapp/Vespertine/blob/main/LICENSE"
     },
-    "website": "https://vespertineapp.com"
+    "website": "https://vespertineapp.com",
+    "features": [
+      "Song ratings"
+    ]
   },
   {
     "id": "ym-pro",
@@ -610,7 +630,10 @@
       "name": "MIT",
       "url": "https://github.com/vicrodh/chilpa/blob/main/LICENSE"
     },
-    "website": "https://chilpa.app/"
+    "website": "https://chilpa.app/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "arbital-star",
@@ -694,7 +717,10 @@
     "license": {
       "name": "MIT",
       "url": "https://github.com/iqhater/wave-player/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "gapless",
@@ -726,5 +752,76 @@
     "released": "2026-06-27",
     "website": "https://flathub.org/apps/com.github.neithern.g4music",
     "sourceUrl": "https://gitlab.gnome.org/neithern/g4music"
+  },
+  {
+    "id": "fooyin",
+    "name": "fooyin",
+    "summary": "Build your own desktop layout, rate tracks and turn library searches into automatic playlists.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "sources": [
+      "Local files",
+      "Internet radio"
+    ],
+    "price": "Free",
+    "account": "No account required for local playback.",
+    "offline": "Local files work offline. Radio requires a connection.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/fooyin/fooyin",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/fooyin.webp",
+    "screenshotSource": "https://fooyin.org/assets/images/obsidian.webp",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/fooyin/fooyin/blob/master/COPYING"
+    },
+    "website": "https://fooyin.org/",
+    "features": [
+      "Custom layouts",
+      "Song ratings",
+      "Playlist import & export"
+    ]
+  },
+  {
+    "id": "folkbox",
+    "name": "Folkbox",
+    "summary": "Play local files with Rockbox codecs, tune the equalizer and rate tracks from the playback screen.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account required.",
+    "offline": "Plays files stored on your device.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/greenjon/folkbox",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/folkbox.webp",
+    "screenshotSource": "https://github.com/greenjon/folkbox/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+    "license": {
+      "name": "GPL-2.0-or-later",
+      "url": "https://github.com/greenjon/folkbox/blob/main/LICENSE"
+    },
+    "website": "https://folkbox.greenjon.com/",
+    "forkOf": {
+      "name": "Rockbox",
+      "url": "https://www.rockbox.org/"
+    },
+    "features": [
+      "Song ratings",
+      "Playlist import & export"
+    ]
   }
 ]

@@ -41,6 +41,24 @@ test("Redis counter fields map to existing daily reports without counting page v
   assert.throws(() => decodeDay(["first", "{}"], blank()));
 });
 
+test("discovery separates repeat opens, distinct apps and explicit Show all clicks", () => {
+  const [first, second] = dates(now, 2);
+  const initial = blank();
+  delete initial.showAll; // Local data from before the new counter.
+  record(initial, { kind: "view", id: "vlc" });
+  const current = decodeDay(["view:vlc", "2", "view:fooyin", "1", "repo:vlc", "2", "showAll", "3"], blank());
+  const click = parseEvent({ kind: "showAll", id: "ignored" }, new Set());
+  assert.deepEqual(click, { kind: "showAll" });
+  record(current, click);
+  const result = report(new Map([[first, initial], [second, current]]), now, 2);
+  assert.equal(result.opens, 4);
+  assert.equal(result.appsOpened, 2);
+  assert.equal(result.repoClicks, 2);
+  assert.equal(result.showAll, 4);
+  assert.deepEqual(result.series.map(d => d.appsOpened), [1, 2]);
+  assert.deepEqual(result.series.map(d => d.showAll), [0, 4]);
+});
+
 test("windows end today and use Indian midnight", () => {
   assert.equal(dayKey(Date.parse("2026-01-07T18:29:59Z")), "2026-01-07");
   assert.equal(dayKey(Date.parse("2026-01-07T18:30:00Z")), "2026-01-08");

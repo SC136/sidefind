@@ -5,6 +5,7 @@ const root = new URL("../", import.meta.url);
 const files = ["library", "selfhosted", "streaming", "bitchord-forks"];
 const categories = new Set(["Streaming clients", "Personal library", "Self-hosted", "Multi-source", "Tried & Tested", "BitChord Forks"]);
 const platforms = new Set(["Android", "iOS", "Windows", "macOS", "Linux", "Web"]);
+const features = new Set(["Custom layouts", "Playlist import & export", "Skins", "Song ratings", "Spotify-style layout", "Written in Rust"]);
 const catalog = new Map();
 const acceptedLicenses = new Set([
   "AGPL-3.0", "Apache-2.0", "BSD-2-Clause", "BSD-4-Clause", "CC0-1.0",
@@ -39,6 +40,7 @@ for (const file of files) {
       checkText(app[field], `${file}: ${app.id}.${field}`);
     }
     assert.match(app.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    if (app.costNote !== undefined) checkText(app.costNote, app.id + ".costNote");
     assert(!catalog.has(app.id), `Duplicate id: ${app.id}`);
     catalog.set(app.id, app);
     for (const [field, allowed] of [["categories", categories], ["platforms", platforms], ["sources", null]]) {
@@ -50,6 +52,11 @@ for (const file of files) {
         checkText(value, label);
         if (allowed) assert(allowed.has(value), `${label}: ${value}`);
       }
+    }
+    if (app.features !== undefined) {
+      assert(Array.isArray(app.features) && app.features.length, app.id);
+      assert.equal(new Set(app.features).size, app.features.length, app.id);
+      for (const feature of app.features) assert(features.has(feature), `${app.id}: unknown feature ${feature}`);
     }
     checkUrl(app.url, `${app.id}.url`);
     checkText(app.license?.name, `${app.id}.license.name`);

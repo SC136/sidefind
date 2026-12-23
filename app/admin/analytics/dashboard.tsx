@@ -55,10 +55,11 @@ function Stat({ label, value, icon, values }: { label: string; value: string; ic
 }
 
 function download(report: Report, sample: boolean, traffic?: Traffic | null) {
-  const content = ["Activity date (IST),Discord clicks,Invite uses,Searches,No results,Traffic date (" +
+  const content = ["Activity date (IST),Discord clicks,Invite uses,Searches,No results,App opens,Distinct apps opened,Repo clicks,Show all clicks,Traffic date (" +
     (traffic === undefined ? "IST" : "UTC") + "),Page views,Daily visitors",
     ...report.series.map((d, index) => {
-      const activity = d.recorded ? [d.date, d.clicks, d.uses, d.searches, d.empty] : [d.date, "", "", "", ""];
+      const activity = d.recorded ? [d.date, d.clicks, d.uses, d.searches, d.empty, d.opens, d.appsOpened, d.repoClicks, d.showAll]
+        : [d.date, "", "", "", "", "", "", "", ""];
       const row = traffic?.series[index];
       const web = traffic === undefined ? [d.date, d.recorded ? d.pages : "", ""] : [row?.day, row?.pageviews, row?.visitors];
       return [...activity, ...web].join(",");
@@ -152,6 +153,12 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
           <Stat label="Searches" icon={<Search size={17}/>} value={num(data.searches)} values={series.map(d => d.searches)}/>
           <Stat label="No results" icon={<SearchX size={17}/>} value={num(data.empty)} values={series.map(d => d.empty)}/>
         </div>
+        <div className="stats" role="group" aria-label="App discovery">
+          <Stat label="App opens" icon={<ListMusic size={17}/>} value={num(data.opens)} values={series.map(d => d.opens)}/>
+          <Stat label="Distinct apps opened" icon={<GalleryHorizontalEnd size={17}/>} value={num(data.appsOpened)}/>
+          <Stat label="Repo clicks" icon={<MousePointer2 size={17}/>} value={num(data.repoClicks)} values={series.map(d => d.repoClicks)}/>
+          <Stat label="Show all clicks" icon={<PanelsTopLeft size={17}/>} value={num(data.showAll)} values={series.map(d => d.showAll)}/>
+        </div>
       </section>
       <section className="breakdowns" aria-label="Rankings">
         <article className="panel"><h2><Globe2/>Referrers</h2>
@@ -170,9 +177,10 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
         </article>
       </section>
       <details><summary>How these numbers are counted</summary>
+        <p>Distinct apps opened counts each app once across the selected period. The CSV counts each day separately. Show all clicks count explicit selections only. Restoring a saved preference adds no clicks. Earlier days have no Show all tracking.</p>
         <p>Interaction counts follow India time. Today is still in progress. Invite uses are increases in the dedicated counter since the last daily reading or the first available baseline. A dash means no reading. Conversion divides observed uses by Discord clicks on sampled days. It can exceed 100% if someone shares the link.</p>
         <p>{traffic ? "Analytics Hub reads Vercel Web Analytics in UTC. Visitors are counted over the selected period." :
-          "Local visitor estimates use random browser buckets that expire after 30 days."} App views count detail opens. Searches count after a one second pause, excluding Saved. Filters affect empty results, and sensitive looking terms are omitted from rankings.</p>
+          "Local visitor estimates use random browser buckets that expire after 30 days."} App views count detail opens. Searches count after a one second pause, excluding Saved. New searches count as empty only when the entire catalog has no match. Earlier counts can include filtered searches. Sensitive terms are omitted from rankings.</p>
       </details>
     </main>
   </div>;

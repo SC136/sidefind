@@ -3,14 +3,14 @@ import type { Event, Placement } from "./events";
 export type Counts = Record<string, number>;
 export type Sample = { uses: number; at: number };
 export type Day = {
-  pages: number; audience: string; sources: Counts; views: Counts; repos: Counts;
+  pages: number; audience: string; sources: Counts; views: Counts; repos: Counts; showAll: number;
   searches: number; empty: number; terms: Counts; misses: Counts; clicks: Record<Placement, number>;
   first?: Sample; last?: Sample; reset?: boolean;
 };
 
 export function blank(): Day {
   return {
-    pages: 0, audience: "", sources: {}, views: {}, repos: {}, searches: 0, empty: 0, terms: {}, misses: {},
+    pages: 0, audience: "", sources: {}, views: {}, repos: {}, showAll: 0, searches: 0, empty: 0, terms: {}, misses: {},
     clicks: { header: 0, banner: 0, empty: 0 },
   };
 }
@@ -47,6 +47,7 @@ export function record(day: Day, event: Event | Sample) {
       break;
     }
     case "discord": day.clicks[event.placement]++; break;
+    case "showAll": day.showAll = (day.showAll ?? 0) + 1; break;
     case "view": count(day.views, event.id); break;
     case "repo": count(day.repos, event.id); break;
     case "search":
@@ -70,6 +71,11 @@ function estimate(bits: Buffer, pages: number) {
   return used && used < 65536 ? Math.min(pages, Math.round(-65536 * Math.log1p(-used / 65536))) : null;
 }
 
+function discovery(day: Day) {
+  const sum = (counts: Counts) => Object.values(counts).reduce((a, b) => a + b, 0);
+  return { opens: sum(day.views), appsOpened: Object.keys(day.views).length, repoClicks: sum(day.repos), showAll: day.showAll ?? 0 };
+}
+
 export function report(rows: Map<string, Day>, now: number, length: number) {
   const [before, ...keys] = dates(now, length + 1);
   const totals = blank();
@@ -84,6 +90,7 @@ export function report(rows: Map<string, Day>, now: number, length: number) {
       for (const [key, n] of Object.entries(d[field])) count(totals[field], key, n);
     }
     totals.pages += d.pages;
+    totals.showAll += d.showAll ?? 0;
     totals.searches += d.searches;
     totals.empty += d.empty;
     mergeAudience(audience, d.audience);
@@ -102,12 +109,12 @@ export function report(rows: Map<string, Day>, now: number, length: number) {
     }
     previous = d.last;
     latest = d.last ?? latest;
-    return { date, recorded: !!stored, clicks, uses: delta, pages: d.pages, searches: d.searches, empty: d.empty };
+    return { date, recorded: !!stored, clicks, uses: delta, pages: d.pages, searches: d.searches, empty: d.empty, ...discovery(d) };
   });
   const clicks = series.reduce((n, d) => n + d.clicks, 0);
   const { pages, views, repos, searches, empty, terms, misses, sources } = totals;
   return { series, clicks, placements: totals.clicks, uses: covered ? uses : null, covered, gaps, latest,
     conversion: matchedClicks ? 100 * uses / matchedClicks : null,
-    pages, visitors: estimate(audience, pages), views, repos, searches, empty, terms, misses, sources };
+    pages, visitors: estimate(audience, pages), views, repos, searches, empty, terms, misses, sources, ...discovery(totals) };
 }
 export type Report = ReturnType<typeof report>;

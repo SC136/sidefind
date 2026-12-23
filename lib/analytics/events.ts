@@ -2,6 +2,7 @@ export const placements = ["header", "banner", "empty"] as const;
 export type Placement = typeof placements[number];
 
 export type Event =
+  | { kind: "showAll" }
   | { kind: "page"; source: string; bucket: number | null }
   | { kind: "discord"; placement: Placement }
   | { kind: "view" | "repo"; id: string }
@@ -31,6 +32,8 @@ export function parseEvent(raw: unknown, known: Set<string>): Event | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const { kind, source, bucket, placement, id, term, empty } = raw as Record<string, unknown>;
   switch (kind) {
+    case "showAll":
+      return { kind };
     case "page":
       if (typeof source !== "string" || !(bucket === null ||
         (typeof bucket === "number" && Number.isInteger(bucket) && bucket >= 0 && bucket < 65536))) return null;

@@ -184,7 +184,10 @@
     "license": {
       "name": "AGPL-3.0",
       "url": "https://github.com/nukeop/nuclear/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "spotify-player",
@@ -203,6 +206,7 @@
       "Spotify"
     ],
     "price": "Free",
+    "costNote": "Spotify Premium required",
     "account": "Requires a Spotify Premium account. Android uses Termux.",
     "offline": "The project documents streaming and remote playback. Offline playback is undocumented.",
     "maintenance": "0.25.2 released November 5, 2026.",
@@ -214,7 +218,10 @@
     "license": {
       "name": "MIT",
       "url": "https://github.com/aome510/spotify-player/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "tidal-hifi",
@@ -230,6 +237,7 @@
       "TIDAL"
     ],
     "price": "Free",
+    "costNote": "TIDAL subscription required",
     "account": "Requires a TIDAL account with a streaming subscription.",
     "offline": "Uses TIDAL’s web player. Offline playback is undocumented.",
     "maintenance": "9.0.1 released November 2, 2026.",
@@ -414,6 +422,7 @@
       "YouTube Music"
     ],
     "price": "Free app",
+    "costNote": "Premium for Spotify playback",
     "account": "Spotify requires Premium. YouTube Music can play without signing in. Google sign-in brings in your library.",
     "offline": "Download songs, albums, and playlists from either source for offline playback.",
     "maintenance": "v2.12.1 released in December 2026.",
@@ -501,6 +510,7 @@
       "Local files"
     ],
     "price": "Free",
+    "costNote": "Spotify Premium for playback",
     "account": "Requires Spotify Premium and your own Spotify Developer Client ID.",
     "offline": "Plays local files referenced in Spotify playlists.",
     "maintenance": "v0.18.0 released December 7, 2026.",
@@ -513,7 +523,11 @@
       "name": "MIT",
       "url": "https://github.com/crmne/spotifast/blob/main/LICENSE"
     },
-    "website": "https://spotifast.rocks/"
+    "website": "https://spotifast.rocks/",
+    "features": [
+      "Skins",
+      "Written in Rust"
+    ]
   },
   {
     "id": "archivetune",
@@ -649,7 +663,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/grapedjuice/ytm-rs/blob/main/LICENSE"
     },
-    "website": "https://grapedjuice.github.io/ytm-rs/"
+    "website": "https://grapedjuice.github.io/ytm-rs/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "levyra",
@@ -684,7 +701,13 @@
       "name": "GPL-3.0",
       "url": "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/LICENSE"
     },
-    "website": "https://levyra.dpdns.org"
+    "website": "https://levyra.dpdns.org",
+    "features": [
+      "Skins",
+      "Custom layouts",
+      "Playlist import & export",
+      "Spotify-style layout"
+    ]
   },
   {
     "id": "sonora",
@@ -726,7 +749,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/sonorahq/sonora/blob/main/COPYING"
     },
-    "website": "https://sonorahq.org/"
+    "website": "https://sonorahq.org/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "harmony-music",
@@ -817,7 +843,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/SimoHypers/limusic/blob/master/LICENSE"
     },
-    "website": "https://limusic.app"
+    "website": "https://limusic.app",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "limusic-android",
@@ -1056,7 +1085,11 @@
       "name": "MIT",
       "url": "https://github.com/mixooo/Soranix/blob/main/LICENSE"
     },
-    "website": "https://soranix.pages.dev/"
+    "website": "https://soranix.pages.dev/",
+    "features": [
+      "Skins",
+      "Song ratings"
+    ]
   },
   {
     "id": "melo",
@@ -1256,7 +1289,10 @@
       "name": "BSD-4-Clause",
       "url": "https://github.com/shadesofdeath/ShadeTube/blob/main/LICENSE"
     },
-    "website": "https://shadesofdeath.github.io/ShadeTube/"
+    "website": "https://shadesofdeath.github.io/ShadeTube/",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "umihi-music",
@@ -1443,6 +1479,7 @@
       "Spotify"
     ],
     "price": "Free",
+    "costNote": "Spotify Premium required",
     "account": "Requires Spotify Premium and your own Spotify Developer Client ID.",
     "offline": "Streams online via Spotify.",
     "maintenance": "v0.7.3 released December 3, 2026.",
@@ -1454,7 +1491,10 @@
     "license": {
       "name": "MIT",
       "url": "https://github.com/infomiho/cadence/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "simpmusic-wearos",
@@ -1543,7 +1583,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Harish-Srinivas-07/hivefy/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Spotify-style layout"
+    ]
   },
   {
     "id": "smusic",
@@ -1632,7 +1675,10 @@
       "name": "MIT",
       "url": "https://github.com/notliad/mutui/blob/main/LICENSE"
     },
-    "website": "https://notliad.github.io/mutui/"
+    "website": "https://notliad.github.io/mutui/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "meiro",
@@ -1689,6 +1735,7 @@
       "Podcasts"
     ],
     "price": "Free",
+    "costNote": "Premium for Deezer playback",
     "account": "No account for local files; requires Deezer Premium for Deezer or login for your Subsonic server.",
     "offline": "Plays local files offline; streams from Deezer and Navidrome or Subsonic servers.",
     "maintenance": "v0.53.0 released December 16, 2026.",
@@ -1700,7 +1747,10 @@
     "license": {
       "name": "MIT",
       "url": "https://github.com/domknez/dust/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "vivi-music",
@@ -1745,6 +1795,7 @@
       "TIDAL"
     ],
     "price": "Free app",
+    "costNote": "TIDAL subscription required",
     "account": "Requires an active paid TIDAL subscription.",
     "offline": "Streaming only. SONE does not download songs for offline listening.",
     "maintenance": "v0.24.0 released December 21, 2026.",
@@ -1786,7 +1837,10 @@
       "name": "MIT",
       "url": "https://github.com/candygoogy/featherplay/blob/main/LICENSE"
     },
-    "website": "https://featherplay.candygoogy.dev/"
+    "website": "https://featherplay.candygoogy.dev/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "zenith-player",
@@ -1816,7 +1870,10 @@
       "name": "AGPL-3.0",
       "url": "https://github.com/tonieninja/zenith-player/blob/main/LICENSE"
     },
-    "website": "https://zenithplayer.me/"
+    "website": "https://zenithplayer.me/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "viwaves",
@@ -1974,6 +2031,161 @@
     "forkOf": {
       "name": "ViMusic",
       "url": "https://github.com/vfsfitvnm/ViMusic"
+    },
+    "features": [
+      "Custom layouts"
+    ]
+  },
+  {
+    "id": "cloudberry",
+    "name": "Cloudberry",
+    "summary": "Browse YouTube Music in a classic desktop player with playlist tabs, skins and a live spectrum analyzer.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Optional sign-in for your library.",
+    "offline": "Streaming requires a connection.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/nishiki001/cloudberry",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/cloudberry.webp",
+    "screenshotSource": "https://github.com/nishiki001/cloudberry/blob/main/docs/images/f8-classic-light.png",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://github.com/nishiki001/cloudberry/blob/main/LICENSE"
+    },
+    "features": [
+      "Skins",
+      "Written in Rust"
+    ]
+  },
+  {
+    "id": "mixify",
+    "name": "Mixify",
+    "summary": "Listen in sync with friends, chat during a session or start a Nearby Jam on Android.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Account requirements vary by feature.",
+    "offline": "Android supports offline playback. The separate web companion requires an extension for some playback features.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/MixifyTeam/Mixify",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/mixify.webp",
+    "screenshotSource": "https://github.com/MixifyTeam/Mixify/blob/main/assets/screenshots/player1.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/MixifyTeam/Mixify/blob/main/LICENSE"
+    },
+    "website": "https://mixify.co.in/"
+  },
+  {
+    "id": "jusplayer",
+    "name": "JusPlayer",
+    "summary": "Combine YouTube Music, your phone’s local tracks and a Subsonic server in one Android player.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "Subsonic"
+    ],
+    "price": "Free",
+    "account": "Use your YouTube Music account for your library or server credentials for Subsonic.",
+    "offline": "Plays local files and downloaded songs.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/shubh72010/Greeny-Goblins",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/jusplayer.webp",
+    "screenshotSource": "https://github.com/shubh72010/Greeny-Goblins/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/shubh72010/Greeny-Goblins/blob/main/LICENSE"
+    },
+    "forkOf": {
+      "name": "ArchiveTune",
+      "url": "https://github.com/rukamori/ArchiveTune"
     }
+  },
+  {
+    "id": "spotifry",
+    "name": "Spotifry",
+    "summary": "Stream YouTube Music, import public Spotify playlists and crossfade tracks to the beat on Android.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Local files",
+      "JioSaavn",
+      "Monochrome"
+    ],
+    "price": "Free",
+    "account": "No account needed for public playback. iOS is in beta. Desktop builds use a separate repository.",
+    "offline": "Save songs and replay cached tracks on Android.",
+    "maintenance": "Published releases on GitHub.",
+    "url": "https://github.com/Spotifry/spotifry",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "image": "/media/spotifry.webp",
+    "screenshotSource": "https://github.com/Spotifry/spotifry/blob/main/.github/assets/screens/nowplaying.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Spotifry/spotifry/blob/main/LICENSE"
+    },
+    "website": "https://spotifry.alnyz.space/",
+    "sourcePlatforms": {
+      "Local files": [
+        "Android"
+      ],
+      "JioSaavn": [
+        "Android",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "Monochrome": [
+        "Android",
+        "Linux",
+        "Windows",
+        "macOS"
+      ]
+    },
+    "sourceUrl": "https://github.com/Spotifry/spotifry-desktop"
   }
 ]

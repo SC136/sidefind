@@ -6,7 +6,7 @@
 
 **Find an open-source music player for the way you listen.**
 
-[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (114 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
+[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (120 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
 
 </div>
 
@@ -20,17 +20,19 @@
 | BitChord forks | [Auris](https://sidefind-music.vercel.app/bitchord-forks?app=auris) or [ReChord](https://sidefind-music.vercel.app/bitchord-forks?app=rechord) |
 
 - **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
-- **Sort by what matters.** Order listings by **GitHub stars** (default), **Last release**, **Newly added**, or **Name (A–Z / Z–A)**. Cards surface each app's latest release date and tag.
+- **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts and Rust. Matches must have every selected feature. Tags reflect documented capabilities and can vary by platform. Untagged apps may support them too.
+- **Browse at your own pace.** Start with 18 matches and load 18 more at a time. Choose **Show all** to see every match or **Show 18** to return to batches. This browser remembers your preferred view and sort order.
+- **Discover** mixes streaming, personal library and self-hosted players. It cycles through the most starred, newest additions and most recent releases in each group, skipping apps already shown. Exact app names come first when searching. You can also sort by **GitHub stars**, **Last release**, **Newly added**, or **Name (A–Z / Z–A)**.
 - **Go straight to the code.** Select the GitHub star count or **Source** on a card to open the repository in a new tab.
 - **Check the details.** Each listing covers platforms, sources, offline support, price, open-source license, addition date, and **Fork of …** lineage links where applicable.
 - **Save your picks.** Bookmarks stay in your browser. The **Tried & Tested** badge marks apps SC has personally tried and recommends.
 
 ## Full catalog
 
-Browse all **114 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
+Browse all **120 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
 
-- **Streaming clients:** 62 apps (`catalog/streaming.json`)
-- **Personal library:** 23 apps (`catalog/library.json`)
+- **Streaming clients:** 66 apps (`catalog/streaming.json`)
+- **Personal library:** 25 apps (`catalog/library.json`)
 - **Self-hosted:** 18 apps (`catalog/selfhosted.json`)
 - **BitChord Forks:** 11 apps (`catalog/bitchord-forks.json`)
 
@@ -70,7 +72,7 @@ Enable interaction counts at build time with `NEXT_PUBLIC_SIDEFIND_ANALYTICS=1`.
 
 The collector and server need a separate shared `SIDEFIND_SYNC_KEY` of at least 32 random characters. Run `node scripts/sync-discord.mjs --watch` on the bot host with `SIDEFIND_ORIGIN` set to the site's HTTPS origin and `SIDEFIND_BOT_ENV` pointing at the existing bot environment file. Keep `lib/discord.json` alongside the scripts directory. The collector reads the invite count every ten minutes. No member list or bot credentials go to the website.
 
-Run `node --experimental-strip-types --test scripts/analytics.test.mjs` to check counters and validation.
+Run `node --experimental-strip-types --test scripts/*.test.mjs` to check counters, search and discovery. The dashboard counts distinct apps opened across the selected range. The CSV reports daily counts. Show all clicks exclude automatic restores.
 </details>
 
 <details>

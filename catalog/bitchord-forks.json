@@ -145,7 +145,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/dabestakoh/ReChord/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "laya",

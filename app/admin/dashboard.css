@@ -107,6 +107,7 @@
 .traffic h2 { margin-bottom: 15px; font-size: 26px }
 .traffic-source { margin: -5px 0 15px; color: var(--small); font-size: 14px }
 .stats { display:grid; grid-template-columns: repeat(4,1fr); padding: 22px 0 }
+.stats + .stats { margin-top: 12px }
 .stat { position:relative; padding: 0 26px }
 .stat + .stat { border-left: 1px solid var(--border) }
 .stat > span { font-size: 14px; color:var(--small); font-weight:550; gap:7px }

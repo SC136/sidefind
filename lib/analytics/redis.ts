@@ -36,6 +36,8 @@ if kind == 'snapshot' then
     redis.call('HSET', key, 'first', value)
   end
   redis.call('HSET', key, 'last', value)
+elseif kind == 'showAll' then
+  redis.call('HINCRBY', key, 'showAll', 1)
 elseif kind == 'search' then
   redis.call('HINCRBY', key, 'searches', 1)
   if extra == '1' then redis.call('HINCRBY', key, 'empty', 1) end
@@ -53,6 +55,7 @@ export async function writeCounter(key: string, event: Event | Sample) {
   let args: [string, string, number];
   if ("uses" in event) args = ["snapshot", JSON.stringify(event), 0];
   else if (event.kind === "page") throw Error("Traffic is supplied by Analytics Hub");
+  else if (event.kind === "showAll") args = ["showAll", "", 0];
   else if (event.kind === "search") args = ["search", event.term, Number(event.empty)];
   else args = [event.kind, event.kind === "discord" ? event.placement : event.id, 0];
   await pipeline([["EVAL", update, 1, key, ...args, lifetime]]);
@@ -71,7 +74,7 @@ export function decodeDay(fields: unknown, day: Day) {
       day[kind] = sample;
     } else if (Number.isSafeInteger(n) && n >= 0) {
       if (kind === "reset") day.reset = !!n;
-      if (kind === "searches" || kind === "empty") day[kind] = n;
+      if (kind === "searches" || kind === "empty" || kind === "showAll") day[kind] = n;
       if (kind === "discord" && (name === "header" || name === "banner" || name === "empty")) day.clicks[name] = n;
       if (kind === "view") day.views[name] = n;
       if (kind === "repo") day.repos[name] = n;

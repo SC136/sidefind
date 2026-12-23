@@ -18,6 +18,7 @@ export function exampleDays(now: number, ids: string[]) {
     day.clicks = { header, banner, empty: clicks - header - banner };
     record(day, { uses, at: now - (30 - i) * 86400000 });
     const pages = Math.round(volume * (33 + random() * 30));
+    day.showAll = Math.round(pages * .045);
     let bucket = 0;
     for (let j = 0; j < pages; j++) {
       const r = random();

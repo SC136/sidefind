@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { DiscordMark } from "./discord-mark";
@@ -8,10 +8,12 @@ import Credits from "./credits";
 import { enabled, privacySignal, track, trackPage } from "./track";
 import { type Placement } from "../lib/analytics/events";
 import { invite } from "../lib/discord.json";
+import { addedDate, byAdded, byName, byStars, discover } from "../lib/discover";
+import { compatible, matchQuery, normalize } from "../lib/search";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
-  ExternalLink, Headphones, Info, Layers, MonitorSmartphone, Plus, Radio, Search, Server, Star, Tag, X,
+  ExternalLink, Headphones, Layers, MonitorSmartphone, Plus, Radio, Search, Server, SlidersHorizontal, Star, Tag, X,
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
@@ -24,31 +26,13 @@ const categories = [
   { name: "Multi-source", icon: Layers },
 ];
 const directoryCategories = [...categories, { name: triedAndTested, icon: Check }];
-const showcase = [
-  { id: "mornye", caption: "Local files", style: "local", icon: HardDrive },
-  { id: "metrolist", caption: "YouTube Music", style: "stream", icon: Radio },
-  { id: "feishin", caption: "Self-hosted", style: "server", icon: Server },
-];
-const showcaseIntervalMs = 5000;
-function subscribeReducedMotion(callback: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-const getReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const getServerReducedMotion = () => true;
-function subscribeVisibility(callback: () => void) {
-  document.addEventListener("visibilitychange", callback);
-  return () => document.removeEventListener("visibilitychange", callback);
-}
-const getPageHidden = () => document.hidden;
-const getServerPageHidden = () => false;
+const pageSize = 18;
+const sortOptions = ["GitHub stars", "Last release", "Newly added", "Name A–Z", "Name Z–A"];
+const preferenceKey = "sidefind:directory";
+
 const colors = ["mint", "lilac", "amber", "blue", "coral", "sage"];
 const featuredColors: Record<string, string> = { mornye: "peach", metrolist: "lilac", feishin: "sage" };
 const allPlatforms = ["Android", "iOS", "Windows", "macOS", "Linux", "Web"];
-const normalize = (value: string) => value.trim().toLocaleLowerCase();
-const byName = (a: Listing, b: Listing) => a.name.localeCompare(b.name, "en");
-const addedDate = (app: Listing) => app.added ?? app.checked;
 const githubUrl = (app: Listing) =>
   app.github ? `https://github.com/${app.github.repo}` : new URL(app.url).hostname === "github.com" ? app.url : undefined;
 const releaseDate = (app: Listing) =>
@@ -147,7 +131,7 @@ function ActivityNotice() {
   }
   return <details className="activity-notice" onToggle={describe}>
     <summary>Analytics preferences</summary>
-    <p>Sidefind counts app opens, repository clicks, Discord clicks and searches to improve the directory.
+    <p>Sidefind counts app opens, repository clicks, Discord clicks, Show all clicks and searches to improve the directory.
       Short search terms can appear in private rankings for up to 35 days. Avoid entering personal details.
       Discord supplies a total invite count. Vercel measures site traffic separately.</p>
     <div>Interaction tracking · {status}
@@ -205,30 +189,22 @@ function SelectFilter({ label, ariaLabel = label, value, set, options, icon }: {
 
 export default function Directory({ apps, mode = "directory" }: { apps: Listing[]; mode?: "directory" | "bitchord-forks" }) {
   const isForksPage = mode === "bitchord-forks";
-  const pageSize = isForksPage ? 24 : 9;
   const defaultCategory = isForksPage ? "All forks" : "All apps";
   const [category, setCategory] = useState(defaultCategory);
   const [platform, setPlatform] = useState("");
   const [source, setSource] = useState("");
+  const [features, setFeatures] = useState<string[]>([]);
+  const [showFeatures, setShowFeatures] = useState(false);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [limit, setLimit] = useState(pageSize);
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
   const [detail, setDetail] = useState("");
   const [suggest, setSuggest] = useState(false);
-  const [showcaseId, setShowcaseId] = useState(showcase[0].id);
-  const [showcaseHovered, setShowcaseHovered] = useState(false);
-  const [showcaseFocused, setShowcaseFocused] = useState(false);
-  const lastSlide = useRef(showcase[0].id);
-  const remainingMs = useRef(showcaseIntervalMs);
   const section = useRef<HTMLElement>(null);
   const directorySearch = useRef<HTMLInputElement>(null);
-  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getServerReducedMotion);
-  const pageHidden = useSyncExternalStore(subscribeVisibility, getPageHidden, getServerPageHidden);
-  const showcaseCount = showcase.filter(pick => apps.some(entry => entry.id === pick.id)).length;
-  const canAutoPlay = !isForksPage && !reducedMotion && showcaseCount > 1;
-  const showcaseActive = canAutoPlay && !showcaseHovered && !showcaseFocused && !pageHidden && !detail && !suggest;
 
   const forkApps = apps.filter(a => a.categories.includes(bitchordForksCategory));
   const mainApps = apps.filter(a => !a.categories.includes(bitchordForksCategory));
@@ -245,6 +221,13 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         if (Array.isArray(value)) setSaved(value.filter(id => typeof id === "string" && apps.some(a => a.id === id)));
       } catch { /* Browser storage can be unavailable. */ }
     }
+    function readPreferences() {
+      try {
+        const value = JSON.parse(localStorage.getItem(preferenceKey) || "{}");
+        setSort(sortOptions.includes(value?.sort) ? value.sort : "");
+        setShowAll(value?.showAll === true);
+      } catch { /* Keep the default view when storage is unavailable. */ }
+    }
     function readLink() { setDetail(new URL(location.href).searchParams.get("app") || ""); }
     function shortcuts(event: KeyboardEvent) {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !document.querySelector("dialog[open]") &&
@@ -252,38 +235,29 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         event.preventDefault(); directorySearch.current?.focus();
       }
     }
-    readSaved(); readLink();
-    window.addEventListener("storage", readSaved);
+    readSaved(); readLink(); readPreferences();
+    function syncStorage(event: StorageEvent) {
+      if (!event.key || event.key === preferenceKey) readPreferences();
+      if (!event.key || event.key === "sleeve-index:saved") readSaved();
+    }
+    window.addEventListener("storage", syncStorage);
     window.addEventListener("popstate", readLink);
     window.addEventListener("keydown", shortcuts);
     return () => {
-      window.removeEventListener("storage", readSaved);
+      window.removeEventListener("storage", syncStorage);
       window.removeEventListener("popstate", readLink);
       window.removeEventListener("keydown", shortcuts);
     };
   }, [apps]);
 
-  useEffect(() => {
-    if (lastSlide.current !== showcaseId) {
-      lastSlide.current = showcaseId;
-      remainingMs.current = showcaseIntervalMs;
-    }
-    if (!showcaseActive) return;
-    const items = showcase.filter(pick => apps.some(entry => entry.id === pick.id));
-    if (items.length < 2) return;
-    const startedAt = performance.now();
-    const timer = window.setTimeout(() => {
-      remainingMs.current = showcaseIntervalMs;
-      setShowcaseId(current => {
-        const index = items.findIndex(item => item.id === current);
-        return items[(index + 1) % items.length].id;
-      });
-    }, Math.max(0, remainingMs.current));
-    return () => {
-      window.clearTimeout(timer);
-      remainingMs.current = Math.max(0, remainingMs.current - (performance.now() - startedAt));
-    };
-  }, [showcaseActive, showcaseId, apps]);
+  function updatePreferences(nextSort: string, all: boolean) {
+    if (all && !showAll) track({ kind: "showAll" });
+    setSort(nextSort);
+    setShowAll(all);
+    setLimit(pageSize);
+    try { localStorage.setItem(preferenceKey, JSON.stringify({ sort: nextSort, showAll: all })); }
+    catch { /* Keep preferences for this visit. */ }
+  }
 
   function showApp(id: string) {
     const url = new URL(location.href);
@@ -307,34 +281,43 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     setSaved(next);
     try { localStorage.setItem("sleeve-index:saved", JSON.stringify(next)); } catch { /* Keep session bookmarks usable. */ }
   }
-  function clearFilters() {
-    setCategory(defaultCategory); setPlatform(""); setSource(""); setQuery(""); setLimit(pageSize);
+  function clearFilters(keepQuery = false) {
+    setCategory(defaultCategory); setPlatform(""); setSource(""); setFeatures([]); setLimit(pageSize);
+    if (!keepQuery) setQuery("");
   }
   function jump() { section.current?.scrollIntoView({ block: "start" }); }
   function updateSearch(value: string) {
     setQuery(value);
     setLimit(pageSize);
   }
-  function navigate(onlySaved: boolean, nextCategory = defaultCategory) {
-    clearFilters(); setCategory(nextCategory); setSavedOnly(onlySaved); jump();
+  function navigate(onlySaved: boolean) {
+    clearFilters(); setShowFeatures(false); setSavedOnly(onlySaved); jump();
   }
   const pool = savedOnly ? apps : baseApps;
   const sources = [...new Set(pool.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
-  const byStars = (a: Listing, b: Listing) => (b.github?.stars ?? -1) - (a.github?.stars ?? -1) || byName(a, b);
-  const ordered = [...pool].sort(byStars);
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
-  const matchesFilters = (a: Listing) => (!platform || a.platforms.includes(platform)) &&
-    (!source || a.sources.includes(source)) &&
-    (!platform || !source || (a.sourcePlatforms?.[source] ?? a.platforms).includes(platform)) &&
-    terms.every(term => normalize([a.name, a.summary, a.forkOf?.name ?? "", ...a.categories, ...a.sources, ...a.platforms].join(" ")).includes(term));
-  const filtered = ordered.filter(a => (!savedOnly || saved.includes(a.id)) &&
-    (category === defaultCategory || a.categories.includes(category)) && matchesFilters(a));
-  const matchingForksCount = !isForksPage && !savedOnly && terms.length > 0 ? forkApps.filter(matchesFilters).length : 0;
+  const featureOptions = [...new Set(pool.flatMap(app => app.features ?? []))].sort();
+  const matchesText = matchQuery(query);
+  const matches = pool.filter(app => (!savedOnly || saved.includes(app.id)) &&
+    (category === defaultCategory || app.categories.includes(category)) &&
+    compatible(app, platform, source, features) && matchesText(app));
+  const filtered = sort ? matches : discover(matches);
+  const term = normalize(query);
+  const searching = !!term;
+  if (!sort && searching) {
+    filtered.sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term));
+  }
+  const hiddenMatches = searching && !filtered.length
+    ? pool.filter(app => (!savedOnly || saved.includes(app.id)) && matchesText(app)) : [];
+  const otherMatches = searching && !savedOnly && !filtered.length && !hiddenMatches.length
+    ? (isForksPage ? mainApps : forkApps).filter(matchesText) : [];
+  const otherPath = isForksPage ? "/" : "/bitchord-forks";
+  const otherLabel = isForksPage ? "the main directory" : "BitChord Forks";
+  if (sort === "GitHub stars") filtered.sort(byStars);
   if (sort === "Last release") filtered.sort((a, b) => (releaseDate(b) ?? "").localeCompare(releaseDate(a) ?? "") || byStars(a, b));
-  if (sort === "Newly added") filtered.sort((a, b) => addedDate(b).localeCompare(addedDate(a)) || byStars(a, b));
+  if (sort === "Newly added") filtered.sort(byAdded);
   if (sort === "Name A–Z") filtered.sort(byName);
   if (sort === "Name Z–A") filtered.sort((a, b) => byName(b, a));
-  const hasFilters = category !== defaultCategory || !!platform || !!source || !!query;
+  const hasFilters = category !== defaultCategory || !!platform || !!source || !!query || features.length > 0;
   const active = apps.find(app => app.id === detail);
   const seenPage = useRef(false);
   const seenDetail = useRef<string | undefined>(undefined);
@@ -346,10 +329,10 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     if (active && active.id !== seenDetail.current) track({ kind: "view", id: active.id });
     seenDetail.current = active?.id;
   }, [active]);
-  const emptySearch = !filtered.length && !matchingForksCount;
+  // Count catalog gaps independently of active filters and the current directory.
+  const emptySearch = !filtered.length && !apps.some(matchesText);
   const lastSearch = useRef("");
   useEffect(() => {
-    const term = normalize(query);
     if (savedOnly || term.length < 2) { lastSearch.current = ""; return; }
     if (lastSearch.current === term) return;
     const timer = window.setTimeout(() => {
@@ -357,12 +340,12 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
       track({ kind: "search", term, empty: emptySearch });
     }, 1000);
     return () => window.clearTimeout(timer);
-  }, [query, savedOnly, emptySearch]);
+  }, [term, savedOnly, emptySearch]);
   const projectIsGitHub = active && new URL(active.url).hostname === "github.com";
   const website = active?.website ?? (active && !projectIsGitHub ? active.url : undefined);
   const repoUrl = active && githubUrl(active);
-  const selection = showcase.find(pick => pick.id === showcaseId) ?? showcase[0];
-  const featured = apps.find(app => app.id === selection.id);
+  const visible = showAll ? filtered : filtered.slice(0, limit);
+  const countLabel = savedOnly ? "saved app" : hasFilters ? "matching app" : isForksPage ? "open-source fork" : "open-source music app";
   const colorFor = (a: Listing) => featuredColors[a.id] ?? colors[apps.indexOf(a) % colors.length];
 
   return <>
@@ -393,80 +376,31 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         </div>
       </nav>
     </div></header>
-    <main>
-      {isForksPage ? <section className="hero wrap" aria-labelledby="hero-title">
+    <main className="directory wrap" id="directory" ref={section} aria-labelledby="directory-title">
+      <div className="hero">
         <div className="hero-copy">
-          <div className="eyebrow"><GitFork size={19} />{forkApps.length} open-source BitChord forks</div>
-          <h1 id="hero-title">BitChord<br/><em>forks.</em></h1>
-          <p>Community builds, desktop ports, and experimental spins grown from BitChord&apos;s open-source codebase.</p>
-          <div className="hero-shortcuts" aria-label="Fork navigation">
-            <Link href="/"><ArrowLeft size={15} />All apps directory</Link>
-            {activeCategories.slice(1).map(({ name, icon: Icon }) =>
-              <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
+          <div className="eyebrow" aria-live="polite" aria-atomic="true">
+            {savedOnly ? <Bookmark size={17}/> : isForksPage ? <GitFork size={17}/> : <AudioLines size={17}/>}
+            {filtered.length} {countLabel}{filtered.length === 1 ? "" : "s"}
           </div>
-        </div>
-        {upstreamBitChord && <div className="hero-showcase" aria-label="Upstream BitChord project">
-          <div className="showcase-screen showcase-stream">
-            <div className="showcase-copy">
-              <span><GitFork size={16} />Upstream original</span>
-              <h2>{upstreamBitChord.name}</h2>
-              <div className="showcase-actions">
-                <a href={`?app=${upstreamBitChord.id}`} onClick={e => openListing(e, upstreamBitChord.id)}><Info size={16} />App details</a>
-                <a href={upstreamBitChord.url} target="_blank" rel="noreferrer"><ExternalLink size={15} />GitHub</a>
-              </div>
-            </div>
-            {upstreamBitChord.image && <img src={upstreamBitChord.image} alt={`${upstreamBitChord.name} app screenshot`} fetchPriority="high" />}
-          </div>
-        </div>}
-      </section> : <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <div className="eyebrow"><AudioLines size={19} />{baseApps.length} open-source music apps</div>
-          <h1 id="hero-title">Play it<br/><em>your way.</em></h1>
-          <p>Find a player for your streaming service, your own files, or the music server you run.</p>
-          <div className="hero-shortcuts" aria-label="Browse by listening setup">
-            {categories.slice(1).map(({ name, icon: Icon }) =>
-              <button key={name} onClick={() => navigate(false, name)}><Icon size={15} />{name}</button>)}
-            <Link href="/bitchord-forks"><GitFork size={15} />BitChord Forks</Link>
-          </div>
-        </div>
-        {featured && <div className="hero-showcase" aria-label="Featured players"
-          data-autoplay={canAutoPlay ? "true" : "false"}
-          data-paused={showcaseActive ? "false" : "true"}
-          onMouseEnter={() => setShowcaseHovered(true)}
-          onMouseLeave={() => setShowcaseHovered(false)}
-          onFocus={() => setShowcaseFocused(true)}
-          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setShowcaseFocused(false); }}>
-          <div className={`showcase-screen showcase-${selection.style}`}>
-            <div className="showcase-copy" key={`copy-${featured.id}`}>
-              <span><selection.icon size={16} />{selection.caption}</span>
-              <h2>{featured.name}</h2>
-              <a href={`?app=${featured.id}`} onClick={e => openListing(e, featured.id)}><Info size={16} />App details</a>
-            </div>
-            {featured.image && <img key={featured.id} src={featured.image}
-              alt={`${featured.name} app screenshot`} fetchPriority={featured.id === showcase[0].id ? "high" : "auto"} />}
-          </div>
-          <div className="showcase-switch" role="group" aria-label="Choose a featured app">
-            {showcase.map(({ id, icon: Icon }) => {
-              const app = apps.find(entry => entry.id === id);
-              return app && <button key={id} aria-pressed={id === showcaseId} onClick={() => setShowcaseId(id)}>
-                <Icon size={17} />{app.name}
-              </button>;
-            })}
-          </div>
-        </div>}
-      </section>}
-      <section className="directory wrap" id="directory" ref={section} aria-labelledby="directory-title">
-        <div className="section-title"><h2 id="directory-title">{savedOnly ? "Saved apps" : isForksPage ? "Explore BitChord forks" : "Explore the directory"}</h2>
-          <span className="total" aria-live="polite">{filtered.length} {filtered.length === 1 ? "app" : "apps"}</span>
+          <h1 id="directory-title">{savedOnly ? <>Saved <em>apps.</em></> :
+            isForksPage ? <>BitChord <em>forks.</em></> : <>Play it <em>your way.</em></>}</h1>
+          {isForksPage && !savedOnly && upstreamBitChord && <div className="upstream">
+            <a href="?app=bitchord" onClick={e => openListing(e, upstreamBitChord.id)}>Original BitChord</a>
+            <a href={upstreamBitChord.url} target="_blank" rel="noreferrer">GitHub <ExternalLink size={13}/></a>
+          </div>}
         </div>
         <form className="searchbox" role="search" aria-label="Search apps" onSubmit={event => event.preventDefault()}>
           <Search size={20} aria-hidden="true" />
-          <input ref={directorySearch} aria-label="Search apps" placeholder={isForksPage ? "Search BitChord forks, services, or platforms…" : "Search apps, services, or platforms…"} value={query}
-            onChange={event => updateSearch(event.target.value)} />
+          <input ref={directorySearch} aria-label="Search apps"
+            placeholder={savedOnly ? "Search saved apps" : isForksPage ? "Search BitChord forks" : "Search apps or services"}
+            value={query} onChange={event => updateSearch(event.target.value)} />
           {query ? <button type="button" aria-label="Clear search" onClick={() => { updateSearch(""); directorySearch.current?.focus(); }}>
             <X size={16} aria-hidden="true" />
           </button> : <kbd aria-hidden="true">/</kbd>}
         </form>
+      </div>
+      <section aria-label="Directory results">
         <div className="category-bar" aria-label="Categories">
           {isForksPage && <Link href="/#directory" className="category-link">
             <ArrowLeft size={16} aria-hidden="true" />All apps<span>{mainApps.length}</span>
@@ -480,11 +414,35 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         <div className="filter-row"><div className="filters">
           <SelectFilter label="All platforms" value={platform} set={v => { setPlatform(v); setLimit(pageSize); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
           <SelectFilter label="All sources" value={source} set={v => { setSource(v); setLimit(pageSize); }} options={sources} icon={<Layers size={16} />} />
-          {hasFilters && <button className="reset" onClick={clearFilters}>Clear filters</button>}
-        </div><div className="sort"><span>Sort by</span><SelectFilter label="GitHub stars" ariaLabel="Sort apps" value={sort}
-          set={value => { setSort(value); setLimit(pageSize); }} options={["Last release","Newly added","Name A–Z","Name Z–A"]}/></div></div>
+          <button className="select-control feature-toggle" aria-expanded={showFeatures} aria-controls="feature-options"
+            onClick={() => setShowFeatures(!showFeatures)}>
+            <SlidersHorizontal size={15}/>Features{features.length > 0 && " (" + features.length + ")"}<ChevronDown size={14}/>
+          </button>
+          {hasFilters && <button className="reset" onClick={() => clearFilters()}>Clear filters</button>}
+        </div>
+          <div className="sort">
+            <span>Sort by</span>
+            <SelectFilter label="Discover" ariaLabel="Sort apps" value={sort}
+              set={value => updatePreferences(value, showAll)} options={sortOptions}/>
+            {filtered.length > pageSize && <button className="size-toggle" onClick={() => updatePreferences(sort, !showAll)}>
+              {showAll ? "Show " + pageSize : <>Show all<span> {filtered.length}</span></>}
+            </button>}
+          </div>
+        </div>
+        <div id="feature-options" className="feature-options" hidden={!showFeatures}>
+          <div role="group" aria-label="Required features">
+            {featureOptions.map(feature => {
+              const selected = features.includes(feature);
+              return <button key={feature} aria-pressed={selected} onClick={() => {
+                setFeatures(selected ? features.filter(item => item !== feature) : [...features, feature]);
+                setLimit(pageSize);
+              }}>{selected ? <Check size={15}/> : <Plus size={15}/>}{feature}</button>;
+            })}
+          </div>
+          <p>Matches all selected features. Only documented features are tagged. Support can vary by platform.</p>
+        </div>
         <div className="card-grid">
-          {filtered.slice(0,limit).map(app => {
+          {visible.map(app => {
             const primaryCategory = app.categories.find(c => c !== bitchordForksCategory && c !== triedAndTested) ?? app.categories[0];
             const CategoryIcon = categories.find(item => item.name === primaryCategory)?.icon ?? Grid2X2;
             const isFork = app.categories.includes(bitchordForksCategory);
@@ -505,9 +463,10 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
                 <div className="card-info">
                   <div className="card-title"><h3><a href={`?app=${encodeURIComponent(app.id)}`}
                     onClick={e => openListing(e, app.id)}>{app.name}</a></h3>
-                    <div className="price"><span>{app.price}</span><CardRepository app={app} /></div>
+                    <CardRepository app={app} />
                   </div>
                   <p>{app.summary}</p>
+                  {app.costNote && <span className="cost-note">{app.costNote}</span>}
                 </div>
               </div>
               <div className="card-meta">
@@ -520,21 +479,32 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           })}
         </div>
         {filtered.length === 0 && <div className="empty"><Headphones size={32}/>
-          <h3>{savedOnly && !saved.length ? "Your saved shelf is empty." : matchingForksCount > 0 ? "No matching apps in the main directory." : "No matching apps."}</h3>
-          <p>{savedOnly && !saved.length
-            ? "Use the bookmark on an app to keep it here."
-            : matchingForksCount > 0
-              ? `Found ${matchingForksCount} matching ${matchingForksCount === 1 ? "app" : "apps"} in BitChord Forks.`
-              : "Try another search, platform, or source."}</p>
+          <h3>{savedOnly && !saved.length ? "Your saved shelf is empty." : hiddenMatches.length
+            ? "Your filters hide matching apps." : "No matching apps."}</h3>
+          <p>{savedOnly && !saved.length ? "Use the bookmark on an app to keep it here."
+            : hiddenMatches.length ? "Keep your search and remove the other filters."
+            : otherMatches.length ? `Found ${otherMatches.length} matching ${otherMatches.length === 1 ? "app" : "apps"} in ${otherLabel}.`
+            : "Try another search, platform, or source."}</p>
           <div className="empty-actions">
-            {matchingForksCount > 0 && <Link href="/bitchord-forks" className="dark-btn"><GitFork size={16} aria-hidden="true" />Browse BitChord Forks</Link>}
-            <button className={matchingForksCount > 0 ? "outline-btn" : "dark-btn"} onClick={() => savedOnly && !saved.length ? navigate(false) : clearFilters()}>
-              {savedOnly && !saved.length ? "Browse the directory" : "Clear filters"}
+            {otherMatches.length > 0 && <Link className="dark-btn"
+              href={otherPath + (otherMatches.length === 1 ? "?app=" + otherMatches[0].id : "#directory")}>
+              {otherMatches.length === 1 ? "View " + otherMatches[0].name : "Browse " + otherLabel}
+            </Link>}
+            <button className={otherMatches.length ? "outline-btn" : "dark-btn"}
+              onClick={() => savedOnly && !saved.length ? navigate(false) : clearFilters(hiddenMatches.length > 0)}>
+              {savedOnly && !saved.length ? "Browse the directory" : hiddenMatches.length
+                ? `Show ${hiddenMatches.length} ${hiddenMatches.length === 1 ? "match" : "matches"}` : "Clear filters"}
             </button>
-            {!savedOnly && !matchingForksCount && <DiscordLink placement="empty" className="outline-btn">Ask on Discord</DiscordLink>}
+            {!savedOnly && (!searching || emptySearch) && <DiscordLink placement="empty" className="outline-btn">Ask on Discord</DiscordLink>}
           </div>
         </div>}
-        {filtered.length > limit && <div className="load"><button className="outline-btn" onClick={() => setLimit(v => v + pageSize)}>Show more apps <Plus size={16}/></button></div>}
+        {visible.length < filtered.length && <div className="load">
+          <span role="status">Showing {visible.length} of {filtered.length} apps</span>
+          <button className="outline-btn" onClick={() => setLimit(v => v + pageSize)}>
+            Show more apps <Plus size={16}/>
+          </button>
+          <button className="dark-btn" onClick={() => updatePreferences(sort, true)}>Show all {filtered.length} apps</button>
+        </div>}
         {!savedOnly && filtered.length > 0 && <aside className="community" id="community" aria-labelledby="community-title">
           <div className="community-art" aria-hidden="true"><RecordMark /><AudioLines /></div>
           <h2 id="community-title">Still looking for a <em>player?</em></h2>
@@ -568,10 +538,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           </div>
           <h2 id="detail-title">{active.name}</h2>
           <Art app={active} color={colorFor(active)} detail />
-          <div className="detail-caption">
-            <span><Disc3 size={16} aria-hidden="true" />{active.price}</span>
-            {active.github && <span><Star size={15} aria-hidden="true" />{formatStars.format(active.github.stars)} GitHub stars</span>}
-          </div>
+          {active.github && <div className="detail-caption">
+            <span><Star size={15} aria-hidden="true" />{formatStars.format(active.github.stars)} GitHub stars</span>
+          </div>}
         </div>
         <div className="detail-body">
           <p>{active.summary}</p>
@@ -580,8 +549,11 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
               <dd>{active.platforms.map(platform => <span key={platform}>{platform}</span>)}</dd></div>
             <div><dt><Layers size={16} aria-hidden="true" />Sources</dt>
               <dd>{active.sources.map(source => <span key={source}>{source}</span>)}</dd></div>
+            {active.features && <div><dt><SlidersHorizontal size={16}/>Features</dt>
+              <dd>{active.features.map(feature => <span key={feature}>{feature}</span>)}</dd></div>}
           </dl>
           <dl className="detail-facts">
+            <div><dt>App price</dt><dd>{active.price}</dd></div>
             {active.forkOf && <div><dt>Fork of</dt><dd><a href={active.forkOf.url} target="_blank" rel="noreferrer">{active.forkOf.name}</a></dd></div>}
             <div><dt>Open-source license</dt><dd><a href={active.license.url} target="_blank" rel="noreferrer">{active.license.name}</a></dd></div>
             <div><dt>Account</dt><dd>{active.account}</dd></div>

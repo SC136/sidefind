@@ -122,7 +122,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/BLeeEZ/amperfy/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Song ratings"
+    ]
   },
   {
     "id": "subtracks",
@@ -400,7 +403,10 @@
       "name": "AGPL-3.0",
       "url": "https://github.com/TraceApps/fathom/blob/main/LICENSE"
     },
-    "website": "https://traceapps.github.io/fathom/"
+    "website": "https://traceapps.github.io/fathom/",
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "dusk",
@@ -571,6 +577,10 @@
     "forkOf": {
       "name": "spotifast",
       "url": "https://github.com/crmne/spotifast"
-    }
+    },
+    "features": [
+      "Song ratings",
+      "Written in Rust"
+    ]
   }
 ]
