@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { AdminHeader } from "../header";
 import Link from "next/link";
 import { ArrowUpRight, Download, GalleryHorizontalEnd, Globe2, LayoutPanelTop, ListMusic,
   MousePointer2, RefreshCw, Search, SearchX, Users, Eye, PanelsTopLeft } from "lucide-react";
@@ -85,19 +86,7 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
   const mixed = local && !sample;
   const coverage = data.covered === days ? "Invite uses per click" : data.covered + " of " + days + " days measured";
   return <div className="insights">
-    <header className="dash-head"><div className="dash-wrap">
-      <div className="dash-brand">
-        <Link href="/" className="wordmark"><span className="record-mark" aria-hidden="true"><i/></span>Sidefind</Link>
-        <span>Admin</span>
-      </div>
-      {local ? <nav className="segments" aria-label="Preview data">
-        <Link prefetch={false} aria-current={!sample ? "page" : undefined} href="/admin/analytics">Local data</Link>
-        <Link prefetch={false} aria-current={sample ? "page" : undefined} href="/admin/analytics?sample=1">Sample data</Link>
-      </nav> : <nav className="segments" aria-label="Admin">
-        <a href="/admin">Suggestions</a><a href="/admin/analytics" aria-current="page">Analytics</a>
-      </nav>}
-      <Link className="visit" href="/">View directory <ArrowUpRight size={16}/></Link>
-    </div></header>
+    <AdminHeader section="analytics" />
     <main className="dash-wrap">
       <div className="dash-title">
         <div>
@@ -110,6 +99,10 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
           <button disabled={!collecting && !web} onClick={() => download(data, sample, web)} aria-label="Export CSV" title="Export daily totals"><Download size={16}/><span>Export CSV</span></button>
         </div>
       </div>
+      {local && <nav className="segments" aria-label="Preview data">
+        <Link prefetch={false} aria-current={!sample ? "page" : undefined} href="/admin/analytics">Local data</Link>
+        <Link prefetch={false} aria-current={sample ? "page" : undefined} href="/admin/analytics?sample=1">Sample data</Link>
+      </nav>}
       {!collecting && <p className="collection-off" role="status"><strong>Interaction tracking is off.</strong> Website traffic is collected separately.</p>}
       <section className="discord-grid" aria-label="Discord referrals">
         <article className="feature">

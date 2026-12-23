@@ -1,21 +1,19 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { authorize } from "../../../lib/admin";
+import { authorize, localAdmin } from "../../../lib/admin";
 import { getAllApps } from "../../../lib/catalog";
 import { collecting, loadDays, preview } from "../../../lib/analytics/store";
 import { report } from "../../../lib/analytics/report";
 import { loadTraffic } from "../../../lib/analytics/hub";
 import Dashboard from "./dashboard";
-import "./dashboard.css";
+import "../dashboard.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Analytics · Sidefind Admin", robots: { index: false, follow: false } };
 
 export default async function Analytics({ searchParams }: { searchParams: Promise<{ sample?: string }> }) {
   const request = await headers();
-  // Only the explicit, loopback-bound development launcher enables the local file store.
-  const local = preview && !process.env.PLAYERCRATE_ADMIN_SHA256 &&
-    /^(127\.0\.0\.1|localhost):3000$/.test(request.get("host") ?? "");
+  const local = localAdmin(request);
   if (!local && authorize(request)) redirect("/admin?next=analytics");
   const sample = local && (await searchParams).sample === "1";
   const now = new Date().getTime();

@@ -1,0 +1,124 @@
+.queue-refresh, .queue-search, .queue-sort, .queue-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.queue-refresh { display: grid; place-items: center; width: 40px; height: 40px }
+.queue-refresh:hover, .queue-sort:hover { border-color: var(--small) }
+.queue-counts.feature {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 12px;
+  gap: 6px;
+}
+.queue-counts button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 22px;
+  border-radius: 10px;
+}
+.queue-counts span, .queue-tools, .queue-search, .review-actions, .review-actions button, .queue-message {
+  display: flex; align-items: center; gap: 8px;
+}
+.queue-counts span { font-size: 15px; font-weight: 600 }
+.queue-counts b { font: 710 40px/1.1 var(--display); letter-spacing: -.04em }
+.queue-counts svg { color: #c1cdbc }
+.queue-counts [data-status="Pending"] svg { color: var(--peach) }
+.queue-counts [data-status="Shortlisted"] svg { color: #cbbdfd }
+.queue-counts [data-status="Added"] svg { color: var(--mint) }
+.queue-counts [data-status="Declined"] svg { color: #f5aba7 }
+.queue-counts button:hover { background: #ffffff12 }
+.queue-counts button[aria-pressed=true] { background: var(--peach); color: var(--forest) }
+.queue-counts button[aria-pressed=true] svg { color: inherit }
+.queue-counts button:focus-visible { outline-color: white; outline-offset: 1px }
+.queue-tools { margin: 24px 0 14px; gap: 12px }
+.queue-search { flex: 1; padding: 0 14px; color: var(--small); min-width: 0 }
+.queue-search input {
+  width: 100%; min-width: 0; height: 44px; border: none; background: none; color: var(--ink); font-size: 15px;
+}
+.queue-search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px }
+.queue-search input:focus-visible { outline: none }
+.queue-sort, .review-picker { display: flex; align-items: center; position: relative }
+.queue-sort svg, .review-picker svg { position: absolute; left: 13px; pointer-events: none }
+.queue-sort svg:last-child, .review-picker svg:last-child { left: auto; right: 12px }
+.queue-sort select, .review-picker select {
+  appearance: none; border: none; background: none; padding: 0 36px; height: 44px;
+  border-radius: inherit; font-size: 14px; font-weight: 650;
+}
+.queue-list { border-radius: 16px; overflow: hidden }
+.submission, .queue-labels {
+  display: grid; grid-template-columns: minmax(0, 1fr) 148px 144px; gap: 24px;
+  align-items: center; padding: 19px 24px;
+}
+.queue-labels { font-size: 13px; color: var(--small); font-weight: 650; background: #f1f1e9; padding-block: 13px }
+.submission { border-top: 1px solid var(--border) }
+.submission-info { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; overflow-wrap: anywhere }
+.sleeve {
+  position: relative; isolation: isolate; align-self: start; display: grid; place-items: center;
+  width: 42px; height: 42px; margin-top: 3px; color: var(--forest); text-transform: uppercase;
+  font: 780 25px/1 var(--display);
+}
+.sleeve::before, .sleeve::after { content: ""; position: absolute; z-index: -1; inset: 0 }
+.sleeve::before {
+  inset: 2px -8px 2px 12px; border-radius: 50%;
+  background: repeating-radial-gradient(#272922 0 2px, #606054 2px 3px);
+}
+.sleeve::after { background: var(--cover); border: 1px solid #192e251f; border-radius: 5px; transform: rotate(-5deg) }
+.tone-0 { --cover: #ffc699 }
+.tone-1 { --cover: #ccc1ef }
+.tone-2 { --cover: #abdcbc }
+.tone-3 { --cover: #f4d682 }
+.tone-4 { --cover: #aed6e5 }
+.submission h2 { font-size: 21px; margin-bottom: 2px }
+.submission a, .submission-note button, .queue-empty button { font-weight: 600; color: var(--accent); text-decoration: none; font-size: 14px }
+.submission a:hover, .submission-note button:hover, .queue-empty button:hover { text-decoration: underline }
+.submission a svg { vertical-align: -2px; margin-left: 3px }
+.submission-note { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #51544b; white-space: pre-line }
+.submission-note button { padding: 0 4px }
+.submission time { font-size: 14px; font-weight: 600 }
+.submission time span { display: block; font-size: 13px; font-weight: 400; margin-top: 3px; color: var(--small) }
+.review-picker { background: #ffebd1; color: #80430e; border-radius: 9px }
+.review-picker[data-status="Shortlisted"] { background: #ece7fb; color: #564091 }
+.review-picker[data-status="Added"] { background: #e1f1e5; color: #25553b }
+.review-picker[data-status="Declined"] { background: #f7e6e3; color: #8a3831 }
+.review-picker select { width: 100%; height: 38px; font-size: 13px; padding: 0 28px 0 35px }
+.review-picker:hover { box-shadow: inset 0 0 0 1px currentColor }
+.review-picker option { color: var(--ink); background: var(--surface) }
+.review-actions { margin-top: 6px }
+.review-actions button { justify-content: center; min-height: 34px; width: 34px; border-radius: 8px; background: #eeeee6 }
+.review-actions button:first-child { flex: 1; color: white; background: var(--forest); font-size: 14px }
+.review-control [role=alert] { font-size: 13px; color: var(--accent) }
+.queue-empty { display: grid; justify-items: center; gap: 12px; padding: 56px 12px; text-align: center }
+.queue-message {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%;
+  background: var(--forest); color: white; border-radius: 12px; padding: 10px 14px; font-size: 14px; overflow-wrap: anywhere;
+}
+.queue-message button { display: grid; place-items: center; padding: 6px }
+.segments[aria-label="Preview data"] { margin-bottom: 16px }
+@media(max-width: 880px) {
+  .queue-counts button { padding: 12px 8px }
+  .queue-counts span { gap: 5px; font-size: 14px }
+  .submission, .queue-labels { grid-template-columns: minmax(0,1fr) 116px 144px; gap: 15px; padding-inline: 16px }
+}
+@media(max-width: 680px) {
+  .queue-counts.feature { padding: 8px; gap: 3px }
+  .queue-counts button { justify-items: center; padding: 10px 0 }
+  .queue-counts span { font-size: clamp(10px, 2.9vw, 14px) }
+  .queue-counts svg { display: none }
+  .queue-counts b { font-size: 26px }
+  .queue-tools { margin: 16px 0 12px; flex-wrap: wrap; gap: 10px }
+  .queue-search { flex-basis: 100% }
+  .queue-search input { font-size: 16px }
+  .queue-sort select { height: 36px; font-size: 13px }
+  .queue-labels { display: none }
+  .submission { grid-template-columns: 1fr 144px; gap: 14px 6px; padding: 16px }
+  .submission:first-of-type { border: 0 }
+  .submission-info { grid-column: 1/-1; gap: 13px }
+  .submission time { font-size: 13px }
+  .submission-note { margin-left: -61px; margin-top: 12px }
+  .dash-tools:has(.queue-refresh) { justify-content: space-between }
+}
+@media(max-width: 410px) {
+  .queue-counts.feature { grid-template-columns: .75fr 1fr 1.25fr .85fr 1fr; padding: 6px }
+}
