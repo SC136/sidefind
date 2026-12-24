@@ -14,7 +14,7 @@ const phrases = [
   ["manifested by", "& his"],
   ["cooked by", "& his"],
 ];
-const glyphs = "01#@*&%$§∆λΨ⌘~_/<>{}=+";
+const glyphs = "01#@*&%$§∆λΨ~_/<>{}=+";
 const agents = "agents";
 let initialPhrase: number | undefined;
 const subscribe = () => () => {};
@@ -23,6 +23,7 @@ const getServerPhrase = () => 0;
 
 export default function Credits() {
   const phrase = useSyncExternalStore(subscribe, getClientPhrase, getServerPhrase);
+  const [turn, setTurn] = useState(0);
   const [letters, setLetters] = useState(agents);
   const frame = useRef<number | null>(null);
 
@@ -44,13 +45,13 @@ export default function Credits() {
     frame.current = requestAnimationFrame(tick);
   }
 
-  const [prefix, suffix] = phrases[phrase];
+  const [prefix, suffix] = phrases[(phrase + turn) % phrases.length];
   return <div className="credits">
     <p className="footer-credit">
       <span aria-live="polite" aria-atomic="true">{prefix}{" "}
         <a className="credit-signature" href="https://sc.is-a.dev/" target="_blank" rel="noopener noreferrer">SC</a>{suffix.startsWith(",") ? "" : " "}{suffix}
       </span>{" "}
-      <button type="button" className="credit-agents" onMouseEnter={scramble} onClick={scramble} aria-label="Animate agents">
+      <button type="button" className="credit-agents" onMouseEnter={scramble} onClick={() => { setTurn(value => value + 1); scramble(); }} aria-label="Show another credit">
         <span aria-hidden="true">{letters}</span>
       </button>
     </p>

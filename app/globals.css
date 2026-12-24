@@ -313,15 +313,15 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:fl
 @media (max-width: 480px) {
   footer .wrap {align-items: flex-start; gap: .75rem}
 }
-.credits {margin: 1.3rem auto 0; padding-inline: 1rem}
-.footer-credit {display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; color: var(--muted); font-size: .92rem}
-.credit-signature {display: inline-block; color: var(--accent); font: 1.65rem/1 Docallisme, Instrument, serif; text-decoration: none; transition: transform .2s}
+.credits {margin: 1.3rem auto 0; padding-inline: .5rem}
+.footer-credit {display: block; text-align: center; text-wrap: balance; color: var(--muted); font-size: .92rem}
+.credit-signature {position: relative; top: .19em; display: inline-block; margin: 0 .08em 0 .16em; color: var(--accent); font: 1.65rem/1 Docallisme, Instrument, serif; text-decoration: none; transition: transform .2s}
 .credit-signature:hover {transform: rotate(-3deg) scale(1.12)}
-footer .credit-agents {display: inline-block; min-width: 6ch; padding: .1rem 0 .37rem; color: #075c76; font: 600 .98rem/1.1 ui-monospace, Consolas, monospace; position: relative}
-.credit-agents::after {content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0,3 Q2.5,0 5,3 T10,3' fill='none' stroke='%230c789a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x; background-size: 10px 5px; animation: credit-wave 1.2s linear infinite}
+footer .credit-agents {position: relative; display: inline-block; width: 6ch; min-width: 0; margin-left: .08rem; padding: .1rem 0 .42rem; color: #075c76; font: 600 .98rem/1.1 ui-monospace, Consolas, monospace; white-space: nowrap}
+.credit-agents::after {content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'%3E%3Cpath d='M0 3C4 3 8 9 12 9S20 3 24 3' fill='none' stroke='%230c789a' stroke-width='3.6'/%3E%3C/svg%3E") 0 0 / 1.5ch 100% repeat-x; animation: credit-wave 1.2s linear infinite}
 .credit-agents:hover::after {animation-duration: .35s}
-@keyframes credit-wave {to {background-position-x: 10px}}
-@media(prefers-reduced-motion: reduce) {.credit-agents::after {animation: none}}
+@keyframes credit-wave {to {background-position-x: 1.5ch}}
+@media (prefers-reduced-motion: reduce) {.credit-agents::after {animation: none}}
 dialog{padding:0;position:fixed;width:min(620px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #878b7b;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 18px 80px #0003}
 dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right:.75rem;top:.75rem;margin: .75rem .75rem -3rem 0;z-index:2}
 .detail-dialog {
