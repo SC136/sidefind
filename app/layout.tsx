@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         {children}
-        <Script src="https://analytics-hub-ashen.vercel.app/t.js" data-site="sleeve-index" data-live-only="true" />
+        <Script src="https://sheepfold.vercel.app/t.js" data-site="sleeve-index" data-live-only="true" />
       </body>
     </html>
   );

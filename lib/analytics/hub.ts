@@ -37,7 +37,7 @@ async function traffic(days: Range) {
   const password = process.env.SIDEFIND_HUB_PASSWORD;
   const project = process.env.VERCEL_PROJECT_ID;
   if (!password || !project) return null;
-  const url = new URL("/api/stats", "https://analytics-hub-ashen.vercel.app");
+  const url = new URL("/api/stats", "https://sheepfold.vercel.app");
   url.searchParams.set("id", "v:" + project);
   url.searchParams.set("days", String(days));
   const result = await fetch(url, {
