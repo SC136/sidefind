@@ -1,6 +1,6 @@
 # Sidefind Catalog
 
-All **120 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
+All **121 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
 
 GitHub stars and release metadata last synced: **2026-12-23**.
 
@@ -8,7 +8,7 @@ GitHub stars and release metadata last synced: **2026-12-23**.
 
 - [Streaming clients](#streaming-clients) (66)
 - [Personal library](#personal-library) (25)
-- [Self-hosted](#self-hosted) (18)
+- [Self-hosted](#self-hosted) (19)
 - [BitChord Forks](#bitchord-forks) (11)
 
 ## Streaming clients
@@ -134,6 +134,7 @@ GitHub stars and release metadata last synced: **2026-12-23**.
 | [Crate](https://sidefind-music.vercel.app/?app=crate) | 42 | Web, Android, iOS, Windows, macOS, Linux | Local files, OpenSubsonic, Bandcamp, Tidal, Soulseek | [AGPL-3.0](https://github.com/thecrateapp/crate/blob/main/LICENSE) | 2026-12-22 (`v3.8.8`) | [Repo](https://github.com/thecrateapp/crate) · [Site](https://cratemusic.app) |
 | [CassetteCat](https://sidefind-music.vercel.app/?app=cassettecat) | 39 | Android, Windows, Linux | Local files, Jellyfin, Navidrome, Subsonic, Internet radio | [GPL-3.0](https://github.com/samyyy2311/CassetteCat/blob/main/LICENSE) | 2026-12-12 (`v1.12.0`) | [Repo](https://github.com/samyyy2311/CassetteCat) · [Site](https://cassettecat.caffeinelabs.in/) |
 | [Sonicfast](https://sidefind-music.vercel.app/?app=sonicfast) *(fork of spotifast)* | 3 | Windows, macOS, Linux | Navidrome, Subsonic, OpenSubsonic | [MIT](https://github.com/1800alex/sonicfast/blob/master/LICENSE) | 2026-12-12 (`v0.17.2`) | [Repo](https://github.com/1800alex/sonicfast) |
+| [Luma Music](https://sidefind-music.vercel.app/?app=luma-music) *(fork of Cassette)* | — | iOS | Navidrome, OpenSubsonic, Jellyfin | [MPL-2.0](https://github.com/GimGyumin/Luma-Music/blob/main/LICENSE) | 2026-12-18 | [Repo](https://github.com/GimGyumin/Luma-Music) · [Site](https://gimgyumin.github.io/Luma-Music/) |
 
 ## BitChord Forks
 

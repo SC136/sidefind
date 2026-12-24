@@ -582,5 +582,40 @@
       "Song ratings",
       "Written in Rust"
     ]
+  },
+  {
+    "id": "luma-music",
+    "website": "https://gimgyumin.github.io/Luma-Music/",
+    "name": "Luma Music",
+    "summary": "Browse and stream a self-hosted Navidrome, OpenSubsonic, or Jellyfin library on iPhone and iPad with synced lyrics and lossless playback.",
+    "categories": [
+      "Self-hosted"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "sources": [
+      "Navidrome",
+      "OpenSubsonic",
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Sign in to your music server.",
+    "offline": "Supports offline downloads and caching.",
+    "maintenance": "Pre-release v1.0.0-rc4 released in December 2026 (sideload via SideStore/AltStore).",
+    "url": "https://github.com/GimGyumin/Luma-Music",
+    "checked": "2026-12-24",
+    "added": "2026-12-24",
+    "released": "2026-12-18",
+    "image": "/media/luma-music.webp",
+    "screenshotSource": "https://github.com/GimGyumin/Luma-Music/blob/main/assets/screenshots/now-playing.jpg",
+    "license": {
+      "name": "MPL-2.0",
+      "url": "https://github.com/GimGyumin/Luma-Music/blob/main/LICENSE"
+    },
+    "forkOf": {
+      "name": "Cassette",
+      "url": "https://github.com/CassetteLab/cassette"
+    }
   }
 ]
