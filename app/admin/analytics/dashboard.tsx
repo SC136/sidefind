@@ -5,7 +5,7 @@ import { AdminHeader } from "../header";
 import Link from "next/link";
 import { ArrowUpRight, Download, GalleryHorizontalEnd, Globe2, LayoutPanelTop, ListMusic,
   MousePointer2, RefreshCw, Search, SearchX, Users, Eye, PanelsTopLeft } from "lucide-react";
-import { invite } from "../../../lib/discord.json";
+import { landingInvite } from "../../../lib/discord.json";
 import type { Counts, Report } from "../../../lib/analytics/report";
 import type { Traffic } from "../../../lib/analytics/hub";
 import { DiscordMark } from "../../discord-mark";
@@ -137,7 +137,7 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
             })}
           </div>
           <div className="invite-summary">
-            <div><span>Dedicated invite</span><b>{sample ? "Example invite" : invite}</b></div>
+            <div><span>Current invite</span><b>{sample ? "Example invite" : landingInvite}</b></div>
             <div><span>Lifetime uses</span><b>{num(latest?.uses ?? null)}</b></div>
           </div>
         </article>

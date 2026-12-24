@@ -7,7 +7,7 @@ import { DiscordMark } from "./discord-mark";
 import Credits from "./credits";
 import { enabled, privacySignal, track, trackPage } from "./track";
 import { type Placement } from "../lib/analytics/events";
-import { invite } from "../lib/discord.json";
+import { landingInvite } from "../lib/discord.json";
 import { addedDate, byAdded, byName, byStars, discover } from "../lib/discover";
 import { compatible, matchQuery, normalize } from "../lib/search";
 import type { Listing } from "../lib/catalog";
@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
-const discordInvite = "https://discord.gg/" + invite;
+const discordInvite = "https://discord.gg/" + landingInvite;
 const discordTitle = "Join our Discord server · Annoyance & Ignorance";
 const bitchordForksCategory = "BitChord Forks";
 const categories = [
