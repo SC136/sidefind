@@ -1,4 +1,4 @@
-[
+[  
   {
     "id": "mornye",
     "website": "https://mornye.com/",
@@ -823,5 +823,29 @@
       "Song ratings",
       "Playlist import & export"
     ]
+  }
+,
+  {
+    "id": "vexon-music",
+    "name": "VEXON MUSIC",
+    "summary": "Play music stored on your Android phone offline, with playlists and local-library browsing.",
+    "categories": ["Personal library"],
+    "platforms": ["Android"],
+    "sources": ["Local files"],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Designed for offline playback of local files.",
+    "maintenance": "v3.0.4 is the current release.",
+    "url": "https://github.com/saha-likhon/VEXON-MUSIC",
+    "website": "https://vexonmusic.asf.run/",
+    "sourceUrl": "https://github.com/saha-likhon/VEXON-MUSIC",
+    "checked": "2026-12-25",
+    "added": "2026-12-25",
+    "image": null,
+    "screenshotSource": null,
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE"
+    }
   }
 ]
