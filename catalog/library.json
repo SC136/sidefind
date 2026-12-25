@@ -841,8 +841,8 @@
     "sourceUrl": "https://github.com/saha-likhon/VEXON-MUSIC",
     "checked": "2026-12-25",
     "added": "2026-12-25",
-    "image": null,
-    "screenshotSource": null,
+    "image": "/media/vexon-music.webp",
+    "screenshotSource": "https://raw.githubusercontent.com/saha-likhon/VEXON-MUSIC/main/assets/icon.png",
     "license": {
       "name": "Apache-2.0",
       "url": "https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE"
