@@ -1,13 +1,16 @@
-import { createBurstLimiter, readJsonBody, sameOrigin } from "../../../lib/request";
+import { createBurstLimiter, isJsonOrText, readJsonBody, sameOrigin } from "../../../lib/request";
 import { saveSuggestion } from "../../../lib/suggestions";
 
 export const runtime = "nodejs";
 const throttled = createBurstLimiter(10);
+const site = process.env.SIDEFIND_SITE_ORIGIN;
 const json = (body: Record<string, unknown>, status: number) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  Response.json(body, { status, headers: {
+    "Cache-Control": "no-store", ...(site ? { "Access-Control-Allow-Origin": site } : {}),
+  } });
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+  if (!isJsonOrText(request)) {
     return json({ error: "Send the form as JSON." }, 415);
   }
   if (!sameOrigin(request)) {

@@ -3,7 +3,7 @@ import { parseEvent } from "../../../lib/analytics/events";
 import { collecting, preview, save } from "../../../lib/analytics/store";
 import { getAllApps } from "../../../lib/catalog";
 import { invite } from "../../../lib/discord.json";
-import { createBurstLimiter, readJsonBody, sameOrigin } from "../../../lib/request";
+import { createBurstLimiter, isJsonOrText, readJsonBody, sameOrigin } from "../../../lib/request";
 
 export const runtime = "nodejs";
 const ids = new Set(getAllApps().map(app => app.id));
@@ -20,7 +20,7 @@ function authorized(request: Request) {
 
 export async function POST(request: Request) {
   if (!collecting) return response(503);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return response(415);
+  if (!isJsonOrText(request)) return response(415);
   const body = await readJsonBody(request, 512);
   if ("status" in body) return response(body.status);
   const payload = body.data;
