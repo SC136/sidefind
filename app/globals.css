@@ -30,6 +30,8 @@ nav{gap:2rem}
 .nav-socials {display: flex; gap: 6px}
 .nav-socials a {display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px}
 .nav-github:hover {border-color: var(--ink); background: #f0f0e8}
+.nav-support {color: var(--accent)}
+.nav-support:hover {border-color: var(--accent); background: #fbeae4}
 .nav-discord:hover, .nav-discord:focus-visible {color: #414bb5; background: #ebeaff; border-color: #858be2}
 .dark-btn,.outline-btn{width:max-content;min-height:42px;justify-content:center;gap:.5rem;border-radius:7px;padding:.55rem 1rem;text-decoration:none;font-weight:650;font-size:.92rem}
 .dark-btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}.dark-btn:hover{background:#424639}
@@ -308,6 +310,9 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
   .community-art {width: 72px; height: 50px}
   .community a {width: 100%}
 }
+.support-line {display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .5rem; margin-top: 1.1rem; color: var(--muted); font-size: .96rem}
+.support-line a {display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); font-weight: 600; text-underline-offset: .2em}
+.support-line svg {color: var(--accent)}
 footer{border-top:1px solid var(--line);padding:1.5rem 0}footer .wrap{display:flex;align-items:center;justify-content:space-between}footer .wordmark{font-size:1.25rem}footer .record-mark{width:28px;height:28px}footer button{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
 @font-face {font-family: Docallisme; src:url('https://cdn.jsdelivr.net/gh/SC136/sidefind@main/public/fonts/docallismeonstreet.otf') format('opentype'),url('/fonts/docallismeonstreet.otf') format('opentype'); font-display: swap}
 .footer-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1rem}
@@ -436,6 +441,12 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
   .nav-socials {position: absolute; right: 0; top: .5rem}
   .nav-socials a {width: 36px; height: 36px}
   .nav-inner .suggest-top {position: absolute; right: 86px; top: .5rem; min-height: 36px; padding-block: .4rem}
+  nav:has(.nav-support) .suggest-top {right: 128px}
+}
+@media (max-width: 400px) {
+  /* The footer keeps the GitHub link where the header has no room for it. */
+  nav:has(.nav-support) .nav-github {display: none}
+  nav:has(.nav-support) .suggest-top {right: 86px}
 }
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.saved-nav svg{display:none}nav{gap:.4rem}.suggest-top{font-size:.76rem;padding-inline:.4rem}.suggest-top svg{display:none}.nav-inner .wordmark{font-size:1.12rem}.nav-inner .record-mark{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

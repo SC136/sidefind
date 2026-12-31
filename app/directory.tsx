@@ -14,12 +14,14 @@ import { receiveMoved } from "../lib/moved";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
-  ExternalLink, Headphones, Layers, MonitorSmartphone, Plus, Radio, Search, Server, SlidersHorizontal, Star, Tag, X,
+  ExternalLink, Headphones, Heart, Layers, MonitorSmartphone, Plus, Radio, Search, Server, SlidersHorizontal, Star, Tag, X,
 } from "lucide-react";
 
 const triedAndTested = "Tried & Tested";
 const discordInvite = "https://discord.gg/" + landingInvite;
 const discordTitle = "Join our Discord server · Annoyance & Ignorance";
+// The Vercel address leaves these links out.
+const supportUrl = process.env.SIDEFIND_API && "https://buymeacoffee.com/sc136";
 const bitchordForksCategory = "BitChord Forks";
 const categories = [
   { name: "All apps", icon: Grid2X2 }, { name: "Streaming clients", icon: Radio },
@@ -440,6 +442,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         </button>
         <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest<span className="nav-hide-sm"> an app</span></button>
         <div className="nav-socials">
+          {supportUrl && <a href={supportUrl} target="_blank" rel="noreferrer" className="nav-support" aria-label="Support Sidefind" title="Support Sidefind">
+            <Heart size={18} aria-hidden="true" />
+          </a>}
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer" className="nav-github" aria-label="Sidefind GitHub repository" title="GitHub repository">
             <GitHubMark />
           </a>
@@ -588,6 +593,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <p>Share your setup and ask other listeners what they’d recommend.</p>
           <DiscordLink placement="banner" className="dark-btn">Join our Discord server <ExternalLink size={15} aria-hidden="true" /></DiscordLink>
         </aside>}
+        {supportUrl && !savedOnly && filtered.length > 0 && <p className="support-line">
+          Sidefind is free and has no ads. <a href={supportUrl} target="_blank" rel="noreferrer"><Heart size={15} aria-hidden="true" />Help keep it running</a>
+        </p>}
       </section>
     </main>
     <footer>
@@ -596,7 +604,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         <div className="footer-actions">
           <Link prefetch={false} href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
-          {process.env.SIDEFIND_API && <a href="https://github.com/sponsors/SC136" target="_blank" rel="noreferrer">Support Sidefind <ExternalLink size={14} aria-hidden="true" /></a>}
+          {supportUrl && <a href={supportUrl} target="_blank" rel="noreferrer">Support Sidefind <ExternalLink size={14} aria-hidden="true" /></a>}
           <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
         </div>
       </div>
