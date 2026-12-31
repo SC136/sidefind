@@ -1,10 +1,13 @@
 export const placements = ["header", "banner", "empty"] as const;
 export type Placement = typeof placements[number];
+export const supportPlacements = ["header", "line", "footer"] as const;
+export type SupportPlacement = typeof supportPlacements[number];
 
 export type Event =
   | { kind: "showAll" }
   | { kind: "page"; source: string; bucket: number | null }
   | { kind: "discord"; placement: Placement }
+  | { kind: "support"; placement: SupportPlacement }
   | { kind: "view" | "repo"; id: string }
   | { kind: "search"; term: string; empty: boolean };
 
@@ -40,6 +43,8 @@ export function parseEvent(raw: unknown, known: Set<string>): Event | null {
       return { kind, source: referrer(source), bucket };
     case "discord":
       return placements.includes(placement as Placement) ? { kind, placement: placement as Placement } : null;
+    case "support":
+      return supportPlacements.includes(placement as SupportPlacement) ? { kind, placement: placement as SupportPlacement } : null;
     case "view": case "repo":
       return typeof id === "string" && known.has(id) ? { kind, id } : null;
     case "search":

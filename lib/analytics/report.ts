@@ -5,13 +5,14 @@ export type Sample = { uses: number; at: number };
 export type Day = {
   pages: number; audience: string; sources: Counts; views: Counts; repos: Counts; showAll: number;
   searches: number; empty: number; terms: Counts; misses: Counts; clicks: Record<Placement, number>;
+  support: Counts;
   first?: Sample; last?: Sample; reset?: boolean;
 };
 
 export function blank(): Day {
   return {
     pages: 0, audience: "", sources: {}, views: {}, repos: {}, showAll: 0, searches: 0, empty: 0, terms: {}, misses: {},
-    clicks: { header: 0, banner: 0, empty: 0 },
+    clicks: { header: 0, banner: 0, empty: 0 }, support: {},
   };
 }
 
@@ -47,6 +48,7 @@ export function record(day: Day, event: Event | Sample) {
       break;
     }
     case "discord": day.clicks[event.placement]++; break;
+    case "support": count(day.support ??= {}, event.placement); break;
     case "showAll": day.showAll = (day.showAll ?? 0) + 1; break;
     case "view": count(day.views, event.id); break;
     case "repo": count(day.repos, event.id); break;
@@ -73,7 +75,7 @@ function estimate(bits: Buffer, pages: number) {
 
 function discovery(day: Day) {
   const sum = (counts: Counts) => Object.values(counts).reduce((a, b) => a + b, 0);
-  return { opens: sum(day.views), appsOpened: Object.keys(day.views).length, repoClicks: sum(day.repos), showAll: day.showAll ?? 0 };
+  return { opens: sum(day.views), appsOpened: Object.keys(day.views).length, repoClicks: sum(day.repos), supportClicks: sum(day.support ?? {}), showAll: day.showAll ?? 0 };
 }
 
 export function report(rows: Map<string, Day>, now: number, length: number) {
@@ -86,8 +88,8 @@ export function report(rows: Map<string, Day>, now: number, length: number) {
   const series = keys.map(date => {
     const stored = rows.get(date);
     const d = stored ?? blank();
-    for (const field of ["sources", "views", "repos", "terms", "misses", "clicks"] as const) {
-      for (const [key, n] of Object.entries(d[field])) count(totals[field], key, n);
+    for (const field of ["sources", "views", "repos", "terms", "misses", "clicks", "support"] as const) {
+      for (const [key, n] of Object.entries(d[field] ?? {})) count(totals[field], key, n);
     }
     totals.pages += d.pages;
     totals.showAll += d.showAll ?? 0;
@@ -113,7 +115,7 @@ export function report(rows: Map<string, Day>, now: number, length: number) {
   });
   const clicks = series.reduce((n, d) => n + d.clicks, 0);
   const { pages, views, repos, searches, empty, terms, misses, sources } = totals;
-  return { series, clicks, placements: totals.clicks, uses: covered ? uses : null, covered, gaps, latest,
+  return { series, clicks, placements: totals.clicks, support: totals.support, uses: covered ? uses : null, covered, gaps, latest,
     conversion: matchedClicks ? 100 * uses / matchedClicks : null,
     pages, visitors: estimate(audience, pages), views, repos, searches, empty, terms, misses, sources, ...discovery(totals) };
 }

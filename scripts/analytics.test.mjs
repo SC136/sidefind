@@ -59,6 +59,22 @@ test("discovery separates repeat opens, distinct apps and explicit Show all clic
   assert.deepEqual(result.series.map(d => d.showAll), [0, 4]);
 });
 
+test("support clicks are split by link and older days without them still load", () => {
+  const [first, second] = dates(now, 2);
+  const old = blank();
+  delete old.support; // Local data from before the new counter.
+  const row = decodeDay(["support:header", "2", "support:line", "3", "support:other", "9"], blank());
+  const parse = raw => parseEvent(raw, new Set());
+  assert.equal(parse({ kind: "support", placement: "banner" }), null);
+  assert.equal(parse({ kind: "support" }), null);
+  record(row, parse({ kind: "support", placement: "footer", extra: 1 }));
+  const result = report(new Map([[first, old], [second, row]]), now, 2);
+  assert.deepEqual(result.support, { header: 2, line: 3, footer: 1 });
+  assert.equal(result.supportClicks, 6);
+  assert.equal(result.clicks, 0);
+  assert.deepEqual(result.series.map(d => d.supportClicks), [0, 6]);
+});
+
 test("windows end today and use Indian midnight", () => {
   assert.equal(dayKey(Date.parse("2026-01-07T18:29:59Z")), "2026-01-07");
   assert.equal(dayKey(Date.parse("2026-01-07T18:30:00Z")), "2026-01-08");

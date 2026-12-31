@@ -139,7 +139,7 @@ function ActivityNotice() {
   }
   return <details className="activity-notice" onToggle={describe}>
     <summary>Analytics preferences</summary>
-    <p>Sidefind counts app opens, repository clicks, Discord clicks, Show all clicks and searches to improve the directory.
+    <p>Sidefind counts app opens, repository clicks, Discord clicks, support link clicks, Show all clicks and searches to improve the directory.
       Short search terms can appear in private rankings for up to 35 days. Avoid entering personal details.
       Discord supplies a total invite count. {process.env.SIDEFIND_API ? "Cloudflare" : "Vercel"} measures site traffic separately.</p>
     <div>Interaction tracking · {status}
@@ -442,7 +442,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         </button>
         <button className="dark-btn suggest-top" onClick={() => setSuggest(true)}><Plus size={16} />Suggest<span className="nav-hide-sm"> an app</span></button>
         <div className="nav-socials">
-          {supportUrl && <a href={supportUrl} target="_blank" rel="noreferrer" className="nav-support" aria-label="Support Sidefind" title="Support Sidefind">
+          {supportUrl && <a href={supportUrl} target="_blank" rel="noreferrer" onClick={() => track({ kind: "support", placement: "header" })} className="nav-support" aria-label="Support Sidefind" title="Support Sidefind">
             <Heart size={18} aria-hidden="true" />
           </a>}
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer" className="nav-github" aria-label="Sidefind GitHub repository" title="GitHub repository">
@@ -594,7 +594,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <DiscordLink placement="banner" className="dark-btn">Join our Discord server <ExternalLink size={15} aria-hidden="true" /></DiscordLink>
         </aside>}
         {supportUrl && !savedOnly && filtered.length > 0 && <p className="support-line">
-          Sidefind is free and has no ads. <a href={supportUrl} target="_blank" rel="noreferrer"><Heart size={15} aria-hidden="true" />Help keep it running</a>
+          Sidefind is free and has no ads. <a href={supportUrl} onClick={() => track({ kind: "support", placement: "line" })} target="_blank" rel="noreferrer"><Heart size={15} aria-hidden="true" />Help keep it running</a>
         </p>}
       </section>
     </main>
@@ -604,7 +604,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         <div className="footer-actions">
           <Link prefetch={false} href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
-          {supportUrl && <a href={supportUrl} target="_blank" rel="noreferrer">Support Sidefind <ExternalLink size={14} aria-hidden="true" /></a>}
+          {supportUrl && <a href={supportUrl} onClick={() => track({ kind: "support", placement: "footer" })} target="_blank" rel="noreferrer">Support Sidefind <ExternalLink size={14} aria-hidden="true" /></a>}
           <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
         </div>
       </div>

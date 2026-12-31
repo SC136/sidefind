@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { AdminHeader } from "../header";
 import Link from "next/link";
-import { ArrowUpRight, Download, GalleryHorizontalEnd, Globe2, LayoutPanelTop, ListMusic,
-  MousePointer2, RefreshCw, Search, SearchX, Users, Eye, PanelsTopLeft } from "lucide-react";
+import { ArrowUpRight, Download, GalleryHorizontalEnd, Globe2, Heart, LayoutPanelTop, ListMusic,
+  MousePointer2, PanelBottom, RefreshCw, Search, SearchX, Users, Eye, PanelsTopLeft } from "lucide-react";
 import { landingInvite } from "../../../lib/discord.json";
 import type { Counts, Report } from "../../../lib/analytics/report";
 import type { Traffic } from "../../../lib/analytics/hub";
@@ -55,11 +55,11 @@ function Stat({ label, value, icon, values }: { label: string; value: string; ic
 }
 
 function download(report: Report, sample: boolean, traffic?: Traffic | null) {
-  const content = ["Activity date (IST),Discord clicks,Invite uses,Searches,No results,App opens,Distinct apps opened,Repo clicks,Show all clicks,Traffic date (" +
+  const content = ["Activity date (IST),Discord clicks,Invite uses,Searches,No results,App opens,Distinct apps opened,Repo clicks,Show all clicks,Support clicks,Traffic date (" +
     (traffic === undefined ? "IST" : "UTC") + "),Page views,Daily visitors",
     ...report.series.map((d, index) => {
-      const activity = d.recorded ? [d.date, d.clicks, d.uses, d.searches, d.empty, d.opens, d.appsOpened, d.repoClicks, d.showAll]
-        : [d.date, "", "", "", "", "", "", "", ""];
+      const activity = d.recorded ? [d.date, d.clicks, d.uses, d.searches, d.empty, d.opens, d.appsOpened, d.repoClicks, d.showAll, d.supportClicks]
+        : [d.date, "", "", "", "", "", "", "", "", ""];
       const row = traffic?.series[index];
       const web = traffic === undefined ? [d.date, d.recorded ? d.pages : "", ""] : [row?.day, row?.pageviews, row?.visitors];
       return [...activity, ...web].join(",");
@@ -159,6 +159,13 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
           <Stat label="Repo clicks" icon={<MousePointer2 size={17}/>} value={num(data.repoClicks)} values={series.map(d => d.repoClicks)}/>
           <Stat label="Show all clicks" icon={<PanelsTopLeft size={17}/>} value={num(data.showAll)} values={series.map(d => d.showAll)}/>
         </div>
+        <h2>Support links</h2>
+        <div className="stats" role="group" aria-label="Support link clicks">
+          <Stat label="Support clicks" icon={<Heart size={17}/>} value={num(data.supportClicks)} values={series.map(d => d.supportClicks)}/>
+          <Stat label="Heart button" icon={<LayoutPanelTop size={17}/>} value={num(data.support.header ?? 0)}/>
+          <Stat label="Line under Discord" icon={<GalleryHorizontalEnd size={17}/>} value={num(data.support.line ?? 0)}/>
+          <Stat label="Footer link" icon={<PanelBottom size={17}/>} value={num(data.support.footer ?? 0)}/>
+        </div>
       </section>
       <section className="breakdowns" aria-label="Rankings">
         <article className="panel"><h2><Globe2/>Referrers</h2>
@@ -177,7 +184,7 @@ export default function Dashboard({ reports, names, local, sample, now, collecti
         </article>
       </section>
       <details><summary>How these numbers are counted</summary>
-        <p>Distinct apps opened counts each app once across the selected period. The CSV counts each day separately. Show all clicks count explicit selections only. Restoring a saved preference adds no clicks. Earlier days have no Show all tracking.</p>
+        <p>Distinct apps opened counts each app once across the selected period. The CSV counts each day separately. Show all clicks count explicit selections only. Restoring a saved preference adds no clicks. Earlier days have no Show all tracking. Support clicks count visits to Buy Me a Coffee from Sidefind, not donations.</p>
         <p>Interaction counts follow India time. Today is still in progress. Invite uses are increases in the dedicated counter since the last daily reading or the first available baseline. A dash means no reading. Conversion divides observed uses by Discord clicks on sampled days. It can exceed 100% if someone shares the link.</p>
         <p>{traffic ? "Analytics Hub reads Vercel Web Analytics in UTC. Visitors are counted over the selected period." :
           "Local visitor estimates use random browser buckets that expire after 30 days."} App views count detail opens. Searches count after a one second pause, excluding Saved. New searches count as empty only when the entire catalog has no match. Earlier counts can include filtered searches. Sensitive terms are omitted from rankings.</p>

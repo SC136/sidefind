@@ -57,7 +57,7 @@ export async function writeCounter(key: string, event: Event | Sample) {
   else if (event.kind === "page") throw Error("Traffic is supplied by Analytics Hub");
   else if (event.kind === "showAll") args = ["showAll", "", 0];
   else if (event.kind === "search") args = ["search", event.term, Number(event.empty)];
-  else args = [event.kind, event.kind === "discord" ? event.placement : event.id, 0];
+  else args = [event.kind, "placement" in event ? event.placement : event.id, 0];
   await pipeline([["EVAL", update, 1, key, ...args, lifetime]]);
 }
 
@@ -76,6 +76,7 @@ export function decodeDay(fields: unknown, day: Day) {
       if (kind === "reset") day.reset = !!n;
       if (kind === "searches" || kind === "empty" || kind === "showAll") day[kind] = n;
       if (kind === "discord" && (name === "header" || name === "banner" || name === "empty")) day.clicks[name] = n;
+      if (kind === "support" && (name === "header" || name === "line" || name === "footer")) day.support[name] = n;
       if (kind === "view") day.views[name] = n;
       if (kind === "repo") day.repos[name] = n;
       if (kind === "term") day.terms[name] = n;
