@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createBurstLimiter, readJsonBody, sameOrigin } from "../lib/request.ts";
+import { createBurstLimiter, isJsonOrText, readJsonBody, sameOrigin } from "../lib/request.ts";
 
 test("sameOrigin requires matching host, origin and same-origin fetch site", () => {
   const req = (url, headers) => new Request(url, { method: "POST", headers });
@@ -26,6 +26,36 @@ test("sameOrigin requires matching host, origin and same-origin fetch site", () 
   assert.equal(sameOrigin(req("https://sidefind-music.vercel.app/api/suggestions", {
     origin: "https://sidefind-music.vercel.app",
   })), false);
+});
+
+test("only the configured second address may post from another site", () => {
+  const post = origin => sameOrigin(new Request("https://sidefind-music.vercel.app/api/suggestions", {
+    method: "POST",
+    headers: { host: "sidefind-music.vercel.app", "sec-fetch-site": "cross-site", ...(origin && { origin }) },
+  }));
+  const prev = process.env.SIDEFIND_SITE_ORIGIN;
+  try {
+    delete process.env.SIDEFIND_SITE_ORIGIN;
+    assert.equal(post("https://site.example"), false);
+    assert.equal(post(), false);
+    process.env.SIDEFIND_SITE_ORIGIN = "https://site.example";
+    assert.equal(post("https://site.example"), true);
+    assert.equal(post("https://preview.site.example"), false);
+    assert.equal(post("http://site.example"), false);
+    assert.equal(post("null"), false);
+    assert.equal(post(), false);
+  } finally {
+    if (prev === undefined) delete process.env.SIDEFIND_SITE_ORIGIN;
+    else process.env.SIDEFIND_SITE_ORIGIN = prev;
+  }
+});
+
+test("isJsonOrText accepts JSON and plain text only", () => {
+  const typed = type => isJsonOrText(new Request("https://site.example", { method: "POST", headers: { "content-type": type } }));
+  assert.equal(typed("application/json"), true);
+  assert.equal(typed("text/plain;charset=UTF-8"), true);
+  assert.equal(typed("application/x-www-form-urlencoded"), false);
+  assert.equal(typed("multipart/form-data"), false);
 });
 
 test("readJsonBody parses objects, supports UTF-8 and enforces byte limits", async () => {

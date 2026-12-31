@@ -1,11 +1,14 @@
 import { createHmac, randomBytes } from "node:crypto";
 
 export function sameOrigin(request: Request) {
+  // The Cloudflare copy of the site posts here from its own address.
+  const from = request.headers.get("origin");
+  if (from && from === process.env.SIDEFIND_SITE_ORIGIN) return true;
   const host = request.headers.get("host");
   if (!host) return false;
   // Next may normalize a loopback request URL to localhost. Match the browser's actual Host.
   const origin = new URL(request.url).protocol + "//" + host;
-  return request.headers.get("origin") === origin &&
+  return from === origin &&
     (request.headers.get("sec-fetch-site") ?? "same-origin") === "same-origin";
 }
 
@@ -30,6 +33,10 @@ export function createBurstLimiter(limit: number) {
     return false;
   };
 }
+
+// Plain text spares browsers an extra check request. Callers rely on sameOrigin, not the type, to refuse other sites.
+export const isJsonOrText = (request: Request) =>
+  /^(application\/json|text\/plain)\b/i.test(request.headers.get("content-type") ?? "");
 
 export async function readJsonBody(request: Request, maxBytes: number):
   Promise<{ status: 400 | 413 } | { data: Record<string, unknown> | null }> {

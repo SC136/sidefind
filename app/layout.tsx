@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { site } from "../lib/site";
 import "./globals.css";
 
 const title = "Sidefind · Open-source music app directory";
@@ -8,7 +9,7 @@ const shareImage = "/social/sidefind.jpg";
 const shareImageAlt = "Sidefind open-source music app directory with screenshots of Mornye and Feishin.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sidefind-music.vercel.app"),
+  metadataBase: new URL(site),
   title,
   description,
   alternates: { canonical: "/" },
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         {children}
-        <Script src="https://sheepfold.vercel.app/t.js" data-site="sleeve-index" data-live-only="true" />
+        {!process.env.SIDEFIND_API && <Script src="https://sheepfold.vercel.app/t.js" data-site="sleeve-index" data-live-only="true" />}
       </body>
     </html>
   );

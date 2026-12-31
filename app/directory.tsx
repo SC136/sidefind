@@ -10,6 +10,7 @@ import { type Placement } from "../lib/analytics/events";
 import { landingInvite } from "../lib/discord.json";
 import { addedDate, byAdded, byName, byStars, discover } from "../lib/discover";
 import { filterApps, matchQuery, normalize } from "../lib/search";
+import { receiveMoved } from "../lib/moved";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
@@ -138,7 +139,7 @@ function ActivityNotice() {
     <summary>Analytics preferences</summary>
     <p>Sidefind counts app opens, repository clicks, Discord clicks, Show all clicks and searches to improve the directory.
       Short search terms can appear in private rankings for up to 35 days. Avoid entering personal details.
-      Discord supplies a total invite count. Vercel measures site traffic separately.</p>
+      Discord supplies a total invite count.{!process.env.SIDEFIND_API && " Vercel measures site traffic separately."}</p>
     <div>Interaction tracking · {status}
       {(status === "On" || status === "Off") && <button type="button" onClick={toggle}>Turn {status === "On" ? "off" : "on"}</button>}
     </div>
@@ -154,9 +155,8 @@ function Suggest({ close }: { close: () => void }) {
     const form = new FormData(event.currentTarget);
     setError(""); setState("sending");
     try {
-      const response = await fetch("/api/suggestions", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(form)),
+      const response = await fetch(process.env.SIDEFIND_API + "/api/suggestions", {
+        method: "POST", body: JSON.stringify(Object.fromEntries(form)),
       });
       const result = await response.json() as { received?: boolean; error?: string };
       if (!response.ok || !result.received) throw new Error(result.error || "Try again in a moment.");
@@ -269,6 +269,10 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           !(event.target instanceof HTMLElement && event.target.closest("input,select,textarea,[contenteditable]"))) {
         event.preventDefault(); directorySearch.current?.focus();
       }
+    }
+    if (location.hash.startsWith("#moved=")) {
+      try { receiveMoved(location.hash, localStorage); } catch { /* Ignore a damaged link or blocked storage. */ }
+      history.replaceState(history.state, "", location.pathname + location.search);
     }
     readSaved(); readLink(); readPreferences(); readFiltersFromUrl();
     function syncStorage(event: StorageEvent) {
@@ -417,7 +421,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
 
   return <>
     <a className="skip" href="#directory">Skip to directory</a>
-    <Analytics />
+    {!process.env.SIDEFIND_API && <Analytics />}
     <header className="topbar"><div className="wrap nav-inner">
       <Link prefetch={false} href="/" className="wordmark" aria-label="Sidefind home" onClick={goHome}><RecordMark />Sidefind</Link>
       <nav aria-label="Main navigation" className={isForksPage ? "forks-nav" : undefined}>
@@ -592,6 +596,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         <div className="footer-actions">
           <Link prefetch={false} href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
+          {process.env.SIDEFIND_API && <a href="https://github.com/sponsors/SC136" target="_blank" rel="noreferrer">Support Sidefind <ExternalLink size={14} aria-hidden="true" /></a>}
           <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
         </div>
       </div>

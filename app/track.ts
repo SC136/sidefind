@@ -14,9 +14,10 @@ export function track(event: Event) {
   if (!enabled()) return;
   // Stripped terms still count toward the search total.
   const payload = event.kind === "search" ? { ...event, term: cleanTerm(event.term) } : event;
-  void fetch("/api/activity", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-    keepalive: true, credentials: "omit", referrerPolicy: "origin",
+  // No JSON header: it would make browsers send a second request first when the API is on another address.
+  void fetch(process.env.SIDEFIND_API + "/api/activity", {
+    method: "POST", body: JSON.stringify(payload),
+    mode: "no-cors", keepalive: true, credentials: "omit", referrerPolicy: "origin",
   }).catch(() => { /* Telemetry must never interrupt navigation. */ });
 }
 

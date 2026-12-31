@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { site } from "../lib/site";
+
+export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       // /admin stays crawlable: its noindex header only works if crawlers can read it.
       disallow: "/api/",
     },
-    sitemap: "https://sidefind-music.vercel.app/sitemap.xml",
+    sitemap: site + "/sitemap.xml",
   };
 }
