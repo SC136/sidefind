@@ -44,7 +44,7 @@ const anchor = title => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 const lines = [
   "# Sidefind Catalog",
   "",
-  `All **${total} open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).`,
+  `All **${total} open-source music players** currently listed on [Sidefind](https://sidefind.pages.dev/).`,
   "",
   `GitHub stars and release metadata last synced: **${syncedDate}**.`,
   "",
@@ -57,7 +57,7 @@ const lines = [
 for (const section of loaded) {
   lines.push(`## ${section.title}`, "");
   if (section.route === "/bitchord-forks") {
-    lines.push("Community forks, ports, and experimental spins kept on Sidefind's dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page.", "");
+    lines.push("Community forks, ports, and experimental spins kept on Sidefind's dedicated [BitChord Forks](https://sidefind.pages.dev/bitchord-forks) page.", "");
   }
   lines.push(
     "| App | Stars | Platforms | Sources | License | Last release | Links |",
@@ -65,7 +65,7 @@ for (const section of loaded) {
   );
   for (const app of section.items) {
     const github = repos[app.id];
-    const listingUrl = `https://sidefind-music.vercel.app${section.route}?app=${encodeURIComponent(app.id)}`;
+    const listingUrl = `https://sidefind.pages.dev${section.route}?app=${encodeURIComponent(app.id)}`;
     const forkNote = app.forkOf ? ` *(fork of ${escapeCell(app.forkOf.name)})*` : "";
     const stars = github ? numberFormat.format(github.stars) : "—";
     const license = `[${escapeCell(app.license.name)}](${app.license.url})`;

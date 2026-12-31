@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://sidefind-music.vercel.app/"><img src="public/social/sidefind.jpg" width="960" alt="Sidefind. Play it your way. A record sleeve with screenshots of two open-source music players." /></a>
+<a href="https://sidefind.pages.dev/"><img src="public/social/sidefind.jpg" width="960" alt="Sidefind. Play it your way. A record sleeve with screenshots of two open-source music players." /></a>
 
 # Sidefind
 
 **Find an open-source music player for the way you listen.**
 
-[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (128 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
+[Browse the directory](https://sidefind.pages.dev/#directory) · [BitChord Forks](https://sidefind.pages.dev/bitchord-forks) · [Full catalog (128 apps)](CATALOG.md) · [Suggest an app](https://sidefind.pages.dev/)
 
 </div>
 
@@ -14,12 +14,12 @@
 
 | If you listen to… | Start here |
 | --- | --- |
-| Your own files | [Mornye](https://sidefind-music.vercel.app/?app=mornye) or [Strawberry Music Player](https://sidefind-music.vercel.app/?app=strawberry) |
-| A streaming service | [Metrolist](https://sidefind-music.vercel.app/?app=metrolist) or [OuterTune](https://sidefind-music.vercel.app/?app=outertune) |
-| A server you run | [Feishin](https://sidefind-music.vercel.app/?app=feishin) or [Finamp](https://sidefind-music.vercel.app/?app=finamp) |
-| BitChord forks | [Auris](https://sidefind-music.vercel.app/bitchord-forks?app=auris) or [ReChord](https://sidefind-music.vercel.app/bitchord-forks?app=rechord) |
+| Your own files | [Mornye](https://sidefind.pages.dev/?app=mornye) or [Strawberry Music Player](https://sidefind.pages.dev/?app=strawberry) |
+| A streaming service | [Metrolist](https://sidefind.pages.dev/?app=metrolist) or [OuterTune](https://sidefind.pages.dev/?app=outertune) |
+| A server you run | [Feishin](https://sidefind.pages.dev/?app=feishin) or [Finamp](https://sidefind.pages.dev/?app=finamp) |
+| BitChord forks | [Auris](https://sidefind.pages.dev/bitchord-forks?app=auris) or [ReChord](https://sidefind.pages.dev/bitchord-forks?app=rechord) |
 
-- **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
+- **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind.pages.dev/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
 - **See matches before switching.** Each platform, source, and feature chip shows its result count with your other filters, search and saved selection applied. The total beside the sort menu counts each app once.
 - **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts, Rust, Android Auto and Apple CarPlay. All selected features and the music source must work together on one platform. Open an app for platform restrictions. See the [feature checks](FEATURES.md) for examples and sources. Untagged apps may also support these features.
 - **Browse at your own pace.** Start with 18 matches and load 18 more at a time. Choose **Show all** to see every match or **Show 18** to return to batches. This browser remembers your preferred view and sort order.
@@ -59,7 +59,7 @@ Every listing must be open source under an accepted license (see `acceptedLicens
 4. Run `node scripts/refresh-github-stars.mjs` (with an authenticated GitHub CLI and RTK) to refresh GitHub stars, latest release tags/dates, and `pushedAt`. Apps without a verified GitHub repo sort after apps with star counts.
 5. Run `node scripts/generate-catalog-md.mjs` to regenerate [CATALOG.md](CATALOG.md).
 
-Vercel is connected to this GitHub repository (with Vercel Web Analytics enabled via `@vercel/analytics`). Push production changes to GitHub before deploying.
+Cloudflare Pages and Vercel both deploy every push to `main`. Cloudflare serves the site as static files, built with `SIDEFIND_API` set to the Vercel address. Vercel keeps the suggestion form, interaction counts and `/admin`. It accepts requests from the address in `SIDEFIND_SITE_ORIGIN` and, with `SIDEFIND_FORWARD=1`, sends visitors there. Unset that and redeploy to stop.
 
 <details>
 <summary>Private analytics and local preview</summary>
