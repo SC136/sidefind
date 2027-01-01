@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { head, put } from "@vercel/blob";
+import { get, head, put } from "@vercel/blob";
 
 type Suggestion = {
   name: string;
   url: string;
   note: string;
   submittedAt: string;
+  discord?: string;
 };
 
 export async function saveSuggestion(suggestion: Suggestion) {
@@ -23,4 +24,10 @@ export async function saveSuggestion(suggestion: Suggestion) {
     const existing = await head(path).catch(() => null);
     if (existing?.pathname !== path) throw error;
   }
+}
+
+export async function reviewStatus(id: string): Promise<string | undefined> {
+  const blob = await get(`reviews/${id}.json`, { access: "private", useCache: false });
+  if (blob?.statusCode !== 200) return;
+  return (await new Response(blob.stream).json() as { status?: string }).status;
 }

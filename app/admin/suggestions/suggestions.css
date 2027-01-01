@@ -54,6 +54,7 @@
 .queue-labels { font-size: 13px; color: var(--small); font-weight: 650; background: #f1f1e9; padding-block: 13px }
 .submission { border-top: 1px solid var(--border) }
 .submission-info { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; overflow-wrap: anywhere }
+.submission a.from-discord { display: flex; align-items: center; width: fit-content; margin-top: 4px }
 .sleeve {
   position: relative; isolation: isolate; align-self: start; display: grid; place-items: center;
   width: 42px; height: 42px; margin-top: 3px; color: var(--forest); text-transform: uppercase;

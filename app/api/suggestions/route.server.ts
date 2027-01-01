@@ -1,13 +1,30 @@
 import { createBurstLimiter, isJsonOrText, readJsonBody, sameOrigin } from "../../../lib/request";
-import { saveSuggestion } from "../../../lib/suggestions";
+import { reviewStatus, saveSuggestion } from "../../../lib/suggestions";
 
 export const runtime = "nodejs";
 const throttled = createBurstLimiter(10);
+const throttledStatus = createBurstLimiter(10);
 const site = process.env.SIDEFIND_SITE_ORIGIN;
 const json = (body: Record<string, unknown>, status: number) =>
   Response.json(body, { status, headers: {
     "Cache-Control": "no-store", ...(site ? { "Access-Control-Allow-Origin": site } : {}),
   } });
+
+// The Discord bot asks what became of the suggestions it sent.
+export async function GET(request: Request) {
+  const ids = new URL(request.url).searchParams.get("ids")?.split(",") ?? [];
+  if (!ids.length || ids.length > 50 || !ids.every(id => /^[a-f0-9]{64}$/.test(id))) {
+    return json({ error: "Send up to 50 suggestion ids." }, 400);
+  }
+  if (throttledStatus(request)) return json({ error: "Try again in a minute." }, 429);
+  try {
+    return json({ statuses: Object.fromEntries(await Promise.all(
+      ids.map(async id => [id, await reviewStatus(id) ?? "Pending"]),
+    )) }, 200);
+  } catch {
+    return json({ error: "Could not read review statuses." }, 503);
+  }
+}
 
 export async function POST(request: Request) {
   if (!isJsonOrText(request)) {
@@ -41,9 +58,11 @@ export async function POST(request: Request) {
     return json({ error: "Enter a complete http or https website address." }, 400);
   }
   url.hash = "";
+  // A Discord message id, sent by the bot so the dashboard can link back to the post.
+  const discord = typeof payload?.discord === "string" && /^\d{17,20}$/.test(payload.discord) ? payload.discord : undefined;
   try {
     await saveSuggestion({
-      name, url: url.href, note, submittedAt: new Date().toISOString(),
+      name, url: url.href, note, submittedAt: new Date().toISOString(), discord,
     });
     return json({ received: true }, 200);
   } catch {

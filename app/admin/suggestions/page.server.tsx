@@ -37,8 +37,8 @@ async function loadEntries(local: boolean): Promise<Entry[]> {
           Omit<Entry, "id" | "status"> | null, { status?: string } | null,
         ];
         if (!value) return;
-        const { name, url, note, submittedAt } = value;
-        entries.push({ id, name, url, note, submittedAt, status: isStatus(review?.status) ? review.status : "Pending" });
+        const { name, url, note, submittedAt, discord } = value;
+        entries.push({ id, name, url, note, submittedAt, discord, status: isStatus(review?.status) ? review.status : "Pending" });
       }));
     }
     cursor = page.hasMore ? page.cursor : undefined;

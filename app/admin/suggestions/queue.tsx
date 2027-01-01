@@ -7,6 +7,8 @@ import { statuses, type Entry, type Status } from "./types";
 
 const filters = ["All", ...statuses] as const;
 type Filter = typeof filters[number];
+// Server and #suggest-an-app channel ids.
+const discordChannel = "594513706055106560/1585594380687769621";
 const icons = { All: Inbox, Pending: Clock3, Shortlisted: Bookmark, Added: CheckCircle2, Declined: CircleMinus };
 const date = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric",
@@ -122,6 +124,8 @@ export default function ReviewQueue({ initial, initialFilter, local }: {
               {/^https?:\/\//i.test(entry.url) && <a href={entry.url} target="_blank" rel="noopener noreferrer">
                 {entry.url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}<ArrowUpRight size={14}/>
               </a>}
+              {entry.discord && <a className="from-discord" target="_blank" rel="noopener noreferrer"
+                href={`https://discord.com/channels/${discordChannel}/${entry.discord}`}>From Discord<ArrowUpRight size={14}/></a>}
               {entry.note && <Note text={entry.note}/>}
             </div>
           </div>

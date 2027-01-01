@@ -7,6 +7,7 @@ export type Entry = {
   note: string;
   submittedAt: string;
   status: Status;
+  discord?: string;
 };
 
 export function isStatus(value: unknown): value is Status {
