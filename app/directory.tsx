@@ -141,7 +141,7 @@ function ActivityNotice() {
     <summary>Analytics preferences</summary>
     <p>Sidefind counts app opens, repository clicks, Discord clicks, support link clicks, Show all clicks and searches to improve the directory.
       Short search terms can appear in private rankings for up to 35 days. Avoid entering personal details.
-      Discord supplies a total invite count. {process.env.SIDEFIND_API ? "Cloudflare" : "Vercel"} measures site traffic separately.</p>
+      Discord supplies a total invite count. {process.env.SIDEFIND_API ? "Cloudflare and Sheepfold measure" : "Vercel measures"} site traffic separately.</p>
     <div>Interaction tracking · {status}
       {(status === "On" || status === "Off") && <button type="button" onClick={toggle}>Turn {status === "On" ? "off" : "on"}</button>}
     </div>

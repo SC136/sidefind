@@ -36,7 +36,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         {children}
-        {!process.env.SIDEFIND_API && <Script src="https://sheepfold.vercel.app/t.js" data-site="sleeve-index" data-live-only="true" />}
+        {/* Vercel counts its own page views, so the server build only reports who is online. */}
+        <Script src="https://sheepfold.vercel.app/t.js" data-site="sleeve-index"
+          {...(process.env.SIDEFIND_API ? { "data-paths-only": "true" } : { "data-live-only": "true" })} />
       </body>
     </html>
   );
