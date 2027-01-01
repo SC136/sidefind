@@ -1,13 +1,13 @@
 # Sidefind Catalog
 
-All **128 open-source music players** currently listed on [Sidefind](https://sidefind.pages.dev/).
+All **131 open-source music players** currently listed on [Sidefind](https://sidefind.pages.dev/).
 
 GitHub stars and release metadata last synced: **2026-12-27**.
 
 ## Jump to a section
 
-- [Streaming clients](#streaming-clients) (71)
-- [Personal library](#personal-library) (26)
+- [Streaming clients](#streaming-clients) (73)
+- [Personal library](#personal-library) (27)
 - [Self-hosted](#self-hosted) (20)
 - [BitChord Forks](#bitchord-forks) (11)
 
@@ -40,6 +40,7 @@ GitHub stars and release metadata last synced: **2026-12-27**.
 | [Limusic](https://sidefind.pages.dev/?app=limusic) | 2,621 | Windows, macOS, Linux | YouTube Music | [GPL-3.0](https://github.com/SimoHypers/limusic/blob/master/LICENSE) | 2026-12-26 (`v2.0.0`) | [Repo](https://github.com/SimoHypers/limusic) · [Site](https://limusic.app) |
 | [Orpheon](https://sidefind.pages.dev/?app=orpheon) | 2,609 | Android | Local files, Internet radio, Plugins | [GPL-3.0](https://github.com/kota-zo/Orpheon/blob/main/LICENSE) | 2026-11-17 (`v1.0.0`) | [Repo](https://github.com/kota-zo/Orpheon) |
 | [muffon](https://sidefind.pages.dev/?app=muffon) | 2,281 | Windows, macOS, Linux | SoundCloud, Bandcamp, Deezer, YouTube Music, Audius | [AGPL-3.0](https://github.com/staniel359/muffon/blob/main/LICENSE) | 2026-10-24 (`v2.5.0`) | [Repo](https://github.com/staniel359/muffon) · [Site](https://muffon.netlify.app/) |
+| [Meld](https://sidefind.pages.dev/?app=meld) *(fork of Metrolist)* | 2,114 | Android, iOS, Windows, macOS, Linux | YouTube Music, Spotify, Local files | [GPL-3.0](https://github.com/FrancescoGrazioso/Meld/blob/main/LICENSE) | 2026-12-29 (`v1.1.0`) | [Repo](https://github.com/FrancescoGrazioso/Meld) |
 | [TIDAL Hi-Fi](https://sidefind.pages.dev/?app=tidal-hifi) | 1,759 | Linux | Tidal | [MIT](https://github.com/Mastermindzh/tidal-hifi/blob/master/LICENSE) | 2026-12-17 (`9.1.0`) | [Repo](https://github.com/Mastermindzh/tidal-hifi) |
 | [Convx](https://sidefind.pages.dev/?app=convx) *(fork of Vivi Music)* | 1,710 | Android | YouTube Music, Local files, SMB, WebDAV | [GPL-3.0](https://github.com/cosmictaserdev-creator/Convx/blob/main/LICENSE) | 2026-08-15 (`v1.5.2`) | [Repo](https://github.com/cosmictaserdev-creator/Convx) · [Site](https://cosmictaser.de5.net) |
 | [NepTune (OpenTune)](https://sidefind.pages.dev/?app=opentune) | 1,683 | Android, iOS, Windows, macOS, Linux | YouTube Music, Local files | [GPL-3.0](https://github.com/justshivv/Opentune/blob/main/LICENSE) | 2026-12-09 (`v1.2.0`) | [Repo](https://github.com/justshivv/Opentune) · [Site](https://justshivv.github.io/Opentune/) |
@@ -64,6 +65,7 @@ GitHub stars and release metadata last synced: **2026-12-27**.
 | [Limusic Android](https://sidefind.pages.dev/?app=limusic-android) *(fork of SimpMusic)* | 260 | Android | YouTube Music | [GPL-3.0](https://github.com/SimoHypers/limusic-android/blob/master/LICENSE) | 2026-12-20 (`v1.2.0`) | [Repo](https://github.com/SimoHypers/limusic-android) · [Site](https://limusic.app) |
 | [Aurora Music Player](https://sidefind.pages.dev/?app=aurora) | 169 | Android, Windows, Linux | Local files, Navidrome, Jellyfin, Plex, YouTube Music, SoundCloud, Apple Music, Spotify | [Apache-2.0](https://github.com/nessli420/aurora/blob/main/LICENSE) | 2026-11-30 (`V4.1.0`) | [Repo](https://github.com/nessli420/aurora) · [Site](https://auroraplayer.lol) |
 | [ink music](https://sidefind.pages.dev/?app=ink-music) | 139 | Android, macOS, Windows, Linux | Local files, Navidrome, YouTube Music, Internet radio | [GPL-3.0](https://github.com/inkappdev/ink-music/blob/main/LICENSE) | 2026-12-19 (`v3.0.3`) | [Repo](https://github.com/inkappdev/ink-music) · [Site](https://inkhome.app/music/) |
+| [KittyTune](https://sidefind.pages.dev/?app=kittytune) | 137 | Android, Windows, macOS, Linux | SoundCloud, YouTube, Local files | [GPL-3.0](https://github.com/alan7383/kittytune/blob/main/LICENSE) | 2026-12-31 (`v3.4.0`) | [Repo](https://github.com/alan7383/kittytune) · [Site](https://alan7383.github.io/kittytune-website/) |
 | [Colosseum](https://sidefind.pages.dev/?app=colosseum) | 130 | Windows, Linux, Android, macOS | Plugins, Local files | [MIT](https://github.com/kingoftheseas56/Colosseum/blob/master/LICENSE) | 2026-12-20 (`v1.8.1`) | [Repo](https://github.com/kingoftheseas56/Colosseum) · [Site](https://getcolosseum.world/) |
 | [AudioTube](https://sidefind.pages.dev/?app=audiotube) | 97 | Linux | YouTube Music | [GPL-2.0-only OR GPL-3.0-only](https://github.com/KDE/audiotube/blob/master/.reuse/dep5) | 2026-11-05 | [Repo](https://github.com/KDE/audiotube) |
 | [Cadence](https://sidefind.pages.dev/?app=cadence) | 89 | macOS | Spotify | [MIT](https://github.com/infomiho/cadence/blob/main/LICENSE) | 2026-12-17 (`v0.7.5`) | [Repo](https://github.com/infomiho/cadence) |
@@ -109,6 +111,7 @@ GitHub stars and release metadata last synced: **2026-12-27**.
 | [Lokal](https://sidefind.pages.dev/?app=lokal) | 236 | Windows, macOS, Linux, Android | Local files, Soulseek, YouTube Music, Plugins | [MIT](https://github.com/lokal-music/desktop/blob/main/LICENSE) | 2026-12-15 (`desktop`) | [Repo](https://github.com/lokal-music/desktop) · [Site](https://lokal-music.github.io/desktop/) |
 | [Vynody](https://sidefind.pages.dev/?app=vynody) | 215 | Android, iOS, Windows, macOS, Linux | Local files | [GPL-3.0](https://github.com/axel10/vynody/blob/main/LICENSE) | 2026-12-26 (`3.12.0`) | [Repo](https://github.com/axel10/vynody) · [Site](https://axel10.github.io/vynody_site/) |
 | [Chilpa](https://sidefind.pages.dev/?app=chilpa) | 201 | Linux, Windows, macOS | Local files, Jellyfin, Plex, Navidrome, OpenSubsonic, Subsonic, SMB, Internet radio, Podcasts, Plugins | [MIT](https://github.com/vicrodh/chilpa/blob/main/LICENSE) | 2026-12-25 (`v0.1.6`) | [Repo](https://github.com/vicrodh/chilpa) · [Site](https://chilpa.app/) |
+| [RustMusic](https://sidefind.pages.dev/?app=rustmusic) | 127 | Windows, macOS, Linux | Local files | [GPL-3.0](https://github.com/larevuegeek/rustmusic-desktop/blob/main/LICENSE) | 2026-12-31 (`v0.5.16`) | [Repo](https://github.com/larevuegeek/rustmusic-desktop) · [Site](https://rustmusic.dev) |
 | [LatentJam](https://sidefind.pages.dev/?app=latentjam) | 90 | Android, iOS | Local files | [Apache-2.0](https://github.com/Nikita-sud/latentjam/blob/main/LICENSE) | 2026-12-20 (`v0.9.9`) | [Repo](https://github.com/Nikita-sud/latentjam) · [Site](https://latentjam.com) |
 | [Vespertine](https://sidefind.pages.dev/?app=vespertine) | 81 | macOS | Local files | [GPL-3.0](https://github.com/vespertineapp/Vespertine/blob/main/LICENSE) | 2026-12-23 (`v1.4.6`) | [Repo](https://github.com/vespertineapp/Vespertine) · [Site](https://vespertineapp.com) |
 | [YM Pro](https://sidefind.pages.dev/?app=ym-pro) | 39 | macOS | Local files | [MIT](https://github.com/yoneshmurugan/YMProPlayer/blob/main/LICENSE) | 2026-12-26 (`v2.4.1`) | [Repo](https://github.com/yoneshmurugan/YMProPlayer) · [Site](https://apps.apple.com/in/app/ym-pro/id6804453207) |

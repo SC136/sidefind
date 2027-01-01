@@ -2589,5 +2589,106 @@
       "Custom layouts",
       "Playlist import & export"
     ]
+  },
+  {
+    "id": "meld",
+    "name": "Meld",
+    "summary": "See your Spotify library inside a YouTube Music player, with no Spotify Premium needed.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Local files"
+    ],
+    "sourcePlatforms": {
+      "Local files": [
+        "Android",
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    },
+    "account": "Sign in to Spotify to use your Spotify library. A free account is enough.",
+    "offline": "Download lists for offline playback. Spotify list downloads are not available on iOS yet.",
+    "maintenance": "v1.1.0 released December 29, 2026.",
+    "url": "https://github.com/FrancescoGrazioso/Meld",
+    "forkOf": {
+      "name": "Metrolist",
+      "url": "https://github.com/MetrolistGroup/Metrolist"
+    },
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/FrancescoGrazioso/Meld/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    },
+    "price": "Free",
+    "checked": "2027-01-01",
+    "added": "2027-01-01",
+    "image": "/media/meld.webp",
+    "screenshotSource": "https://github.com/FrancescoGrazioso/Meld/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-1.png"
+  },
+  {
+    "id": "kittytune",
+    "name": "KittyTune",
+    "summary": "Listen to SoundCloud on your phone or computer, with synced lyrics, audio effects and shared listening.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "SoundCloud",
+      "YouTube",
+      "Local files"
+    ],
+    "sourcePlatforms": {
+      "YouTube": [
+        "Android"
+      ]
+    },
+    "account": "Listen as a guest on Android, or sign in to SoundCloud for your likes and playlists.",
+    "offline": "Download tracks and playlists, or play local files.",
+    "maintenance": "Android v3.4.0 and desktop v2.3.0 released December 2026.",
+    "url": "https://github.com/alan7383/kittytune",
+    "website": "https://alan7383.github.io/kittytune-website/",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/alan7383/kittytune/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto",
+      "Playlist import & export"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    },
+    "price": "Free",
+    "checked": "2027-01-01",
+    "added": "2027-01-01",
+    "image": "/media/kittytune.webp",
+    "screenshotSource": "https://github.com/alan7383/kittytune/blob/main/images/library.webp"
   }
 ]

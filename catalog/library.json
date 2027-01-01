@@ -968,5 +968,38 @@
         "Android"
       ]
     }
+  },
+  {
+    "id": "rustmusic",
+    "name": "RustMusic",
+    "summary": "Play your own Hi-Res files bit-perfect, with native DSD, smart playlists and a built-in DLNA server.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "account": "No account needed.",
+    "offline": "Plays local files offline.",
+    "maintenance": "v0.5.16 is the latest GitHub release. The app is in beta.",
+    "url": "https://github.com/larevuegeek/rustmusic-desktop",
+    "website": "https://rustmusic.dev",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/larevuegeek/rustmusic-desktop/blob/main/LICENSE"
+    },
+    "features": [
+      "Written in Rust"
+    ],
+    "price": "Free",
+    "checked": "2027-01-01",
+    "added": "2027-01-01",
+    "image": "/media/rustmusic.webp",
+    "screenshotSource": "https://github.com/larevuegeek/rustmusic-desktop/blob/main/.github/assets/home.webp"
   }
 ]

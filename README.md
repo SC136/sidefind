@@ -6,7 +6,7 @@
 
 **Find an open-source music player for the way you listen.**
 
-[Browse the directory](https://sidefind.pages.dev/#directory) · [BitChord Forks](https://sidefind.pages.dev/bitchord-forks) · [Full catalog (128 apps)](CATALOG.md) · [Suggest an app](https://sidefind.pages.dev/)
+[Browse the directory](https://sidefind.pages.dev/#directory) · [BitChord Forks](https://sidefind.pages.dev/bitchord-forks) · [Full catalog (131 apps)](CATALOG.md) · [Suggest an app](https://sidefind.pages.dev/)
 
 </div>
 
@@ -30,7 +30,7 @@
 
 ## Full catalog
 
-Browse all **128 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
+Browse all **131 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
 
 - **Streaming clients:** 71 apps (`catalog/streaming.json`)
 - **Personal library:** 26 apps (`catalog/library.json`)
